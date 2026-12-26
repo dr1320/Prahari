@@ -52,6 +52,7 @@ def test_the_indian_and_dora_clocks() -> None:
         "rbi_cyber_incident": 6,
         "sebi_cscrf": 6,
         "sebi_cscrf_portal": 24,
+        "irdai_copy": 6,
         "telecom_initial": 6,
         "telecom_details": 24,
         "telecom_critical": 6,

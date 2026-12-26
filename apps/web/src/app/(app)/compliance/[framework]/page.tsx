@@ -10,6 +10,8 @@ const FRAMEWORK_NAMES: Record<string, string> = {
   rbi: 'RBI cybersecurity directions',
   sebi_cscrf: 'SEBI CSCRF',
   dpdp: 'DPDP Rules',
+  irdai: 'IRDAI guidelines',
+  telecom: 'Telecom Cyber Security Rules',
   soc2: 'SOC 2 Type II',
   iso27001: 'ISO 27001',
   nist_csf: 'NIST CSF',

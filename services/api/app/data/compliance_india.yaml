@@ -484,3 +484,315 @@ DPDP:
       support: yours
       how: Only for organisations the government names. If you are not one, record that instead.
       reference: Rule 13(1) and (2)
+
+IRDAI:
+  name: IRDAI Information and Cyber Security Guidelines, 2026
+  scope: For insurers, foreign reinsurance branches, brokers, corporate agents, third-party administrators
+    and other intermediaries. Annexure II sorts intermediaries into three classes by insurance revenue, with
+    different controls, and foreign reinsurance branches may comply or explain. Only the parts a security
+    operations centre touches are listed.
+  url: https://irdai.gov.in/document-detail?documentId=9189223
+  duties:
+    - id: 2.10-3.6
+      title: Report incidents within 6 hours
+      asks: Report cyber incidents to CERT-In within 6 hours of noticing them or being told, with a copy
+        to IRDAI and any other regulator concerned.
+      support: evidence
+      how: Start the IRDAI clock on the case under Regulatory reporting. It shows the deadline, drafts the
+        report and records when you filed it.
+      reference: Policy 2.10, clause 3.6(3)
+      proof:
+        reports_filed:
+          - irdai_copy
+
+    - id: 2.10-3.4
+      title: Watch for incidents around the clock
+      asks: A security operations centre monitors the whole enterprise 24 hours a day, and watches IT logs
+        continuously through a SIEM for unauthorised sign-ins and access violations.
+      support: partly
+      how: Prahari is the system the centre works in, and shows which sources are reporting. Add the staffing
+        or the service contract.
+      reference: Policy 2.10, clause 3.4(3) and (4); section 1.6(3)
+      proof: sources_reporting
+
+    - id: 2.10-3.3
+      title: Record and classify every incident
+      asks: Record the source, the assets affected, what happened and when, and class each incident as high,
+        medium or low.
+      support: evidence
+      how: Alerts arrive with their source, time, assets and severity. Group them into a case and keep the
+        decisions there.
+      reference: Policy 2.10, clauses 3.2 and 3.3
+      proof: alerts_handled
+
+    - id: 2.10-3.5
+      title: Have an incident response team and plans
+      asks: A team led by the named officers, with procedures and time limits by class of incident, and scenario-based
+        response plans developed by the CISO.
+      support: yours
+      how: Add the team list, the procedures and the plans. Response Targets shows how quickly alerts were
+        handled.
+      reference: Policy 2.10, clauses 3.1(3) and 3.5; section 1.6(3)
+
+    - id: 2.10-3.7
+      title: Find the root cause
+      asks: Analyse incident records to find causes, assign the fix to someone and stop the incident happening
+        again.
+      support: evidence
+      how: Record the root cause on the case before closing it.
+      reference: Policy 2.10, clause 3.7
+      proof: root_causes
+
+    - id: 2.16-3.2-log
+      title: Log what systems do and raise alerts
+      asks: Every information system logs its activity and raises an alert for anything unusual. High risk
+        systems are watched in real time or reviewed periodically.
+      support: partly
+      how: Connect the sources under Connectors. Prahari checks what arrives against its detection rules
+        and raises alerts. Add your list of systems, because it cannot see one that was never connected.
+      reference: Policy 2.16, clauses 3.1 and 3.2(1)
+      proof: sources_reporting
+
+    - id: 2.16-3.2-keep
+      title: Keep logs for 180 days
+      asks: Keep infrastructure logs for a rolling 180 days.
+      support: evidence
+      how: Set the windows under Settings, Retention. Raw logs are kept by the event lake, which runs in
+        the full profile.
+      reference: Policy 2.16, clause 3.2(14)
+      proof:
+        logs_kept: 180
+
+    - id: 2.16-3.2-place
+      title: Keep the logs in India
+      asks: The logs stay within Indian jurisdiction, as CERT-In directs, and are given to IRDAI, CERT-In,
+        CSIRT-Fin and law enforcement when they ask.
+      support: yours
+      how: This depends on where you run Prahari. Add the location of the servers and backups. CERT-In's
+        own FAQ is more flexible about location; IRDAI's text does not repeat that.
+      reference: Policy 2.16, clauses 3.2(12) and (14)
+
+    - id: 2.16-3.2-protect
+      title: Protect logs from tampering
+      asks: Guard logs and logging systems against changes and unauthorised access.
+      support: partly
+      how: The record of actions in Prahari is sealed so that a later change shows. Add how the other systems
+        protect their logs.
+      reference: Policy 2.16, clause 3.2(11)
+      proof: audit_trail
+
+    - id: 2.16-3.2-clock
+      title: Keep clocks in step
+      asks: Set the clocks of all relevant systems from one agreed, accurate source.
+      support: yours
+      how: Do this on every server, including the one Prahari runs on. Add the configuration.
+      reference: Policy 2.16, clause 3.2(5) to (7)
+
+    - id: Privileged
+      title: Log and review privileged users
+      asks: Log what administrators do, have it reviewed by someone independent, and review their rights more
+        often than other people's.
+      support: partly
+      how: Access Review lists unused and excessive rights from connected identity systems. Add the reviews
+        your managers signed.
+      reference: Policy 2.16, clause 3.2(2) and (16); policy 2.3, clauses 3.5 and 3.6.1
+
+    - id: 2.18-3.2
+      title: Gather and share threat intelligence
+      asks: Collect and analyse threat information from inside and outside, and take part in groups that
+        share indicators.
+      support: partly
+      how: Prahari reads MISP, OpenCTI, TAXII and CISA's list, and can share over TAXII. Add proof of the
+        groups you belong to.
+      reference: Policy 2.18, clauses 3.2 and 3.3
+
+    - id: 2.20-3.4
+      title: Investigate with evidence that holds up
+      asks: Collect, store and analyse digital evidence lawfully when an incident is severe or a legal matter.
+      support: partly
+      how: A case holds its alerts, timeline and decisions, and a legal hold stops deletion. Disk and memory
+        images are taken with other tools.
+      reference: Policy 2.20, clause 3.4; policy 2.10, clause 3.7(2)
+
+    - id: 2.18-3.3
+      title: Have a crisis management plan
+      asks: A Cyber Crisis Management Plan that also says how you share information in a large incident.
+      support: yours
+      how: Add the approved plan and the record of its last drill.
+      reference: Policy 2.18, clause 3.3(3)
+
+    - id: 2.16-3.5
+      title: Test for weaknesses
+      asks: Everything facing the internet has a vulnerability assessment and a penetration test every 6 months,
+        and critical internal applications at least once a year, by an auditor empanelled with CERT-In.
+      support: yours
+      how: Add the reports and the closure of their findings.
+      reference: Policy 2.16, clause 3.5.1(2) and (3)
+
+    - id: Red-team
+      title: Run red team exercises
+      asks: Test from time to time whether the organisation can spot and stop an attack.
+      support: yours
+      how: Add the scored results. Attack Simulation can run single techniques, which is not a full exercise.
+      reference: Policy 2.6, clause 3.6(8) and (9)
+
+    - id: Section-1.10
+      title: Have an independent audit every year
+      asks: An independent auditor checks compliance yearly. Insurers send IRDAI the report with the Board's
+        comments within 90 days of the end of the financial year, or 30 days after the audit, whichever is
+        earlier. Intermediaries send theirs to their insurers within 30 days of the audit.
+      support: yours
+      how: Add the signed report (Annexure III) and the date you sent it.
+      reference: Section 1.10
+
+TELECOM:
+  name: Telecom Cyber Security Rules, 2024
+  scope: For companies that provide telecom services or run telecom networks, as amended in October 2025.
+    Rules marked CTI are from the Critical Telecommunication Infrastructure Rules, 2024, and apply only
+    to networks the government has declared critical. A business that only uses phone numbers to identify
+    its customers has other duties, which are not listed. The government sets some periods and forms on its
+    portal, which was not read.
+  url: https://www.dot.gov.in/static/uploads/2026/10/4942fd5009e1be49adf1cfb3a8fa6ff8.pdf
+  duties:
+    - id: Rule-7-1-a
+      title: Report incidents within 6 hours
+      asks: Tell the Central Government about an incident affecting your network or services within 6 hours
+        of becoming aware, with the system affected and what happened.
+      support: evidence
+      how: Start the clock on the case under Regulatory reporting. It shows the deadline, drafts the report
+        and records when you filed it.
+      reference: Rule 7(1)(a)
+      proof:
+        reports_filed:
+          - telecom_initial
+
+    - id: Rule-7-1-b
+      title: Give the details within 24 hours
+      asks: How many users are affected, for how long, where, how badly, and what you are doing about it.
+      support: evidence
+      how: Start the clock on the case under Regulatory reporting. It shows the deadline, drafts the report
+        and records when you filed it.
+      reference: Rule 7(1)(b)
+      proof:
+        reports_filed:
+          - telecom_details
+
+    - id: Rule-4-4-h
+      title: Have a security operations centre
+      asks: Set up a centre, alone or with other telecom companies, that watches for incidents, intrusions
+        and attempts.
+      support: partly
+      how: Prahari is the system the centre works in, and shows which sources are reporting. Add the staffing
+        or the shared arrangement.
+      reference: Rule 4(4)(h)(i)
+      proof: sources_reporting
+
+    - id: Rule-4-4-h-ii
+      title: Keep details of who attacks you
+      asks: Maintain details of the threat actors affecting your services or network.
+      support: partly
+      how: Attack Stories links related alerts, and Threat Intelligence holds the indicators. Add your own
+        assessment of who is behind them.
+      reference: Rule 4(4)(h)(ii)
+
+    - id: Rule-4-4-h-logs
+      title: Keep the logs the rules name
+      asks: Command logs of operation and maintenance, firewall, intrusion and SIEM logs, and logs of network
+        elements, for the period the government sets on its portal.
+      support: partly
+      how: Connect these sources, and set the windows under Settings, Retention once you know the period.
+        Prahari keeps raw logs for up to 400 days.
+      reference: Rule 4(4)(h)(iii) to (vi)
+      proof: sources_reporting
+
+    - id: Rule-4-4-c-d
+      title: Respond in time and limit the damage
+      asks: Reduce the risk of incidents, respond to them promptly and lessen their impact.
+      support: evidence
+      how: Alerts and their verdicts are recorded, and response actions need approval. Response Targets shows
+        whether they were handled in time.
+      reference: Rule 4(4)(c) and (d)
+      proof: alerts_handled
+
+    - id: Rule-4-4-a-v
+      title: Learn from each incident
+      asks: The security policy includes forensic analysis of incidents, so that the lessons strengthen security.
+      support: partly
+      how: Record the root cause on the case before closing it. Add the forensic reports made with other tools.
+      reference: Rule 4(4)(a)(v)
+      proof: root_causes
+
+    - id: Rule-4-4-h-vii
+      title: Help investigators
+      asks: Support the people the government authorises, police included, in investigating incidents.
+      support: partly
+      how: A case report and a search export give you the facts Prahari holds. Add the request and your reply.
+      reference: Rule 4(4)(h)(vii)
+
+    - id: Rule-4-4-a
+      title: Adopt a security policy and tell the government
+      asks: It covers safeguards, risk, training, network testing and rapid action on incidents. Tell the
+        government that you have adopted it.
+      support: yours
+      how: Add the policy and the date you informed the government.
+      reference: Rule 4(4)(a) and (b)
+
+    - id: Rule-4-4-f
+      title: Audit the network
+      asks: Audit regularly, yourself and through a certified agency, at the intervals the government sets,
+        and share the report with it.
+      support: yours
+      how: Add the audit reports and when you shared them.
+      reference: Rule 4(4)(f)
+
+    - id: Rule-6
+      title: Appoint a Chief Telecommunication Security Officer
+      asks: A citizen and resident of India who answers to the Board. Give the government the details, and
+        tell it promptly when the person changes.
+      support: yours
+      how: Add the appointment and the form you sent.
+      reference: Rule 6
+
+    - id: CTI-7-1-j
+      title: "Critical networks: report within 6 hours of the incident"
+      asks: The 6 hours run from when the incident happened, not from when you noticed it.
+      support: evidence
+      how: Start the critical infrastructure clock on the case, with the time the incident happened. It may
+        already be past due when you find the incident.
+      reference: CTI rule 7(1)(j)
+      proof:
+        reports_filed:
+          - telecom_critical
+
+    - id: CTI-7-1-c
+      title: "Critical networks: keep logs for 2 years"
+      asks: Preserve logs and the documents of the network's architecture securely for at least 2 years, and
+        back up device and server logs regularly.
+      support: partly
+      how: Prahari keeps raw logs online for up to 400 days, so the rest needs the archive or another store.
+        Add where the older logs and the documents are.
+      reference: CTI rule 7(1)(c) and (h)
+
+    - id: CTI-7-2
+      title: "Critical networks: control remote access from abroad"
+      asks: Only from places the government approved in writing. Tell it each time, and keep those access logs
+        for at least a year.
+      support: yours
+      how: Add the approvals, the notices and the logs of each session.
+      reference: CTI rule 7(2)
+
+    - id: CTI-7-1-b
+      title: "Critical networks: know what you run and its risks"
+      asks: A complete list of the equipment, software and dependencies, a risk register, supply chain records
+        and a yearly analysis of weaknesses and threats.
+      support: yours
+      how: Add the inventory, the register and the last analysis.
+      reference: CTI rule 7(1)(b), (e), (f) and (k)
+
+    - id: CTI-7-1-i
+      title: "Critical networks: plan for incidents and disasters"
+      asks: Written procedures for incident response, disaster recovery and business continuity, and a Cyber
+        Crisis Management Plan.
+      support: yours
+      how: Add the procedures, the plan and the record of the last drill.
+      reference: CTI rules 6(2)(e) and 7(1)(i)

@@ -31,15 +31,15 @@ draft.
 | RBI cyber incident report, on DAKSH | 6 hours | detection | RBI cybersecurity directions, 2026, for [commercial banks](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13643), [small finance banks](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13634), [payments banks](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13625), [urban co-operative banks](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13616), [NBFCs](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13592), [AIFIs](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13597) and [credit information companies](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13583) |
 | SEBI CSCRF incident report | 6 hours | when noticed, detected or brought to notice, for incidents under the CERT-In directions | [SEBI circular, 20 August 2024](https://www.sebi.gov.in/sebi_data/attachdocs/aug-2024/1724326790365.pdf) |
 | SEBI incident reporting portal, and other incidents | 24 hours | the same | the same circular, and [SEBI circular, 24 August 2026](https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787569463244.pdf) |
-| Telecom cyber security report | 6 hours, then further details at 24 hours | when the entity became **aware** | Telecommunications (Telecom Cyber Security) Rules, 2024, as amended |
+| IRDAI copy of the incident report | 6 hours | when noticed or brought to notice | [IRDAI guidelines, 2026](https://irdai.gov.in/document-detail?documentId=9189223), policy 2.10, clause 3.6(3) |
+| Telecom cyber security report | 6 hours, then further details at 24 hours | when the entity became **aware** | [Telecom Cyber Security Rules, 2024](https://www.dot.gov.in/static/uploads/2026/10/4942fd5009e1be49adf1cfb3a8fa6ff8.pdf), rule 7(1), as amended in October 2025 |
 | Critical telecommunication infrastructure report | 6 hours | when the incident **occurred** | [Critical Telecommunication Infrastructure Rules, 2024](https://www.dot.gov.in/static/uploads/2026/10/a6f244df245fbea1edc7822f687ed98d.pdf) |
 | DPDP detailed breach report | 72 hours | awareness of the personal data breach | [Digital Personal Data Protection Rules, 2025](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf), rule 7(2)(b) |
 
 :::note What has and has not been checked
 
-The table was checked on 26 December 2026. The CERT-In, RBI, SEBI, DPDP and
-critical infrastructure deadlines were read in the regulator's own document. The
-telecom rule was read as quoted from India Code.
+The table was checked on 26 December 2026, and every Indian deadline in it was read
+in the regulator's own document.
 
 - **Rural co-operative banks, regional rural banks and local area banks** were
   not found among the RBI directions read. Check yours.
@@ -47,8 +47,8 @@ telecom rule was read as quoted from India Code.
   final). The 6 hour and 24 hour deadlines did not change.
 - **DPDP rule 7** takes effect in May 2027. It also requires telling the Board
   and each affected person *without delay*, for which there is no fixed clock.
-- **Insurers:** IRDAI replaced its guidelines in April 2026 and the new text has
-  not been read, so there is no IRDAI clock. Use CERT-In's, and check with IRDAI.
+- **Insurers:** IRDAI asks for the CERT-In report *with a copy to IRDAI*. The copy is
+  read as due at the same time, so start both clocks.
 
 This is not legal advice. Have your reporting officer confirm which apply.
 

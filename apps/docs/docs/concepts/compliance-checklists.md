@@ -1,18 +1,18 @@
 ---
 title: Compliance checklists for India
 sidebar_label: Compliance checklists
-description: What CERT-In, RBI, SEBI and the DPDP Rules ask of a security team, which of it Prahari can prove, and which is yours to show.
+description: What CERT-In, RBI, SEBI, IRDAI, the DPDP Rules and the telecom rules ask of a security team, which of it Prahari can prove, and which is yours to show.
 ---
 
 # Compliance checklists for India
 
-Open **Reports → Compliance** and pick a rule book. Prahari lists 51 duties
-from four of them, each in plain words with the paragraph it comes from, and sorts
+Open **Reports → Compliance** and pick a rule book. Prahari lists 84 duties
+from six of them, each in plain words with the paragraph it comes from, and sorts
 them by who can prove them:
 
-- **Prahari can show its records** (14): it reads the proof from its own data.
-- **Prahari does part of it** (20): it shows what it has, and you add the rest.
-- **Yours to show** (17): outside Prahari, listed so that nobody assumes it is covered.
+- **Prahari can show its records** (22): it reads the proof from its own data.
+- **Prahari does part of it** (32): it shows what it has, and you add the rest.
+- **Yours to show** (30): outside Prahari, listed so that nobody assumes it is covered.
 
 :::caution What this is not
 
@@ -117,6 +117,53 @@ The rules listed take effect in May 2027, eighteen months after publication. Con
 | Keep processing records for a year, then erase them | Rule 8(3) | Yours to show |
 | Assess and audit, if you are a Significant Data Fiduciary | Rule 13(1) and (2) | Yours to show |
 
+## IRDAI Information and Cyber Security Guidelines, 2026
+
+For insurers, foreign reinsurance branches, brokers, corporate agents, third-party administrators and other intermediaries. Annexure II sorts intermediaries into three classes by insurance revenue, with different controls, and foreign reinsurance branches may comply or explain. Only the parts a security operations centre touches are listed. [Read the rule](https://irdai.gov.in/document-detail?documentId=9189223).
+
+| Duty | Where | Who can prove it |
+| --- | --- | --- |
+| Report incidents within 6 hours | Policy 2.10, clause 3.6(3) | Prahari can show its records |
+| Watch for incidents around the clock | Policy 2.10, clause 3.4(3) and (4); section 1.6(3) | Prahari does part of it |
+| Record and classify every incident | Policy 2.10, clauses 3.2 and 3.3 | Prahari can show its records |
+| Have an incident response team and plans | Policy 2.10, clauses 3.1(3) and 3.5; section 1.6(3) | Yours to show |
+| Find the root cause | Policy 2.10, clause 3.7 | Prahari can show its records |
+| Log what systems do and raise alerts | Policy 2.16, clauses 3.1 and 3.2(1) | Prahari does part of it |
+| Keep logs for 180 days | Policy 2.16, clause 3.2(14) | Prahari can show its records |
+| Keep the logs in India | Policy 2.16, clauses 3.2(12) and (14) | Yours to show |
+| Protect logs from tampering | Policy 2.16, clause 3.2(11) | Prahari does part of it |
+| Keep clocks in step | Policy 2.16, clause 3.2(5) to (7) | Yours to show |
+| Log and review privileged users | Policy 2.16, clause 3.2(2) and (16); policy 2.3, clauses 3.5 and 3.6.1 | Prahari does part of it |
+| Gather and share threat intelligence | Policy 2.18, clauses 3.2 and 3.3 | Prahari does part of it |
+| Investigate with evidence that holds up | Policy 2.20, clause 3.4; policy 2.10, clause 3.7(2) | Prahari does part of it |
+| Have a crisis management plan | Policy 2.18, clause 3.3(3) | Yours to show |
+| Test for weaknesses | Policy 2.16, clause 3.5.1(2) and (3) | Yours to show |
+| Run red team exercises | Policy 2.6, technical vulnerability management, items 8 and 9 | Yours to show |
+| Have an independent audit every year | Section 1.10 | Yours to show |
+
+## Telecom Cyber Security Rules, 2024
+
+For companies that provide telecom services or run telecom networks, as amended in October 2025. Rules marked CTI are from the Critical Telecommunication Infrastructure Rules, 2024, and apply only to networks the government has declared critical. A business that only uses phone numbers to identify its customers has other duties, which are not listed. The government sets some periods and forms on its portal, which was not read. [Read the rule](https://www.dot.gov.in/static/uploads/2026/10/4942fd5009e1be49adf1cfb3a8fa6ff8.pdf).
+
+| Duty | Where | Who can prove it |
+| --- | --- | --- |
+| Report incidents within 6 hours | Rule 7(1)(a) | Prahari can show its records |
+| Give the details within 24 hours | Rule 7(1)(b) | Prahari can show its records |
+| Have a security operations centre | Rule 4(4)(h)(i) | Prahari does part of it |
+| Keep details of who attacks you | Rule 4(4)(h)(ii) | Prahari does part of it |
+| Keep the logs the rules name | Rule 4(4)(h)(iii) to (vi) | Prahari does part of it |
+| Respond in time and limit the damage | Rule 4(4)(c) and (d) | Prahari can show its records |
+| Learn from each incident | Rule 4(4)(a)(v) | Prahari does part of it |
+| Help investigators | Rule 4(4)(h)(vii) | Prahari does part of it |
+| Adopt a security policy and tell the government | Rule 4(4)(a) and (b) | Yours to show |
+| Audit the network | Rule 4(4)(f) | Yours to show |
+| Appoint a Chief Telecommunication Security Officer | Rule 6 | Yours to show |
+| Critical networks: report within 6 hours of the incident | CTI rule 7(1)(j) | Prahari can show its records |
+| Critical networks: keep logs for 2 years | CTI rule 7(1)(c) and (h) | Prahari does part of it |
+| Critical networks: control remote access from abroad | CTI rule 7(2) | Yours to show |
+| Critical networks: know what you run and its risks | CTI rule 7(1)(b), (e), (f) and (k) | Yours to show |
+| Critical networks: plan for incidents and disasters | CTI rules 6(2)(e) and 7(1)(i) | Yours to show |
+
 ## What the proofs read
 
 | Proof | What counts |
@@ -132,6 +179,9 @@ The rules listed take effect in May 2027, eighteen months after publication. Con
 
 ## Not covered yet
 
-There is no checklist for insurers (IRDAI), telecom operators or government
-departments. RBI's list follows the directions for commercial banks; other kinds of
-RBI-regulated entity have their own, with different paragraph numbers.
+There is no checklist for government departments beyond CERT-In's, or for businesses
+that only use phone numbers to identify their customers, which the telecom rules call
+TIUEs. The telecom rules leave some periods, such as how long to keep a centre's logs,
+to the government's portal, which was not read. RBI's list follows the directions for
+commercial banks; other kinds of RBI-regulated entity have their own, with different
+paragraph numbers.

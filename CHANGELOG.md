@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Compliance checklists for insurers and telecom companies.** IRDAI's 2026 guidelines
+  and the Telecom Cyber Security Rules, with the extra rules for critical networks. The
+  Compliance page now lists 84 duties from six Indian rule books.
+- **A clock for IRDAI.** Its guidelines ask for the 6 hour CERT-In report to be copied to
+  it, so a case can track that too.
+
 ## [25.3.0] - 2026-12-26
 
 ### Added

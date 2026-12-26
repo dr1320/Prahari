@@ -51,17 +51,17 @@ Checked 2026-12-25 against the regulator's own text unless it says otherwise:
   incidents under the CERT-In directions, and the SEBI portal and every other
   incident within 24 hours.
 * ``telecom_initial`` / ``telecom_details``: Telecommunications (Telecom Cyber
-  Security) Rules, 2024, as amended. The August 2024 draft counted from
-  occurrence; the notified rules count from awareness. Read as quoted by a
-  search of India Code, not opened.
+  Security) Rules, 2024, rule 7(1), read in the ministry's text as amended in
+  October 2025. The August 2024 draft counted from occurrence; the notified
+  rules count from awareness.
 * ``telecom_critical``: Telecommunications (Critical Telecommunication
   Infrastructure) Rules, 2024: six hours from **occurrence**.
 * ``dpdp_board``: Digital Personal Data Protection Rules, 2025, rule 7(2)(b),
   read in the gazette. Not in force until eighteen months after publication.
 
-IRDAI is not here. Its guidelines were replaced in April 2026 and the new
-annexure has not been read; the 2023 text pointed insurers at CERT-In's six
-hours, which ``cert_in`` covers.
+* ``irdai_copy``: IRDAI Information and Cyber Security Guidelines, 2026, policy
+  2.10, clause 3.6(3): report to CERT-In within six hours of noticing or being
+  told, "with a copy to IRDAI". The copy is read as due at the same time.
 
 Times are stored in UTC. A draft for an Indian authority shows IST beside it.
 """
@@ -139,6 +139,14 @@ RULES: Final[dict[str, RegimeRule]] = {
         authority="SEBI, on its incident reporting portal",
         starts_from="when the incident was noticed, detected or brought to notice",
         hours=24,
+    ),
+    "irdai_copy": RegimeRule(
+        key="irdai_copy",
+        label="IRDAI copy of the incident report",
+        authority="IRDAI, as a copy of the report to CERT-In",
+        starts_from="when the incident was noticed or brought to notice",
+        hours=6,
+        note="Report to CERT-In as well: the guidelines ask for one report, copied to IRDAI.",
     ),
     "telecom_initial": RegimeRule(
         key="telecom_initial",

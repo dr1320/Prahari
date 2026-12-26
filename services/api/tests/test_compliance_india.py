@@ -17,6 +17,7 @@ from typing import Any
 import httpx
 import pytest
 import pytest_asyncio
+import yaml
 from app.api.v1.deps import CurrentUser, get_current_user
 from app.api.v1.endpoints.compliance_framework import resolve_framework, router
 from app.db.clickhouse import LakeQueryResult
@@ -34,7 +35,7 @@ INDIA = compliance_india.BY_ID
 # ── the text ───────────────────────────────────────────────────────────────
 
 
-@pytest.mark.parametrize("slug", ["cert_in", "rbi", "sebi_cscrf", "dpdp"])
+@pytest.mark.parametrize("slug", ["cert_in", "rbi", "sebi_cscrf", "dpdp", "irdai", "telecom"])
 def test_the_console_reaches_each_checklist(slug: str) -> None:
     assert resolve_framework(slug) in INDIA
 
@@ -43,7 +44,7 @@ def test_every_duty_says_what_where_and_who() -> None:
     for framework, duties in INDIA.items():
         for duty in duties.values():
             where = f"{framework} {duty.id}"
-            assert duty.asks and duty.how and duty.reference, where
+            assert isinstance(duty.id, str) and duty.asks and duty.how and duty.reference, where
             assert duty.support in ("evidence", "partly", "yours"), where
             # Claiming a record needs a way to read it; disclaiming a duty rules one out.
             assert duty.support != "evidence" or duty.proof, where
@@ -58,9 +59,22 @@ def test_the_guide_lists_the_same_duties() -> None:
 
 
 def test_the_reporting_clocks_named_exist() -> None:
-    assert {"cert_in", "rbi_cyber_incident", "sebi_cscrf", "sebi_cscrf_portal", "dpdp_board"} <= set(RULES)
-    hours = {"cert_in": 6, "rbi_cyber_incident": 6, "sebi_cscrf": 6, "sebi_cscrf_portal": 24, "dpdp_board": 72}
-    assert {key: RULES[key].hours for key in hours} == hours
+    data = yaml.safe_load((Path(compliance_india.__file__).parents[1] / "data/compliance_india.yaml").read_text(encoding="utf-8"))
+    data.pop("checked")
+    proofs = [duty.get("proof") for entry in data.values() for duty in entry["duties"]]
+    named = {regime for proof in proofs if isinstance(proof, dict) for regime in proof.get("reports_filed", [])}
+    # Each titled with the same number of hours as the clock it reads.
+    assert {key: RULES[key].hours for key in named} == {
+        "cert_in": 6,
+        "rbi_cyber_incident": 6,
+        "sebi_cscrf": 6,
+        "sebi_cscrf_portal": 24,
+        "dpdp_board": 72,
+        "irdai_copy": 6,
+        "telecom_initial": 6,
+        "telecom_details": 24,
+        "telecom_critical": 6,
+    }
 
 
 # ── the proofs ─────────────────────────────────────────────────────────────
@@ -131,7 +145,7 @@ async def api() -> AsyncIterator[Api]:
         await engine.dispose()
 
 
-@pytest.mark.parametrize("framework", ["cert_in", "rbi", "sebi_cscrf", "dpdp"])
+@pytest.mark.parametrize("framework", ["cert_in", "rbi", "sebi_cscrf", "dpdp", "irdai", "telecom"])
 async def test_an_empty_organisation_proves_nothing(api: Api, framework: str) -> None:
     results = await api.results(framework)
     assert [r for r in results.values() if r["outcome"] == "collected"] == []

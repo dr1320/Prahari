@@ -30,6 +30,18 @@ const INDIA = [
     description: 'Safeguards for personal data and what to do after a breach. In force from May 2027.',
     badge: 'Personal data',
   },
+  {
+    id: 'irdai',
+    name: 'IRDAI guidelines',
+    description: 'What the 2026 information and cyber security guidelines ask of insurers and intermediaries.',
+    badge: 'Insurance',
+  },
+  {
+    id: 'telecom',
+    name: 'Telecom Cyber Security Rules',
+    description: 'Reporting, monitoring and records for telecom companies, and the extra rules for critical networks.',
+    badge: 'Telecom',
+  },
 ];
 
 const INTERNATIONAL = [
