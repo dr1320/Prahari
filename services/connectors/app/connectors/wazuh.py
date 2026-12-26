@@ -323,6 +323,11 @@ class WazuhConnector(BaseConnector):
     checkpoint_time_field = ("@timestamp",)
     checkpoint_id_field = ("_id",)
 
+    #: Kavach EDR and any Wazuh cluster run several managers, each shipping its
+    #: own alerts, some over slow links. One manager's alert can be searchable
+    #: minutes after a newer one from another.
+    checkpoint_overlap_seconds = 300
+
     def _row_time(self, row: dict[str, Any]) -> str:
         source = row.get("_source")
         value = (source or {}).get("@timestamp") if isinstance(source, dict) else None

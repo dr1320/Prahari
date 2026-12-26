@@ -19,6 +19,7 @@ from types import SimpleNamespace
 import pytest
 from app.api.v1.endpoints import approvals as endpoint
 from app.services.actions_client import ActionsServiceError
+from app.services.playbook_step_dispatch import Connection, StepDispatchReport
 
 TENANT = uuid.uuid4()
 USER = uuid.uuid4()
@@ -239,3 +240,63 @@ class TestThePrincipalReachesTheActionsService:
         await endpoint._dispatch_decision(_row(), _user(), approve=True)
 
         assert calls["decide"][0]["approver"]["roles"] == ["soc_lead"]
+
+
+class TestTheActionRunsOnTheConnectedProduct:
+    """Found by isolating a real computer: approved, recorded as executed, and
+    still on the network, because no credentials were ever looked up."""
+
+    @pytest.fixture
+    def found(self, monkeypatch: pytest.MonkeyPatch) -> dict:
+        answer: dict = {"value": None}
+
+        async def _connection_for(_db, **kwargs):
+            answer["asked"] = kwargs
+            if isinstance(answer["value"], Exception):
+                raise answer["value"]
+            return answer["value"]
+
+        monkeypatch.setattr(endpoint, "connection_for", _connection_for)
+        return answer
+
+    @pytest.mark.asyncio
+    async def test_the_saved_connection_goes_with_the_approval_and_not_the_submission(self, calls: dict, found: dict) -> None:
+        found["value"] = Connection("crowdstrike", {"base_url": "https://m", "client_secret": "s3cret"})
+        result = await endpoint._dispatch_decision(_row(), _user(), approve=True, db=object())
+
+        assert result["state"] == "executed" and result["vendor_id"] == "crowdstrike"
+        assert calls["decide"][0]["connection"] == {
+            "vendor_id": "crowdstrike",
+            "auth_config": {"base_url": "https://m", "client_secret": "s3cret"},
+        }
+        assert "s3cret" not in str(calls["submit"]), "the submission is stored, so it holds no credentials"
+        assert "s3cret" not in str(result), "and neither does what is kept on the approval"
+        assert found["asked"]["tenant_id"] == TENANT
+
+    @pytest.mark.asyncio
+    async def test_with_nothing_connected_it_says_so_and_submits_nothing(self, calls: dict, found: dict) -> None:
+        found["value"] = StepDispatchReport(
+            capability="isolate_host", status="no_integration", executed=False, summary="this tenant has no enabled connector."
+        )
+        result = await endpoint._dispatch_decision(_row(), _user(), approve=True, db=object())
+
+        assert result == {"state": "failed", "stage": "connection", "detail": "this tenant has no enabled connector"}
+        assert calls["submit"] == [] and calls["decide"] == []
+
+    @pytest.mark.asyncio
+    async def test_a_denial_needs_no_connection(self, calls: dict, found: dict) -> None:
+        found["value"] = RuntimeError("must not be asked")
+        assert (await endpoint._dispatch_decision(_row(), _user(), approve=False, db=object()))["state"] == "declined"
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(("status", "state"), [("failed", "failed"), ("reconciliation_required", "unknown"), ("completed", "executed")])
+    async def test_the_outcome_is_read_from_the_answer(self, calls: dict, monkeypatch: pytest.MonkeyPatch, status: str, state: str) -> None:
+        """The action service answers 200 for an action that ran and failed."""
+
+        async def _decide(**_kwargs):
+            return {"status": status, "error": "the agent is not connected"}
+
+        monkeypatch.setattr(endpoint, "decide_action", _decide)
+        result = await endpoint._dispatch_decision(_row(), _user(), approve=True)
+        assert result["state"] == state
+        assert state == "executed" or result["detail"] == "the agent is not connected"

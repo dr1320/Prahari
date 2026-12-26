@@ -95,6 +95,8 @@ async def test_the_staged_advance_lands_on_the_newest_event_read() -> None:
 
     staged = connector.get_checkpoint()
     (newest_out,) = [event for event in out if event["event_type"] == "File Scanned"]
+    assert staged is not None
+    staged.pop("recent")
     assert staged == {"time": newest["ts"], "id": newest_out["external_id"]}
 
 

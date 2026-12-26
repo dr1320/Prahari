@@ -142,6 +142,7 @@ paths = [
   "services/actions/app/services/credential_resolver.py",
   "services/actions/app/services/rollback.py",
   "services/actions/app/services/verification.py",
+  "services/actions/tests/test_approved_action_reaches_the_product.py",
   "services/actions/tests/test_live_action_builtins.py",
   "services/actions/tests/test_wazuh_client.py",
   "services/ingest/internal/activity/actor.go",

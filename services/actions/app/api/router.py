@@ -17,6 +17,9 @@ from pydantic import BaseModel, Field
 
 from app.core.config import get_settings
 from app.executor_metrics import record_dispatch
+from app.live_actions.builtins import is_simulation
+from app.live_actions.dispatcher import dispatch as dispatch_live
+from app.live_actions.models import LiveActionRequest, LiveActionStatus
 from app.models.action import (
     ACTION_BLAST_RADIUS,
     ActionPrincipal,
@@ -40,6 +43,7 @@ from app.services import action_store, undo
 from app.services.action_store import ActionIntentConflict, ActionStoreUnavailable, ClaimOutcome
 from app.services.approval_gate import apply_matrix
 from app.services.blast_radius import BlastRadiusGate
+from app.services.credential_resolver import ProtectedParameterOverride, resolve_params
 from app.services.executor_registry import EXECUTOR_REGISTRY
 from app.services.timeline_client import TimelineClientError, post_timeline_event
 from app.services.verification import PostActionVerifier, VerificationOutcome
@@ -138,6 +142,17 @@ async def _apply_outcome(
     had accepted was recorded as ``failed`` — the reading whose obvious remedy
     is to run it again.
     """
+    if result is not None and result.status == ActionStatus.COMPLETED and is_simulation(result.output or {}):
+        # The executor had no credentials and changed nothing. Recorded as
+        # completed, this told an analyst a computer was isolated when it was
+        # still on the network.
+        record["status"] = ActionStatus.FAILED
+        record["output"] = result.output
+        record["error"] = (
+            "not carried out: no connected product was used, so nothing was changed. "
+            "Approve it in the console, which uses the saved connection."
+        )
+        return
     if result is not None and result.status == ActionStatus.COMPLETED:
         record["status"] = ActionStatus.COMPLETED
         record["output"] = result.output
@@ -172,7 +187,71 @@ async def _apply_outcome(
     record["error"] = reported
 
 
-async def _dispatch_claimed(record: dict[str, Any], request: ActionRequest) -> dict[str, Any]:
+class ApprovedConnection(BaseModel):
+    """The integration an approved action runs with, sent with the approval.
+
+    Used for the one call and never written to the action record.
+    """
+
+    model_config = {"extra": "forbid"}
+
+    vendor_id: str = Field(min_length=1, max_length=64)
+    auth_config: dict[str, Any] = Field(repr=False)
+
+
+async def _run_on_connection(record: dict[str, Any], request: ActionRequest, connection: ApprovedConnection) -> None:
+    """Run an approved action against the tenant's own product.
+
+    Goes through the live-action dispatcher, so the kill switch, the tenant's
+    blocks and the destination checks apply to an approved action as they do to
+    an unattended one.
+    """
+    result = await dispatch_live(
+        LiveActionRequest(
+            capability=request.action_type.value,
+            vendor_id=connection.vendor_id,
+            target=request.target,
+            params=dict(request.parameters or {}),
+            auth_config=connection.auth_config,
+            tenant_id=request.tenant_id,
+            case_id=request.incident_id,
+            requested_by=request.requested_by,
+        ),
+        approved=True,
+    )
+    details = {key: value for key, value in result.details.items() if key != "rollback_data"}
+    record["output"] = {"vendor": connection.vendor_id, "summary": result.summary, **details}
+    record["vendor_id"] = connection.vendor_id
+    if result.status is LiveActionStatus.SUCCEEDED:
+        captured = result.details.get("rollback_data")
+        record["status"] = ActionStatus.COMPLETED
+        record["rollback_data"] = {
+            "hostname": request.target,
+            **(captured if isinstance(captured, dict) else {}),
+            "vendor": connection.vendor_id,
+        }
+        if "verification" in details:
+            record["verification"] = {"outcome": details["verification"], "reason": details.get("verification_reason", "")}
+        record.pop("error", None)
+    elif result.status is LiveActionStatus.AWAITING_COMPLETION:
+        record["status"] = ActionStatus.RECONCILIATION_REQUIRED
+        record["error"] = result.summary
+    elif result.status is LiveActionStatus.FAILED and result.error != "executor_not_found":
+        # The vendor may have acted and dropped its answer, so it is asked,
+        # with the credentials the action used.
+        try:
+            params = resolve_params(connection.vendor_id, connection.auth_config, extra=request.parameters)
+        except ProtectedParameterOverride:
+            params = {}
+        await _apply_outcome(record, request.model_copy(update={"parameters": params}), None, result.error or result.summary)
+    else:
+        # Blocked, simulated, or nothing to run it: the
+        # product was not contacted, which is not a success.
+        record["status"] = ActionStatus.FAILED
+        record["error"] = f"not carried out: {result.summary}"
+
+
+async def _dispatch_claimed(record: dict[str, Any], request: ActionRequest, connection: ApprovedConnection | None = None) -> dict[str, Any]:
     """Run an action whose execution this process has already claimed.
 
     The claim is the durable authorization for the vendor call, so by the time
@@ -182,7 +261,14 @@ async def _dispatch_claimed(record: dict[str, Any], request: ActionRequest) -> d
     that nobody knows.
     """
     executor = EXECUTOR_REGISTRY.get(request.action_type)
-    if executor is None:
+    if connection is not None:
+        try:
+            await _run_on_connection(record, request, connection)
+        except Exception as exc:  # noqa: BLE001 — never leave a claimed action without an outcome
+            logger.error("Action execution failed", action_id=str(request.id), error_type=type(exc).__name__, exc_info=True)
+            record["status"] = ActionStatus.RECONCILIATION_REQUIRED
+            record["error"] = f"execution failed ({type(exc).__name__})"
+    elif executor is None:
         record["status"] = ActionStatus.FAILED
         record["error"] = f"No executor found for action type: {request.action_type}"
     else:
@@ -432,6 +518,7 @@ async def approve_action(
     action_id: str,
     approver: ActionPrincipal | None = None,
     chatops_approver: ChatOpsApprover | None = None,
+    connection: ApprovedConnection | None = None,
     _auth: None = Depends(require_service_auth),
 ):
     """Approve a pending action (human-in-the-loop gate).
@@ -497,9 +584,9 @@ async def approve_action(
         principal=bound,
     )
 
-    record = await _dispatch_claimed(claimed, request)
+    record = await _dispatch_claimed(claimed, request, connection)
     logger.info(
-        "Action approved and executed",
+        "Action approved",
         action_id=action_id,
         status=record["status"],
         approved_by=bound.user_id if bound else None,

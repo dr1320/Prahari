@@ -485,6 +485,15 @@ class WazuhIsolateHost(LiveActionExecutor):
             "isolation sent to {target}; Kavach alert 100700 confirms it",
         )
 
+    async def rollback(self, result: LiveActionResult, params: dict[str, Any] | None = None) -> bool:
+        """Reconnect the computer this isolation cut off."""
+        hostname = str((result.details.get("rollback_data") or {}).get("hostname") or "")
+        client = _wazuh_client(params or {})
+        if not hostname or client is None:
+            return False
+        await client.lift_containment(hostname)
+        return True
+
 
 @apply_contract
 class WazuhUnisolateHost(LiveActionExecutor):

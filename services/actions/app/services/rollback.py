@@ -92,8 +92,10 @@ async def _reverse_isolate(target: str, params: dict[str, Any]) -> RollbackResul
     cs = _cs_client(params)
     if cs is not None:
         device_id = await cs.get_device_id(target)
-        if device_id:
-            await cs.lift_containment(device_id)
+        if not device_id:
+            # Said "lifted" here, over a computer that stayed cut off.
+            return RollbackResult(True, False, False, "crowdstrike", f"CrowdStrike knows no device named {target}")
+        await cs.lift_containment(device_id)
         return RollbackResult(True, True, False, "crowdstrike", f"lifted containment on {target}")
     mde = _mde_client(params)
     if mde is not None:

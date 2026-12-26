@@ -23,7 +23,7 @@ import math
 from abc import ABC, abstractmethod
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from enum import Enum
 from typing import TYPE_CHECKING, Any, Literal
 
@@ -777,10 +777,12 @@ class BaseConnector(ABC):
     #: while keeping the worst-case backlog query bounded.
     max_checkpoint_lookback_seconds: int = 7 * 24 * 3600
 
-    #: Clock-skew cushion added when the window opens at the cursor: the
-    #: cursor time was minted by the *source*, and the window is computed
-    #: against this host's clock. Re-reading one extra minute costs only
-    #: rows :meth:`apply_checkpoint` already drops.
+    #: How far behind the cursor each window still reads. It covers clock skew
+    #: (the cursor time was minted by the *source*, the window is computed
+    #: against this host's clock) and it is how late a row may become readable
+    #: after a newer one: two managers that write to one index do not finish in
+    #: event order. :meth:`apply_checkpoint` keeps a row in this stretch unless
+    #: the cursor's ``recent`` says it was already taken.
     checkpoint_overlap_seconds: int = 60
 
     #: Staged by :meth:`apply_checkpoint`, read by the scheduler after ingest
@@ -788,6 +790,15 @@ class BaseConnector(ABC):
     #: introduced inside a branch.
     _incoming_checkpoint: dict[str, str] | None = None
     _next_checkpoint: dict[str, Any] | None = None
+
+    #: Tokens of the rows already taken within the overlap behind the cursor.
+    #: ``None`` for a cursor stored before this was recorded, or written by
+    #: hand: everything at or behind such a cursor counts as taken.
+    _incoming_recent: frozenset[str] | None = None
+
+    #: Where a poll with no cursor opened its window. If it reads nothing, this
+    #: becomes the cursor, so the next poll covers the same stretch again.
+    _first_window_start: datetime | None = None
 
     #: Identities seeded from the persisted cursor, in the order they were
     #: last seen, so the bound forgets the oldest first.
@@ -839,6 +850,7 @@ class BaseConnector(ABC):
         """Seed the poll with the last-accepted cursor (the scheduler owns it)."""
         self._incoming_checkpoint = None
         self._incoming_seen = ()
+        self._incoming_recent = None
         if not isinstance(checkpoint, dict):
             return
         if self.dedup_identity_field:
@@ -853,6 +865,9 @@ class BaseConnector(ABC):
             return
         if checkpoint.get("time") or checkpoint.get("id"):
             self._incoming_checkpoint = {"time": str(checkpoint.get("time") or ""), "id": str(checkpoint.get("id") or "")}
+            recent = checkpoint.get("recent")
+            if isinstance(recent, list):
+                self._incoming_recent = frozenset(str(token) for token in recent if token)
 
     def get_checkpoint(self) -> dict[str, Any] | None:
         """The advanced cursor after a fetch, or ``None`` if nothing moved.
@@ -890,12 +905,13 @@ class BaseConnector(ABC):
         binding is logged at warning because it is the point where this
         protection stops and real loss resumes. With no usable cursor —
         first poll, a connector that does not checkpoint, or an unparseable
-        stored time — the answer is ``since_seconds`` unchanged, which is
-        exactly today's behaviour.
+        stored time — the answer is ``since_seconds`` unchanged. The first poll
+        also notes where that window opened: see :meth:`apply_checkpoint`.
         """
         cursor = self._incoming_checkpoint or {}
         raw_time = str(cursor.get("time") or "")
         if not raw_time:
+            self._first_window_start = (now or datetime.now(UTC)) - timedelta(seconds=since_seconds)
             return since_seconds
         cursor_time = _parse_checkpoint_time(raw_time)
         if cursor_time is None:
@@ -937,7 +953,10 @@ class BaseConnector(ABC):
         read costs a re-request, never a lost row.
         """
         lookback = max(1, int(since_seconds))
-        return max(2 * lookback, self.checkpointed_since_seconds(lookback, now=now))
+        window = max(2 * lookback, self.checkpointed_since_seconds(lookback, now=now))
+        if self._first_window_start is not None:
+            self._first_window_start -= timedelta(seconds=window - lookback)
+        return window
 
     # ----------------------------- acknowledgement (phase 3) -----------------
     #
@@ -1081,6 +1100,15 @@ class BaseConnector(ABC):
         old text comparison, so a vendor that stops sending ISO timestamps
         degrades to the previous behaviour instead of dropping rows a parse
         failure cannot place.
+
+        Two rows a plain high-water mark loses are kept:
+
+        * One that became readable after a newer row was taken. Within
+          ``checkpoint_overlap_seconds`` of the cursor, only a row the cursor
+          names in ``recent`` counts as taken.
+        * One that became readable after a first poll that read nothing. That
+          poll had no cursor to hold its window open, so the next one started
+          where the clock said. It now stages the start of its own window.
         """
         if self.dedup_identity_field:
             return self._apply_identity_dedup(rows)
@@ -1092,14 +1120,19 @@ class BaseConnector(ABC):
         cursor_time = _parse_checkpoint_time(str(cursor.get("time") or ""))
         cursor_key = (str(cursor.get("time") or ""), str(cursor.get("id") or ""))
 
+        overlap = timedelta(seconds=self.checkpoint_overlap_seconds)
         fresh: list[dict[str, Any]] = []
         for row in ordered:
             if cursor_key[0]:
                 row_time = _parse_checkpoint_time(self._row_time(row))
                 if row_time is not None and cursor_time is not None:
-                    if (row_time, self._row_id(row)) <= (cursor_time, cursor_key[1]):
+                    if (row_time, self._row_id(row)) <= (cursor_time, cursor_key[1]) and not (
+                        row_time >= cursor_time - overlap and self._is_late_arrival(row)
+                    ):
                         continue
-                elif (self._row_time(row), self._row_id(row)) <= cursor_key:
+                # A cursor with no id came from the clock, not from a row, so
+                # it is no measure of a time that cannot be parsed.
+                elif cursor_key[1] and (self._row_time(row), self._row_id(row)) <= cursor_key:
                     continue
             fresh.append(row)
 
@@ -1107,11 +1140,34 @@ class BaseConnector(ABC):
         # accept is the bug the scheduler's ordering exists to avoid: a batch
         # that ingest rejects must be re-read, not skipped.
         if fresh:
-            last = fresh[-1]
-            self._next_checkpoint = {"time": self._row_time(last), "id": self._row_id(last)}
-        else:
+            # A batch of late arrivals alone must not move the cursor back.
+            newest: dict[str, Any] = {"time": self._row_time(fresh[-1]), "id": self._row_id(fresh[-1])}
+            newest_time = _parse_checkpoint_time(newest["time"])
+            if cursor_time is not None and newest_time is not None and (newest_time, newest["id"]) < (cursor_time, cursor_key[1]):
+                newest, newest_time = {"time": cursor_key[0], "id": cursor_key[1]}, cursor_time
+            self._next_checkpoint = newest
+            if newest_time is not None:
+                # This poll read the whole overlap, so what it read there is
+                # everything the next one must recognise.
+                floor = newest_time - overlap
+                taken = [
+                    self._row_id(row)
+                    for row in ordered
+                    if self._row_id(row) and (stamp := _parse_checkpoint_time(self._row_time(row))) is not None and stamp >= floor
+                ]
+                self._next_checkpoint["recent"] = self.seen_tokens(taken)[-self.max_dedup_identities :]
+        elif cursor_key[0] or self._first_window_start is None:
             self._next_checkpoint = None
+        else:
+            self._next_checkpoint = {"time": self._first_window_start.isoformat(), "id": "", "recent": []}
         return fresh
+
+    def _is_late_arrival(self, row: dict[str, Any]) -> bool:
+        """Whether a row at or behind the cursor is one no poll has taken yet."""
+        row_id = self._row_id(row)
+        if self._incoming_recent is None or not row_id:
+            return False
+        return self.seen_tokens([row_id])[0] not in self._incoming_recent
 
     def _apply_identity_dedup(self, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """Drop rows this cursor has already seen; keep everything else.

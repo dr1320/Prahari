@@ -90,6 +90,8 @@ async def test_the_staged_advance_lands_on_the_newest_creation_read() -> None:
     assert len(out) == 2
 
     staged = connector.get_checkpoint()
+    assert staged is not None
+    staged.pop("recent")
     assert staged == {"time": newest["createdTimestamp"], "id": "44444444-4444-4444-8444-444444444444"}
 
 

@@ -246,7 +246,7 @@ async def test_partial_success_cannot_skip_an_older_alert(monkeypatch: pytest.Mo
     assert first == []
     assert advanced is None
     assert min(windows) > 2 * 3600
-    assert connector.get_checkpoint() == {"time": newer["_source"]["@timestamp"], "id": "newer"}
+    assert (connector.get_checkpoint() or {}).items() >= {"time": newer["_source"]["@timestamp"], "id": "newer"}.items()
 
 
 @pytest.mark.asyncio
@@ -290,14 +290,17 @@ async def test_partial_continuation_defers_the_whole_boundary_instant(
     initial = await connector.fetch_alerts()
     assert [row["alert_id"] for row in initial] == [hit["_id"] for hit in prefix]
     staged = connector.get_checkpoint()
-    assert staged == ({"time": prefix[-1]["_source"]["@timestamp"], "id": prefix[-1]["_id"]} if prefix else None)
+    if prefix:
+        assert (staged or {}).items() >= {"time": prefix[-1]["_source"]["@timestamp"], "id": prefix[-1]["_id"]}.items()
+    else:
+        assert staged is None
     connector.set_checkpoint(staged or cursor)
     assert await connector.fetch_alerts() == []
     assert connector.get_checkpoint() is None
     connector.set_checkpoint(staged or cursor)
     recovered = await connector.fetch_alerts()
     assert [row["alert_id"] for row in recovered] == ["a", *(hit["_id"] for hit in tied), "newer"]
-    assert connector.get_checkpoint() == {"time": newer["_source"]["@timestamp"], "id": "newer"}
+    assert (connector.get_checkpoint() or {}).items() >= {"time": newer["_source"]["@timestamp"], "id": "newer"}.items()
 
 
 @pytest.mark.asyncio
@@ -319,4 +322,5 @@ async def test_partial_continuation_does_not_guess_unknown_timestamps(
 
     connector = _connector(monkeypatch, handler)
     assert await connector.fetch_alerts() == []
-    assert connector.get_checkpoint() is None
+    # No row is named: the cursor is only where this first window opened.
+    assert (connector.get_checkpoint() or {})["id"] == ""

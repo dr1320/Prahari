@@ -41,13 +41,14 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.connector import Connector
-from app.security.credential_vault import CredentialVaultError, get_vault
+from app.security.credential_vault import CredentialVaultError
 from app.services import actions_client, execution_switches
 from app.services.alert_source_link import (
     AlertSourceLink,
     links_for_alert,
     record_writeback,
 )
+from app.services.playbook_step_dispatch import connection_config
 
 logger = structlog.get_logger(__name__)
 
@@ -414,7 +415,7 @@ async def _write_one(
     auth_config: dict[str, Any] = {}
     if connector is not None:
         try:
-            auth_config = get_vault().decrypt_dict(connector.auth_config or {})
+            auth_config = connection_config(connector)
         except CredentialVaultError as exc:
             return await _record(
                 db,
@@ -429,7 +430,6 @@ async def _write_one(
                     detail=f"credential decryption failed: {exc}",
                 ),
             )
-        auth_config.update(_operational_config(connector))
 
     params: dict[str, Any] = {
         "disposition": disposition,
@@ -477,22 +477,6 @@ async def _write_one(
         disposition=disposition,
         outcome=_interpret(link, body, dry_run=dry_run),
     )
-
-
-def _operational_config(connector: Connector) -> dict[str, Any]:
-    """Non-secret per-instance settings the writeback needs.
-
-    Today that is QRadar's closing reason id, which is deployment-specific and
-    which QRadar refuses a close without. Read from ``connector_config``
-    rather than ``auth_config`` because it is configuration, not a secret, and
-    it must not be encrypted at rest as though it were one.
-    """
-    config = connector.connector_config or {}
-    out: dict[str, Any] = {}
-    for key in ("closing_reason_id", "owner", "owner_upn"):
-        if config.get(key) is not None:
-            out[key] = config[key]
-    return out
 
 
 def _interpret(link: AlertSourceLink, body: dict[str, Any], *, dry_run: bool) -> WritebackOutcome:

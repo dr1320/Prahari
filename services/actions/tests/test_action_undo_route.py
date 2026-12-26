@@ -387,20 +387,20 @@ class TestStateGuards:
         assert response.status_code == 400
 
     def test_a_verb_whose_reversal_cannot_take_credentials_is_refused_up_front(self, client: TestClient, splunk: _FakeSplunk):
-        """isolate_host's legacy rollback takes no params, so per-call
+        """disable_user's legacy rollback takes no params, so per-call
         credentials cannot reach it; the route refuses before grading rather
         than queueing an approval for an undo that can never run."""
         action_id = _seed_completed(
             LiveActionResult(
                 request_id=uuid4(),
                 status=LiveActionStatus.SUCCEEDED,
-                capability="isolate_host",
-                vendor_id="crowdstrike",
-                summary="contained",
-                details={"rollback_data": {"vendor": "crowdstrike", "device_id": "dev-1"}},
+                capability="disable_user",
+                vendor_id="okta",
+                summary="suspended",
+                details={"rollback_data": {"vendor": "okta", "user_id": "00u1"}},
             ),
-            action_type="isolate_host",
-            target="WKSTN-01",
+            action_type="disable_user",
+            target="ana@example.com",
         )
 
         response = _undo(client, action_id, approver=APPROVER.model_dump(mode="json"))

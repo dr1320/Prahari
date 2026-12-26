@@ -48,6 +48,7 @@ from app.services import responsibility as responsibility_svc
 from app.services.actions_client import ActionsServiceError, decide_action, submit_action
 from app.services.approval_delivery import deliver_approval
 from app.services.branding.resolver import resolve_branding
+from app.services.playbook_step_dispatch import StepDispatchReport, connection_for
 
 logger = logging.getLogger(__name__)
 
@@ -536,7 +537,7 @@ async def decide_approval(
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail=(
-                f"Decision recorded, but the action service refused it: {dispatch.get('detail')}. "
+                f"Decision recorded, but the action was not carried out: {dispatch.get('detail')}. "
                 "The approval row reflects your decision; the action did not run."
             ),
         )
@@ -547,8 +548,8 @@ async def decide_approval(
         raise HTTPException(
             status_code=status.HTTP_504_GATEWAY_TIMEOUT,
             detail=(
-                f"Decision recorded, but the action service did not answer: {dispatch.get('detail')}. "
-                "Whether the action ran is not yet known — check the action's status before deciding again."
+                f"Decision recorded, but the outcome is not known: {dispatch.get('detail')}. "
+                "The action may or may not have run. Check the target before deciding again."
             ),
         )
 
@@ -635,6 +636,23 @@ async def _dispatch_decision(
     if not isinstance(requester, dict) or not requester.get("user_id"):
         requester = None
 
+    # Which connected product runs it, and with what. Looked up before anything
+    # is submitted: an approval nothing can carry out has to say so, and this
+    # used to go ahead without credentials, run a simulation, and be recorded
+    # here as executed while the computer stayed on the network.
+    connection: dict[str, Any] | None = None
+    if approve and db is not None:
+        try:
+            found = await connection_for(
+                db, tenant_id=row.tenant_id, capability=action_type.strip(), vendor_id=str(action.get("vendor_id") or "")
+            )
+        except ActionsServiceError as exc:
+            return {"state": _DISPATCH_FAILED, "stage": "connection", "detail": str(exc)}
+        if isinstance(found, StepDispatchReport):
+            return {"state": _DISPATCH_FAILED, "stage": "connection", "detail": found.summary.rstrip(".")}
+        if found is not None:
+            connection = {"vendor_id": found.vendor_id, "auth_config": found.auth_config}
+
     try:
         await submit_action(
             action_id=action_id,
@@ -665,7 +683,7 @@ async def _dispatch_decision(
         return {"state": state, "stage": "submit", "detail": str(exc)}
 
     try:
-        result = await decide_action(action_id=action_id, approve=approve, approver=principal)
+        result = await decide_action(action_id=action_id, approve=approve, approver=principal, connection=connection)
     except ActionsServiceError as exc:
         logger.warning(
             "Approval dispatch: decision not confirmed",
@@ -674,12 +692,18 @@ async def _dispatch_decision(
         state = _DISPATCH_UNKNOWN if exc.indeterminate else _DISPATCH_FAILED
         return {"state": state, "stage": "decide", "action_id": action_id, "detail": str(exc)}
 
-    return {
-        "state": _DISPATCH_EXECUTED if approve else _DISPATCH_DECLINED,
-        "action_id": action_id,
-        "action_status": result.get("status"),
-        "blast_radius": result.get("blast_radius"),
-    }
+    outcome = {"action_id": action_id, "action_status": result.get("status"), "blast_radius": result.get("blast_radius")}
+    if not approve:
+        return {"state": _DISPATCH_DECLINED, **outcome}
+    if connection is not None:
+        outcome["vendor_id"] = connection["vendor_id"]
+    # The service answers 200 for an action that ran and failed, so the answer
+    # is read rather than assumed.
+    if result.get("status") == "failed":
+        return {"state": _DISPATCH_FAILED, "stage": "execute", **outcome, "detail": str(result.get("error") or "no reason given")}
+    if result.get("status") == "reconciliation_required":
+        return {"state": _DISPATCH_UNKNOWN, "stage": "execute", **outcome, "detail": str(result.get("error") or "no reason given")}
+    return {"state": _DISPATCH_EXECUTED, **outcome}
 
 
 async def _dispatch_undo_decision(

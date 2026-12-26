@@ -178,12 +178,13 @@ connector trusts the indexer's certificate.
 ## Respond through Kavach EDR
 
 Kavach installs response scripts on every endpoint. With the manager API filled
-in, Prahari can run four actions, each approved by an analyst first:
+in, Prahari can run three actions and undo the first. One person asks and a
+different one approves, in the console:
 
 | Action | What happens on the computer |
 |---|---|
 | `isolate_host` | It is cut off from everything but its own EDR servers |
-| `unisolate_host` | It is reconnected |
+| Undo of an isolation | It is reconnected. Both people need the admin role |
 | `kill_process` | One process is ended, by its process id |
 | `quarantine_file` | The file is encrypted and moved where it cannot run |
 
@@ -194,6 +195,12 @@ in, Prahari can run four actions, each approved by an analyst first:
 3. Paste Kavach's `root-ca.pem` into `ca_cert`. It covers the indexer and the manager.
 4. Kavach is on your own network, so set `PRAHARI_SSRF_ALLOW_PRIVATE=1` in `.env`.
    Without it Prahari refuses to call private addresses.
+
+If Prahari cannot carry an action out, because no connected product performs it
+or the product refuses, the approval says so and nothing is recorded as done. An
+approval given in Slack or Teams holds no credentials and fails the same way, so
+approve these in the console. A computer that Kavach isolated by itself, after a
+ransomware decoy was touched, is released in Kavach.
 
 The manager confirms that a command was sent, not that it worked, so a
 successful action reads "sent". For an isolation, Prahari then looks for the

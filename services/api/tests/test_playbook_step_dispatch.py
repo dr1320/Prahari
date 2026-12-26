@@ -259,16 +259,23 @@ class TestWhatItSendsOn:
         self,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
-        """A vendor that needs a base URL is unusable without one, and a URL
-        is configuration rather than a secret."""
+        """The console keeps only secrets in ``auth_config``. A client id or the
+        address of a second API sits beside them, and without it the action
+        cannot run: a short list of names here once left out fourteen products."""
         sent = _wire(
             monkeypatch,
             implementers=["crowdstrike"],
-            connectors=[_Connector("crowdstrike", config={"base_url": "https://edr.internal", "unrelated": "x"})],
+            connectors=[
+                _Connector(
+                    "crowdstrike",
+                    config={"base_url": "https://edr.internal", "client_id": "abc", "poll_interval_seconds": 60, "checkpoint": {"id": "x"}},
+                )
+            ],
         )
         await _run()
         assert sent[0]["auth_config"]["base_url"] == "https://edr.internal"
-        assert "unrelated" not in sent[0]["auth_config"]
+        assert sent[0]["auth_config"]["client_id"] == "abc"
+        assert not {"poll_interval_seconds", "checkpoint"} & set(sent[0]["auth_config"]), "Prahari's own settings stay here"
 
     async def test_the_report_only_carries_fields_that_have_a_value(
         self,

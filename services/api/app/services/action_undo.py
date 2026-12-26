@@ -30,9 +30,9 @@ import structlog
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app._vendor.action_contracts.capability_contracts import contract_for_action_type
-from app.security.credential_vault import CredentialVaultError, get_vault
+from app.security.credential_vault import CredentialVaultError
 from app.services import actions_client
-from app.services.playbook_step_dispatch import _operational_config, _pick_connector
+from app.services.playbook_step_dispatch import _pick_connector, connection_config
 
 logger = structlog.get_logger(__name__)
 
@@ -161,7 +161,7 @@ async def _resolve_reversal_credentials(
         )
 
     try:
-        auth_config = get_vault().decrypt_dict(connector.auth_config or {})
+        auth_config = connection_config(connector)
     except CredentialVaultError as exc:
         # Reported, never downgraded: an undo that silently ran without
         # credentials would be recorded as a vendor refusal, which sends the
@@ -171,7 +171,6 @@ async def _resolve_reversal_credentials(
             503,
             f"credentials for {vendor_id} could not be decrypted, so the reversal did not run",
         ) from exc
-    auth_config.update(_operational_config(connector))
     return vendor_id, auth_config
 
 

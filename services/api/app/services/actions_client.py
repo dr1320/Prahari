@@ -258,8 +258,14 @@ async def decide_action(
     approve: bool,
     approver: dict[str, Any] | None = None,
     chatops_approver: dict[str, Any] | None = None,
+    connection: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Approve or reject a pending action, carrying the deciding identity.
+
+    ``connection`` is the saved integration an approved action runs with:
+    ``vendor_id`` and decrypted ``auth_config``. It goes with the approval and
+    not with the submission, because the submission is stored until somebody
+    decides and a stored action must hold no credentials.
 
     An approval with no resolvable identity is refused upstream by default,
     because separation of duties cannot be evaluated against nobody.
@@ -270,6 +276,8 @@ async def decide_action(
         body["approver"] = approver
     if chatops_approver is not None:
         body["chatops_approver"] = chatops_approver
+    if approve and connection is not None:
+        body["connection"] = connection
     return await _post(f"/api/v1/actions/{action_id}/{verb}", body or None)
 
 

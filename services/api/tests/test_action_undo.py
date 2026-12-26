@@ -29,7 +29,7 @@ from app.api.v1.endpoints import action_undo as endpoint_module
 from app.api.v1.endpoints import approvals as approvals_module
 from app.models.responder import AgentApproval
 from app.services import action_undo as service_module
-from app.services import actions_client
+from app.services import actions_client, playbook_step_dispatch
 from fastapi import Request
 from pydantic import ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -114,7 +114,7 @@ def _wire(
     monkeypatch.setattr(actions_client, "get_action", _get_action, raising=False)
     monkeypatch.setattr(actions_client, "undo_action", _undo_action, raising=False)
     monkeypatch.setattr(service_module, "_pick_connector", _pick)
-    monkeypatch.setattr(service_module, "get_vault", _Vault)
+    monkeypatch.setattr(playbook_step_dispatch, "get_vault", _Vault)
     return sent
 
 

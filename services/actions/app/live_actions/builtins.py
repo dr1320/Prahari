@@ -124,7 +124,7 @@ from .vendor_breadth import VENDOR_BREADTH_EXECUTORS
 logger = structlog.get_logger(__name__)
 
 
-def _detect_simulation(output: dict[str, Any]) -> bool:
+def is_simulation(output: dict[str, Any]) -> bool:
     """Best-effort: legacy executors signal simulation via a ``note`` string.
 
     This is a documented contract — every simulation branch in
@@ -155,7 +155,7 @@ def _to_live_status(legacy_status: ActionStatus, output: dict[str, Any]) -> Live
     """
     if legacy_status == ActionStatus.FAILED:
         return LiveActionStatus.FAILED
-    if _detect_simulation(output):
+    if is_simulation(output):
         return LiveActionStatus.SIMULATED
     if legacy_status == ActionStatus.RUNNING:
         return LiveActionStatus.AWAITING_COMPLETION

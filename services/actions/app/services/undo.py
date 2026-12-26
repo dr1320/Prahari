@@ -157,7 +157,8 @@ def _reversal_route(action_id: str, record: dict[str, Any]) -> tuple[ActionType,
     registry — the caller chooses none of it, which is what keeps an undo
     aimed at the vendor the action actually ran against.
     """
-    raw_type = str(record.get("action_type") or "")
+    stored = record.get("action_type") or ""
+    raw_type = str(getattr(stored, "value", stored))
     try:
         action_type = ActionType(raw_type)
     except ValueError as exc:

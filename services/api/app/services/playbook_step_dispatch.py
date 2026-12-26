@@ -107,10 +107,16 @@ class StepDispatchReport:
         return out
 
 
-#: Connector-instance settings a response action needs that are configuration
-#: rather than secrets, so they must not be encrypted at rest as though they
-#: were. Mirrors ``siem_writeback._operational_config``.
-_OPERATIONAL_KEYS = ("base_url", "region", "closing_reason_id", "owner", "owner_upn", "project_key", "instance_url")
+#: Settings that are Prahari's own, not the product's.
+_INTERNAL_KEYS: frozenset[str] = frozenset({"poll_interval_seconds", "checkpoint", "filter_rules"})
+
+
+@dataclass(frozen=True)
+class Connection:
+    """The saved integration one action will use. Built per call, never stored."""
+
+    vendor_id: str
+    auth_config: dict[str, Any] = field(repr=False)
 
 
 async def dispatch_step(
@@ -170,57 +176,12 @@ async def dispatch_step(
             log=log,
         )
 
-    if not implementers:
-        # Distinct from "this tenant has no integration": nothing in the
-        # product can perform this verb, so no amount of configuration helps.
-        return StepDispatchReport(
-            capability=capability,
-            status="unsupported",
-            executed=False,
-            summary=f"No executor is registered for '{capability}' in this deployment.",
-            detail="A verb must be in both the Capability enum and KNOWN_CAPABILITIES to reach an executor.",
-        )
-
-    connector = await _pick_connector(db, tenant_id=tenant_id, capability=capability, implementers=implementers, pinned=vendor_id)
-    if connector is None:
-        configured = ", ".join(sorted(implementers))
-        return StepDispatchReport(
-            capability=capability,
-            status="no_integration",
-            executed=False,
-            vendor_id=vendor_id,
-            summary=(
-                f"'{capability}' is supported, and this tenant has no enabled connector that performs it."
-                if not vendor_id
-                else f"'{capability}' was pinned to '{vendor_id}', which this tenant has not configured."
-            ),
-            detail=f"vendors that implement it: {configured}",
-        )
-
-    # The executor is named for the product and the connector for the
-    # integration (`aws` vs `aws_cloudtrail`). Dispatching with the
-    # connector's type reached no executor for any vendor whose two names
-    # differ, so every AWS, Defender, Entra and M365 step answered
-    # executor_not_found.
-    resolved_vendor = _executor_for(connector.connector_type, implementers, pinned=vendor_id)
-    log = log.bind(vendor_id=resolved_vendor, connector_type=connector.connector_type)
-
-    try:
-        auth_config = get_vault().decrypt_dict(connector.auth_config or {})
-    except CredentialVaultError as exc:
-        # Reported, never downgraded to a simulation. A step that silently
-        # became a preview because a key would not decrypt is the failure
-        # this whole change exists to remove.
-        log.warning("playbook_step.credentials_undecryptable")
-        return StepDispatchReport(
-            capability=capability,
-            status="failed",
-            executed=False,
-            vendor_id=resolved_vendor,
-            summary=f"Credentials for {resolved_vendor} could not be decrypted, so '{capability}' did not run.",
-            detail=str(exc)[:500],
-        )
-    auth_config.update(_operational_config(connector))
+    connection = await _connect(db, tenant_id=tenant_id, capability=capability, implementers=implementers, pinned=vendor_id)
+    if isinstance(connection, StepDispatchReport):
+        log.info("playbook_step.no_connection", status=connection.status)
+        return connection
+    resolved_vendor, auth_config = connection.vendor_id, connection.auth_config
+    log = log.bind(vendor_id=resolved_vendor)
 
     try:
         body = await actions_client.dispatch_live_action(
@@ -250,6 +211,74 @@ async def dispatch_step(
     report = _interpret(capability, resolved_vendor, body, dry_run=dry_run)
     log.info("playbook_step.dispatched", status=report.status, executed=report.executed)
     return report
+
+
+async def connection_for(
+    db: AsyncSession, *, tenant_id: uuid.UUID, capability: str, vendor_id: str = ""
+) -> Connection | StepDispatchReport | None:
+    """The connection an approved action runs with, or why there is none.
+
+    ``None`` when no connected product performs this verb at all, so there is
+    nothing to look up: a chat message, or an approval of a human step.
+    """
+    implementers = await actions_client.vendors_for_capability(capability)
+    if not implementers:
+        return None
+    return await _connect(db, tenant_id=tenant_id, capability=capability, implementers=implementers, pinned=vendor_id)
+
+
+async def _connect(
+    db: AsyncSession, *, tenant_id: uuid.UUID, capability: str, implementers: list[str], pinned: str
+) -> Connection | StepDispatchReport:
+    """Pick the tenant's connector for this verb and open its credentials."""
+    if not implementers:
+        # Distinct from "this tenant has no integration": nothing in the
+        # product can perform this verb, so no amount of configuration helps.
+        return StepDispatchReport(
+            capability=capability,
+            status="unsupported",
+            executed=False,
+            summary=f"No executor is registered for '{capability}' in this deployment.",
+            detail="A verb must be in both the Capability enum and KNOWN_CAPABILITIES to reach an executor.",
+        )
+
+    connector = await _pick_connector(db, tenant_id=tenant_id, capability=capability, implementers=implementers, pinned=pinned)
+    if connector is None:
+        configured = ", ".join(sorted(implementers))
+        return StepDispatchReport(
+            capability=capability,
+            status="no_integration",
+            executed=False,
+            vendor_id=pinned,
+            summary=(
+                f"'{capability}' is supported, and this tenant has no enabled connector that performs it."
+                if not pinned
+                else f"'{capability}' was pinned to '{pinned}', which this tenant has not configured."
+            ),
+            detail=f"vendors that implement it: {configured}",
+        )
+
+    # The executor is named for the product and the connector for the
+    # integration (`aws` vs `aws_cloudtrail`). Dispatching with the
+    # connector's type reached no executor for any vendor whose two names
+    # differ, so every AWS, Defender, Entra and M365 step answered
+    # executor_not_found.
+    resolved_vendor = _executor_for(connector.connector_type, implementers, pinned=pinned)
+    try:
+        return Connection(resolved_vendor, connection_config(connector))
+    except CredentialVaultError as exc:
+        # Reported, never downgraded to a simulation. A step that silently
+        # became a preview because a key would not decrypt is the failure
+        # this whole change exists to remove.
+        logger.warning("playbook_step.credentials_undecryptable", vendor_id=resolved_vendor, capability=capability)
+        return StepDispatchReport(
+            capability=capability,
+            status="failed",
+            executed=False,
+            vendor_id=resolved_vendor,
+            summary=f"Credentials for {resolved_vendor} could not be decrypted, so '{capability}' did not run.",
+            detail=str(exc)[:500],
+        )
 
 
 async def _dispatch_notify(
@@ -417,9 +446,20 @@ async def _pick_connector(
     return None
 
 
-def _operational_config(connector: Connector) -> dict[str, Any]:
-    config = connector.connector_config or {}
-    return {key: config[key] for key in _OPERATIONAL_KEYS if config.get(key) is not None}
+def connection_config(connector: Connector) -> dict[str, Any]:
+    """Everything the saved connector says about how to reach the product.
+
+    The console stores only *secret* fields in ``auth_config`` and the rest,
+    a client id, a user name, the address of a second API, in
+    ``connector_config``. Reading the first and a short list of the second left
+    fourteen products without a value they need, so an action saved through the
+    console could not run on any of them. The actions service translates the
+    fields it knows for each product and drops the others, so all are sent.
+
+    Raises ``CredentialVaultError`` when the secrets cannot be opened.
+    """
+    settings = {k: v for k, v in (connector.connector_config or {}).items() if k not in _INTERNAL_KEYS and v is not None}
+    return {**settings, **get_vault().decrypt_dict(connector.auth_config or {})}
 
 
 def _interpret(capability: str, vendor_id: str, body: dict[str, Any], *, dry_run: bool) -> StepDispatchReport:

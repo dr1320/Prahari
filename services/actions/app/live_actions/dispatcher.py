@@ -573,8 +573,15 @@ def _first_blocked_destination(params: dict[str, Any]) -> tuple[str, str] | None
     return None
 
 
-async def dispatch(request: LiveActionRequest) -> LiveActionResult:
+async def dispatch(request: LiveActionRequest, *, approved: bool = False) -> LiveActionResult:
     """Run ``request`` through the registered executor and return a result.
+
+    ``approved`` means a person has just approved this very action, on the path
+    that checked who they are (``POST /actions/{id}/approve``). It answers the
+    verdicts that mean "not without a person": a queued approval, and the dry
+    run an action above the tenant's tier is reduced to. The kill switch, a
+    policy block, observe-only mode and every check on where the call may go
+    still apply. No route can set it from a request body.
 
     This function never raises for expected failure modes (unknown
     vendor, executor returning an error, executor raising). It always
@@ -753,10 +760,14 @@ async def dispatch(request: LiveActionRequest) -> LiveActionResult:
         if decision.mode is AutonomyMode.BLOCKED:
             log.warning("live_action.blocked_by_policy", reason=decision.reason)
             return _not_executed(request, LiveActionStatus.BLOCKED, decision)
-        if decision.mode is AutonomyMode.QUEUED_APPROVAL:
+        if approved and decision.mode in (AutonomyMode.QUEUED_APPROVAL, AutonomyMode.DRY_RUN):
+            # Read back afterwards for the reason an unattended action is: the
+            # vendor accepting the call is not the effect being in force.
+            decision = replace(decision, requires_verification=_BLAST_ORDER[decision.blast_radius] >= _BLAST_ORDER[BlastRadius.MEDIUM])
+        elif decision.mode is AutonomyMode.QUEUED_APPROVAL:
             log.info("live_action.queued_for_approval", reason=decision.reason)
             return _not_executed(request, LiveActionStatus.PENDING_APPROVAL, decision)
-        if decision.mode is AutonomyMode.DRY_RUN:
+        elif decision.mode is AutonomyMode.DRY_RUN:
             log.info("live_action.downgraded_to_dry_run", reason=decision.reason)
             request = request.model_copy(update={"dry_run": True})
 

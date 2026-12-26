@@ -66,7 +66,7 @@ def test_order_and_checkpoint_filters_seen_and_advances():
     ]
     fresh = c._order_and_checkpoint(rows)
     assert [r["event_id"] for r in fresh] == ["E11", "E12"]  # stable order restored
-    assert c.get_checkpoint() == {"time": "2026-08-01T00:00:12Z", "id": "E12"}
+    assert (c.get_checkpoint() or {}).items() >= {"time": "2026-08-01T00:00:12Z", "id": "E12"}.items()
 
 
 def test_checkpoint_not_advanced_when_nothing_new():

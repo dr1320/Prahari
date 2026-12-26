@@ -31,6 +31,7 @@ Credential reference
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Any
 
 import structlog
 
@@ -205,8 +206,11 @@ class IsolateHostExecutor(BaseExecutor):
             completed_at=datetime.utcnow(),
         )
 
-    async def rollback(self, result: ActionResult) -> bool:
+    async def rollback(self, result: ActionResult, params: dict[str, Any] | None = None) -> bool:
         """De-isolate the host by actually calling the EDR.
+
+        ``params`` are the tenant's credentials for this one call. The captured
+        state holds none, so without them the reverse could only be simulated.
 
         This used to log "Rolling back isolate_host (de-isolating)" and return
         True without contacting any vendor, so an operator who clicked rollback
@@ -219,7 +223,7 @@ class IsolateHostExecutor(BaseExecutor):
         return await reverse_via_rollback_service(
             ActionType.ISOLATE_HOST,
             hostname,
-            result.rollback_data,
+            {**result.rollback_data, **(params or {})},
             logger,
         )
 

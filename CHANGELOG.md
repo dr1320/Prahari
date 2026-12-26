@@ -15,6 +15,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A clock for IRDAI.** Its guidelines ask for the 6 hour CERT-In report to be copied to
   it, so a case can track that too.
 
+### Fixed
+
+Found by attacking computers watched by Kavach EDR, with DefSIEM and Prahari
+connected to it.
+
+- **An approved response action now happens.** An approval carried no credentials, so
+  isolating a computer ran as a simulation and was recorded as completed while the
+  computer stayed on the network. Approvals now use the saved connection, on the path
+  that honours the kill switch and tenant blocks. Whatever cannot be carried out is
+  recorded as failed.
+- **Response actions get the whole saved connection.** The console keeps only secrets
+  encrypted and the rest beside them, and actions read the first part. CrowdStrike,
+  Defender, Okta, Jira, Kavach and nine more never received a value they need.
+- **Alerts that a source publishes late are not lost.** An alert indexed just after a
+  connector's first poll was never asked for again, and one that arrived after a newer
+  one from another manager was thrown away. Every connector that resumes from a saved
+  position is fixed.
+- **An isolation can be undone** for Kavach, CrowdStrike, Defender and SentinelOne. A
+  device CrowdStrike does not know is no longer reported as released.
+
 ## [25.3.0] - 2026-12-26
 
 ### Added
