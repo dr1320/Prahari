@@ -20,7 +20,7 @@ const LAYERS = [
   },
   {
     label: 'Reason',
-    items: ['Agentic copilot', 'Attack graph', 'MITRE mapper', 'Case builder'],
+    items: ['Prahari AI', 'Attack graph', 'MITRE mapper', 'Case builder'],
     tone: 'border-fuchsia-500/30 bg-fuchsia-500/5 text-fuchsia-100',
   },
   {

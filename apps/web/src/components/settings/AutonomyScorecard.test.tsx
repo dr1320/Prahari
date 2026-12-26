@@ -3,7 +3,7 @@
  *
  * Pins the copilot-default contract: the posture only flips to Autopilot when a
  * high/critical-blast action really does reach a vendor unattended; otherwise it
- * stays Copilot. Also checks the pure compute (distribution by blast radius,
+ * stays Asks first. Also checks the pure compute (distribution by blast radius,
  * auto-exec + unimplemented counts) and the rendered summary.
  *
  * Issue #1243 rewrote what "auto-executes" means here. It used to be
@@ -156,9 +156,9 @@ describe('computeScorecard', () => {
 });
 
 describe('AutonomyScorecard', () => {
-  it('renders the Copilot badge by default', () => {
+  it('renders the Asks first badge by default', () => {
     render(<AutonomyScorecard actions={[action('isolate_host', 'high', 0.92)]} />);
-    expect(screen.getByText('Copilot')).toBeInTheDocument();
+    expect(screen.getByText('Asks first')).toBeInTheDocument();
     expect(screen.getByText(/always require a human/i)).toBeInTheDocument();
   });
 
@@ -170,7 +170,7 @@ describe('AutonomyScorecard', () => {
         actions={[action('isolate_host', 'high', 0.92, false, { auto_executes_at_any_tier: true })]}
       />,
     );
-    expect(screen.getByText('Copilot')).toBeInTheDocument();
+    expect(screen.getByText('Asks first')).toBeInTheDocument();
     expect(screen.getByText(/at the current autonomy tier/i)).toBeInTheDocument();
     expect(screen.queryByText(/no autonomy tier/i)).not.toBeInTheDocument();
   });

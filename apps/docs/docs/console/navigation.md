@@ -16,6 +16,8 @@ shrinks it to icons.
 
 ![The dashboard, with the menu as it first opens](/img/console/dashboard.png)
 
+This picture is from v24.5.0, when Prahari AI was called AI Copilot.
+
 ## The pages
 
 | Group | Page | What it is for |
@@ -27,7 +29,7 @@ shrinks it to icons.
 | | Alerts | Every alert, by user, device or list |
 | | Cases | Alerts grouped into one investigation |
 | | Attack Stories | Alerts linked across devices and days |
-| | AI Copilot | Questions in plain English |
+| | Prahari AI | Questions in plain English |
 | | Shift Handover | Open work passed to the next team |
 | Investigate | Threat Hunting | Ask a question, save it, run it on a schedule |
 | | Search All Data | Events, identities, configuration and threat data |

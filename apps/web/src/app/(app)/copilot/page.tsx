@@ -1,7 +1,7 @@
 import { CopilotView } from '@/components/copilot/CopilotView';
 
 export const metadata = {
-  title: 'AI Copilot',
+  title: 'Prahari AI',
 };
 
 export default function CopilotPage() {

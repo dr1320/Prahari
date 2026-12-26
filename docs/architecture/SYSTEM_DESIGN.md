@@ -406,9 +406,9 @@ A route group inside `apps/web` (Next.js 14) registers as an installable PWA tar
 
 A TypeScript stdio MCP server that exposes 11 Prahari tools (case search, alert detail, IOC pivot, ledger query, detection-as-code lookup, …) to IDE-side AI agents — Claude Code, Cursor, Continue, Cody. This makes Prahari a first-class context source for any analyst writing detections, runbooks, or post-mortems in their editor. The MCP server is read-only by default; write tools require an explicit per-tool capability token.
 
-### 13.5 Investigation Ledger and Ambient Copilot
+### 13.5 Investigation Ledger and Prahari AI
 
-Every prompt, tool invocation, and agent step inside `services/agents` is persisted into the **investigation ledger** — a per-case, append-only log that is replayable end-to-end. The ledger is the substrate for the Ambient Copilot in `apps/web`: a sidebar that shows what the agent is doing right now, why it picked the next tool, and what the analyst can do to redirect it. Combined with the LangGraph DAG in §7, this gives Prahari a debugging surface for AI-driven investigations that mirrors the kind of structured logging analysts already expect from deterministic systems.
+Every prompt, tool invocation, and agent step inside `services/agents` is persisted into the **investigation ledger** — a per-case, append-only log that is replayable end-to-end. The ledger is the substrate for the Prahari AI in `apps/web`: a sidebar that shows what the agent is doing right now, why it picked the next tool, and what the analyst can do to redirect it. Combined with the LangGraph DAG in §7, this gives Prahari a debugging surface for AI-driven investigations that mirrors the kind of structured logging analysts already expect from deterministic systems.
 
 ### 13.6 One-Click Install Pipeline
 

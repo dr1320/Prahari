@@ -15,6 +15,9 @@ reads `v24.5.0`, by
 [`apps/web/e2e/screenshots/capture-docs.mjs`](../../e2e/screenshots/capture-docs.mjs):
 Chromium at 1440x900, signed in through the real login form, demo mode off.
 
+They predate v25.3.0, so the assistant in them still has its old name, AI Copilot.
+It is now Prahari AI.
+
 What is real in them:
 
 - **The pipeline.** Ingest, Kafka, fusion, the API, triage, realtime, the graph

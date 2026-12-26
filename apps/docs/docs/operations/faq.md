@@ -65,7 +65,7 @@ The Prahari code is free (AGPL-3.0). Real costs are:
 
 | Component | Driver |
 |---|---|
-| LLM inference | The biggest variable. The autonomous investigator and copilot call OpenAI / Anthropic per case. Self-host a model (Llama, Mistral) and the cost goes to GPU time. |
+| LLM inference | The biggest variable. The autonomous investigator and Prahari AI call OpenAI / Anthropic per case. Self-host a model (Llama, Mistral) and the cost goes to GPU time. |
 | Storage | Postgres + ClickHouse + OpenSearch + Neo4j + Qdrant. ~50 GB / month / 1k EPS at default retention. |
 | Compute | All services together fit in ~6-8 CPU cores and ~16-24 GB RAM under typical mid-market load. |
 | Outbound API calls | Connector polling, threat-intel feeds, ChatOps webhooks. Negligible. |

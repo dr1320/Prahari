@@ -146,14 +146,14 @@ export function makeCopilotClient(opts: {
         }),
       });
       if (!res.ok) {
-        throw new Error(`The copilot answered HTTP ${res.status}.`);
+        throw new Error(`Prahari AI answered HTTP ${res.status}.`);
       }
       const body = (await res.json()) as Partial<CopilotAnswer>;
       if (typeof body.answer !== 'string') {
         // No invented answer on a malformed reply. An empty string rendered
         // as a response is the fabrication defect this product has shipped
         // before.
-        throw new Error('The copilot returned no answer.');
+        throw new Error('Prahari AI returned no answer.');
       }
       return { answer: body.answer, citations: body.citations ?? [] };
     },

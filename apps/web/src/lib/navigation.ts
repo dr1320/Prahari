@@ -48,7 +48,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { label: 'Alerts', href: '/alerts', icon: Bell, description: 'Every alert, by user, device or list', keywords: ['notifications', 'incidents', 'entities'] },
       { label: 'Cases', href: '/cases', icon: Briefcase, description: 'Alerts grouped into one investigation', keywords: ['investigations', 'tickets', 'incidents'] },
       { label: 'Attack Stories', href: '/campaigns', icon: Swords, description: 'Alerts linked across devices and days', keywords: ['campaigns', 'chain', 'multi-day', 'correlation'] },
-      { label: 'AI Copilot', href: '/copilot', icon: Sparkles, description: 'Ask questions in plain English', keywords: ['assistant', 'chat', 'ai'] },
+      { label: 'Prahari AI', href: '/copilot', icon: Sparkles, description: 'Ask questions in plain English', keywords: ['assistant', 'chat', 'ai', 'copilot'] },
       { label: 'Shift Handover', href: '/shifts', icon: CalendarClock, description: 'Open work passed to the next team', keywords: ['shifts', 'handoff', 'on-call', 'rota'] },
     ],
   },

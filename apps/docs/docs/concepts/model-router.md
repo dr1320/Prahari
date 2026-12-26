@@ -15,7 +15,7 @@ tier that produced it.
 ## Why a single router
 
 Before it, the deterministic→LLM fallback was reimplemented independently in NL
-query, playbook drafting, "explain this alert", the copilot, and each
+query, playbook drafting, "explain this alert", Prahari AI, and each
 sub-agent. Each checked "is a key configured?" and degraded on its own, so there
 was no single audit point for *which model answered* or *why the LLM was (or
 wasn't) used*. The router unifies that.

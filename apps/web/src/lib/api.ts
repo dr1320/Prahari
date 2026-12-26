@@ -6690,7 +6690,7 @@ export const tuningApi = {
     }),
 };
 
-// ─── AI Copilot ──────────────────────────────────────────────────────────────
+// ─── Prahari AI ──────────────────────────────────────────────────────────────
 
 export type CopilotRole = "user" | "assistant" | "system";
 

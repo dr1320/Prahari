@@ -286,7 +286,7 @@ the data model and rationale.
 | `POST` | `/cases/{case_id}/investigations:replay` | Replay an investigation deterministically |
 | `POST` | `/cases/{case_id}/investigations:start` | Kick off a fresh agent investigation |
 
-### Ambient Copilot
+### Prahari AI suggestions
 
 | Method | Path | Description |
 |--------|------|-------------|

@@ -71,10 +71,10 @@ If you only need a quick local demo, use [`make up && make demo`](../../README.m
 
 ## 6. AI and agent controls
 
-- [ ] Set explicit allow-lists for every LLM tool the Ambient Copilot can invoke. Default to read-only.
+- [ ] Set explicit allow-lists for every LLM tool Prahari AI can invoke. Default to read-only.
 - [ ] Require human approval for any destructive responder action (`isolate-host`, `disable-user`, `block-domain`). The Responder PWA enforces this client-side; mirror it server-side in your policy bundle.
 - [ ] Run the [public eval harness](../../apps/docs/docs/benchmark.md) on a release candidate before promoting it. Block the rollout if the MITRE-tactic substrate self-consistency gate regresses by more than 2 points, or if alert reduction (the one real measurement in the harness) drops materially.
-- [ ] Log every Copilot prompt + response into the audit stream with the active tenant ID and user ID.
+- [ ] Log every Prahari AI prompt + response into the audit stream with the active tenant ID and user ID.
 
 ## 7. Incident response readiness
 

@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Floating AI Copilot dock.
+ * Floating Prahari AI dock.
  *
  * A persistent bottom-right launcher that opens a compact chat panel without
  * leaving the current page. Reuses `copilotApi` for real calls and falls back
@@ -36,7 +36,7 @@ function unavailableReply(error: unknown): CopilotMessage {
     id: `err-${Date.now()}`,
     role: 'assistant',
     content:
-      `The copilot could not be reached, so there is no answer to give.\n\n` +
+      `Prahari AI could not be reached, so there is no answer to give.\n\n` +
       `\`${detail}\`\n\nTry again once the service is back.`,
     createdAt: new Date().toISOString(),
   };
@@ -53,7 +53,7 @@ function demoReply(prompt: string, page: string): CopilotMessage {
     content,
     createdAt: new Date().toISOString(),
     suggestions: [
-      'Open AI Copilot',
+      'Open Prahari AI',
       'Show me the top critical alerts.',
     ],
   };
@@ -157,7 +157,7 @@ export function CopilotDock() {
             exit={{ opacity: 0, scale: 0.9, y: 12 }}
             onClick={() => setOpen(true)}
             className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition-colors hover:bg-brand-700"
-            aria-label="Open AI Copilot"
+            aria-label="Open Prahari AI"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
@@ -167,7 +167,7 @@ export function CopilotDock() {
                 d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z"
               />
             </svg>
-            Ask Copilot
+            Ask Prahari AI
             <kbd className="rounded bg-emerald-900/30 px-1.5 py-0.5 text-[10px] font-mono text-emerald-100">
               ⌘J
             </kbd>
@@ -188,7 +188,7 @@ export function CopilotDock() {
             // (fill + blur + brand-tinted border from globals.css).
             className="surface-glass fixed bottom-5 right-5 z-40 flex h-[32rem] w-[24rem] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border shadow-2xl shadow-black/40"
             role="dialog"
-            aria-label="AI Copilot"
+            aria-label="Prahari AI"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-slate-800/80 px-3 py-2">
@@ -197,9 +197,9 @@ export function CopilotDock() {
                   ai
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-white">AI Copilot</p>
+                  <p className="text-sm font-semibold text-white">Prahari AI</p>
                   <p className="text-[11px] text-slate-400">
-                    {offline ? 'Copilot unavailable' : 'Connected'}
+                    {offline ? 'Prahari AI unavailable' : 'Connected'}
                   </p>
                 </div>
               </div>
@@ -208,7 +208,7 @@ export function CopilotDock() {
                   href="/copilot"
                   className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
                   title="Open full page"
-                  aria-label="Open Copilot full page"
+                  aria-label="Open Prahari AI full page"
                 >
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
@@ -217,7 +217,7 @@ export function CopilotDock() {
                 <button
                   onClick={() => setOpen(false)}
                   className="rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
-                  aria-label="Close Copilot"
+                  aria-label="Close Prahari AI"
                 >
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18 18 6M6 6l12 12" />
@@ -270,7 +270,7 @@ export function CopilotDock() {
                         {m.suggestions && m.suggestions.length > 0 && (
                           <div className="mt-2 flex flex-wrap gap-1.5">
                             {m.suggestions.map((s, idx) =>
-                              s.startsWith('Open AI Copilot') ? (
+                              s.startsWith('Open Prahari AI') ? (
                                 <Link
                                   key={idx}
                                   href="/copilot"
@@ -331,7 +331,7 @@ export function CopilotDock() {
                     }
                   }}
                   rows={1}
-                  placeholder="Ask Copilot…"
+                  placeholder="Ask Prahari AI…"
                   className="flex-1 resize-none bg-transparent px-2 py-1.5 text-sm text-slate-100 placeholder-slate-500 outline-none"
                 />
                 <button

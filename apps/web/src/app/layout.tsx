@@ -118,7 +118,7 @@ const jsonLd = {
         'Real-time threat detection and alert fusion',
         'Entity risk-based alerting (RBA) queue',
         'Autonomous alert triage agent with confidence-scored verdicts',
-        'Conversational, multi-turn investigation copilot',
+        'Conversational, multi-turn investigation with Prahari AI',
         'MITRE ATT&CK mapping, coverage heatmap, and gap advisor',
         'Purple team simulation with detection drift tracking',
         'Detection-as-code with Sigma rule support and NL authoring',

@@ -34,7 +34,7 @@ const SHORTCUT_GROUPS: ShortcutGroup[] = [
     heading: 'Global',
     rows: [
       { keys: ['⌘', 'K'], action: 'Open the command palette' },
-      { keys: ['⌘', 'J'], action: 'Ask the Copilot (floating dock)' },
+      { keys: ['⌘', 'J'], action: 'Ask Prahari AI (floating panel)' },
       { keys: ['?'], action: 'Show this overlay' },
       { keys: ['Esc'], action: 'Close the open panel' },
     ],

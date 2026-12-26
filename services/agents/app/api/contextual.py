@@ -374,7 +374,7 @@ def _fallback_response(system: str, user: str) -> str:
     return (
         "## Heads up: LLM not configured\n\n"
         "This deployment of Prahari does not have `OPENAI_API_KEY` configured, "
-        "so the contextual Copilot cannot reach a language model right now. "
+        "so Prahari AI cannot reach a language model right now. "
         "You're seeing a deterministic placeholder response.\n\n"
         "**To enable real contextual answers:**\n\n"
         "1. Set `OPENAI_API_KEY` in your `.env` file — the gateway reads it\n"

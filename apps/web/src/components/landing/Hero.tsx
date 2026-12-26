@@ -171,7 +171,7 @@ function HeroVisual() {
           <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-velvet-emerald text-[11px] font-bold text-velvet-content-primary">
             P
           </span>
-          Prahari Copilot
+          Prahari AI
           <span className="ml-auto text-[10px] font-medium uppercase tracking-wider text-emerald-300">
             ⌘K
           </span>

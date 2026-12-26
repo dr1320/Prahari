@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * AI Copilot — full-page experience.
+ * Prahari AI — full-page experience.
  *
  * Two-column layout:
  *   left  — recent conversations + suggested prompts
@@ -378,9 +378,9 @@ export function copilotStatus(args: {
       detail: demo
         ? `The backend did not answer, so the reply below came from a built-in demo script. ${describeApiFailure(
             sendError,
-            { subject: 'copilot reply' },
+            { subject: 'Prahari AI reply' },
           )}`
-        : describeApiFailure(sendError, { subject: 'copilot reply' }),
+        : describeApiFailure(sendError, { subject: 'Prahari AI reply' }),
     };
   }
   if (conversationsError) {
@@ -393,7 +393,7 @@ export function copilotStatus(args: {
     };
   }
   if (everSucceeded || conversationsLoaded) {
-    return { tone: 'ok', label: 'Connected', detail: 'The last request to the copilot succeeded.' };
+    return { tone: 'ok', label: 'Connected', detail: 'The last request to Prahari AI succeeded.' };
   }
   return {
     tone: 'unknown',
@@ -719,7 +719,7 @@ export function CopilotView() {
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800/80 px-4 py-3">
           <div>
-            <h1 className="text-base font-semibold text-white">AI Copilot</h1>
+            <h1 className="text-base font-semibold text-white">Prahari AI</h1>
             <p className="text-xs text-slate-400">
               Ask about alerts, hosts, MITRE techniques, or your detection
               coverage.
@@ -763,7 +763,7 @@ export function CopilotView() {
           ) : empty ? (
             <div className="mx-auto flex h-full max-w-2xl flex-col items-center justify-center text-center">
               <h2 className="text-lg font-semibold text-white">
-                Copilot
+                Prahari AI
               </h2>
               <p className="mt-1 max-w-md text-sm text-slate-400">
                 Ask about alerts, hosts, MITRE techniques, or detection
@@ -870,7 +870,7 @@ export function CopilotView() {
                   <div className="w-full rounded-2xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-amber-200">
                     <p>
                       <span className="font-semibold">No answer:</span>{' '}
-                      {describeApiFailure(error, { subject: 'copilot reply' })}
+                      {describeApiFailure(error, { subject: 'Prahari AI reply' })}
                     </p>
                     {failedPrompt && (
                       <button

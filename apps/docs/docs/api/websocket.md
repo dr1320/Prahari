@@ -52,7 +52,7 @@ All messages are JSON objects with a `type` field:
 | `case.comment` | Comment added |
 | `case.closed` | Case closed |
 
-### Investigations (AI Copilot)
+### Investigations (Prahari AI)
 
 | Type | Description |
 |------|-------------|

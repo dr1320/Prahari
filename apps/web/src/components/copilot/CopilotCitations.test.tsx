@@ -21,7 +21,7 @@ const reply = { id: 'm', role: 'assistant', content: 'Answer', timestamp: '2026-
 
 async function ask(dock = false) {
   render(dock ? <CopilotDock /> : <CopilotView />);
-  if (dock) fireEvent.click(screen.getByRole('button', { name: 'Open AI Copilot' }));
+  if (dock) fireEvent.click(screen.getByRole('button', { name: 'Open Prahari AI' }));
   fireEvent.change(await screen.findByRole('textbox'), { target: { value: 'Show evidence' } });
   fireEvent.click(screen.getByRole('button', { name: 'Send' }));
   await screen.findByText(/Answer/);

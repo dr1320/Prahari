@@ -419,7 +419,7 @@ permissions / scopes / role assignments and a troubleshooting section.
 | Page | URL | Description |
 |------|-----|-------------|
 | Dashboard | `/dashboard` | Live alert stream, case queue, KPI tiles |
-| Alerts | `/alerts` | Raw signal feed with Ambient Copilot suggestions |
+| Alerts | `/alerts` | Raw signal feed with Prahari AI suggestions |
 | Cases | `/cases` | Unified case management |
 | Case workspace | `/cases/<id>` | Evidence timeline + **Investigation Ledger** + attack graph |
 | Detections | `/detections` | Sigma/YARA/KQL rule catalog, filterable by tier |

@@ -239,7 +239,7 @@ export function AutonomyScorecard({
                   : 'bg-amber-500/10 text-amber-300 ring-amber-500/30',
               )}
             >
-              {isCopilot ? 'Copilot' : 'Autopilot'}
+              {isCopilot ? 'Asks first' : 'Autopilot'}
             </span>
             <span className="text-xs text-gray-400">{postureSummary(card)}</span>
           </div>

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [25.3.0] - 2026-12-26
+
 ### Added
 
 - **Compliance checklists for India.** The Compliance page lists 51 duties from the
@@ -25,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The compliance pages work.** The heatmap crashed when opened, the SOC 2 export
   failed, the status filters never matched anything, and there was no way to add,
   accept or reject evidence. The heatmap is gone: the filters show the same thing.
+- **The chat panel is solid.** The page behind it showed through.
 - **The guide on keeping logs was wrong about location.** It said CERT-In logs must be
   kept in India. CERT-In's own FAQ also allows storage abroad if the logs can be
   produced to it in a reasonable time.
@@ -39,6 +42,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The assistant is called Prahari AI.** The menu, the button on every page, the
+  chat and the guides said Copilot. The page keeps its address, `/copilot`, and the
+  API and model settings keep their names. The safety setting that was also called
+  Copilot now reads *Asks first*.
 - **Prahari's GitHub address is now `github.com/dr1320/Prahari`.** The account was
   renamed. Images are at `ghcr.io/dr1320/` and the documentation at
   `dr1320.github.io/Prahari`. The old image address refuses downloads, so an

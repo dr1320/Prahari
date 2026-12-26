@@ -189,9 +189,9 @@ The ledger is also surfaced through the [MCP server](../integrations/mcp), so
 analysts can replay agent decisions directly from Claude / Cursor / Continue
 / Cody.
 
-## Ambient Copilot
+## Prahari AI suggestions
 
-The case workspace is **copilot-aware**: the Ambient Copilot panel proposes
+On a case, the **Prahari AI** panel proposes
 the next concrete action based on the current state of the case (e.g.
 "contain host", "open jira ticket", "add indicator to threat intel feed").
 Each suggestion is one click away from running the right agent tool with

@@ -2,7 +2,9 @@
 
 This file mirrors what used to live in the "What's new" section of [`README.md`](README.md). The complete, machine-readable inventory (with file paths, env-var diffs, and per-release test counts) lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-> **TL;DR for first-time visitors:** Prahari is on `v25.2.0`, released 2026-12-26. **It installs and upgrades with no internet at all.** One command on a connected computer packs every program, the AI model and the reference data into a folder; the installer inside it, for Linux or Windows, checks every file and does the rest. Three bundled components that contacted their makers no longer do, on any installation. Air-gap mode now reaches threat intelligence, and Prahari starts on a host with IPv6 switched off. Nothing has to change when upgrading from v25.1.0.
+> **TL;DR for first-time visitors:** Prahari is on `v25.3.0`, released 2026-12-26. **It prepares you for an Indian audit.** The Compliance page lists 51 duties from CERT-In, RBI, SEBI and the DPDP Rules, collects the proof Prahari holds and says which are yours to show. The assistant is now called Prahari AI. 32 dependency warnings are fixed. **Prahari moved to `github.com/dr1320/Prahari`:** the old image address refuses downloads, so run `git pull` in an existing install before updating it. See [`CHANGELOG.md`](CHANGELOG.md).
+>
+> **Previously:** Prahari was on `v25.2.0`, released 2026-12-26. **It installs and upgrades with no internet at all.** One command on a connected computer packs every program, the AI model and the reference data into a folder; the installer inside it, for Linux or Windows, checks every file and does the rest. Three bundled components that contacted their makers no longer do, on any installation. Air-gap mode now reaches threat intelligence, and Prahari starts on a host with IPv6 switched off. Nothing has to change when upgrading from v25.1.0.
 >
 > **Previously:** Prahari was on `v25.1.0`, released 2026-12-26. **It connects to far more of what an organisation already runs.** Firewall logs from Cisco, Palo Alto, FortiGate, Sophos, Check Point, OPNsense and pfSense go straight in, with Indian time read correctly. Keycloak, CrowdSec and OpenSearch have connectors, and Falco, Suricata and Zeek can send their events directly. DefSIEM's alerts arrive, and Kavach EDR can isolate a computer, end a process or quarantine a file from the console. The OpenCTI, MISP, Elastic and Falco connections work as their guides say. Nothing has to change when upgrading from v25.0.0.
 >
@@ -94,9 +96,14 @@ This file mirrors what used to live in the "What's new" section of [`README.md`]
 
 ## What's new
 
-`VERSION` is `25.2.0`. The **v25.2.0** release (2026-12-26) adds installation without
-internet and stops three bundled components contacting their makers. Its notes
-are at the top of this page and, in full, in [`CHANGELOG.md`](CHANGELOG.md).
+`VERSION` is `25.3.0`. The **v25.3.0** release (2026-12-26) adds compliance checklists
+for India, renames the assistant to Prahari AI and moves every address to the
+renamed GitHub account. Its notes are at the top of this page and, in full, in
+[`CHANGELOG.md`](CHANGELOG.md).
+
+`VERSION` was `25.2.0`. The **v25.2.0** release (2026-12-26) added installation without
+internet and stopped three bundled components contacting their makers. Its notes are
+in [`CHANGELOG.md`](CHANGELOG.md).
 
 `VERSION` was `25.1.0`. The **v25.1.0** release (2026-12-26) added firewall logs, four
 new connectors and Kavach EDR response, and repaired the connections that did not

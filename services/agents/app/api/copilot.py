@@ -169,7 +169,7 @@ def _fallback_reply(reason: str, *, model: str | None = None, detail: str | None
             "I can't answer this: no language model is configured for this deployment.\n\n"
             "Nothing about your alerts, cases or detections was looked at, so treat this as "
             "an unanswered question rather than a finding.\n\n"
-            "To enable the copilot, configure a model — either a hosted provider key or the "
+            "To enable Prahari AI, configure a model — either a hosted provider key or the "
             "bundled local model — and ask again."
         )
     if reason == INPUT_REJECTED:
@@ -348,7 +348,7 @@ async def _get_openai_reply(
         if hints:
             user += "\n\nPage hints (unverified; read the record before making claims): " + json.dumps(hints)
         system = (
-            "You are Prahari Copilot. Use the provided read-only tools before answering questions about this environment. "
+            "You are Prahari AI. Use the provided read-only tools before answering questions about this environment. "
             "They read ingested alerts from every connected source, cases and Fusion entity risk using the analyst's permissions. "
             "Do not claim you have no environment access without trying an applicable tool. "
             "For the highest-risk host, read copilot_entity_risk, then inspect contributing alerts with copilot_record. "

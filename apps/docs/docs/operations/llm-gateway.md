@@ -6,7 +6,7 @@ description: Configure Prahari's default LLM gateway — assign local or hosted 
 # LLM gateway (LiteLLM)
 
 Prahari runs several distinct LLM workloads — triage, recon, investigation, the
-contextual copilot, summaries, reports, and natural-language generation. The
+Prahari AI chat, summaries, reports, and natural-language generation. The
 **LiteLLM gateway** is the default route for these live workloads. Prahari asks
 for a **logical task alias**; the gateway decides which real provider and model
 that alias resolves to. Explicit endpoint/model overrides and the tenant BYOK
@@ -63,7 +63,7 @@ The shipped aliases mirror Prahari's workloads. They live in
 | `prahari-triage` | Auto-triage | `PRAHARI_LLM_MODEL_TRIAGE` → `PRAHARI_LLM_MODEL_FAST` |
 | `prahari-recon` | Recon / enrichment | `PRAHARI_LLM_MODEL_RECON` → `PRAHARI_LLM_MODEL_FAST` |
 | `prahari-investigation` | Deep investigation | `PRAHARI_LLM_MODEL_INVESTIGATION` → `PRAHARI_LLM_MODEL_DEEP` |
-| `prahari-copilot` | Contextual copilot | `PRAHARI_LLM_MODEL_COPILOT` → `PRAHARI_LLM_MODEL_FAST` |
+| `prahari-copilot` | Prahari AI chat | `PRAHARI_LLM_MODEL_COPILOT` → `PRAHARI_LLM_MODEL_FAST` |
 | `prahari-summary` | Summaries | `PRAHARI_LLM_MODEL_SUMMARY` → `PRAHARI_LLM_MODEL_FAST` |
 | `prahari-report` | Reports | `PRAHARI_LLM_MODEL_REPORT` → `PRAHARI_LLM_MODEL_DEEP` |
 | `prahari-nl` | NL query / detection generation | `PRAHARI_LLM_MODEL_NL` → `PRAHARI_LLM_MODEL_FAST` |
@@ -114,7 +114,7 @@ is not proof that a model can answer.
 | Those tenant paths through another LiteLLM gateway | Select `local-litellm` or `custom`; supply its OpenAI-compatible URL, served model/alias and gateway key | Key issued by that gateway |
 
 **Current BYOK scope:** the Explain paths and automatic alert triage read the
-tenant's saved configuration. Copilot and other callers continue to use their
+tenant's saved configuration. Prahari AI and other callers continue to use their
 deployment routing; saving BYOK does not switch every AI feature. Leave BYOK
 disabled when the tenant should inherit the bundled gateway's Bedrock
 configuration. The gateway's FAST/DEEP settings apply to all bundled aliases

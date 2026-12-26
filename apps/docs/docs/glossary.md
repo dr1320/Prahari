@@ -14,7 +14,7 @@ alphabetized within each group.
 AGPL-3.0-licensed and self-hostable, with a public eval harness gating every PR
 that touches the substrate.
 
-**Ambient Copilot** — Context-aware suggestion strip that appears on every
+**Prahari AI suggestions** — Context-aware suggestion strip that appears on every
 alert, case, rule, and playbook page. Each suggestion is a one-click action
 that runs an agent tool with a pre-filled payload.
 

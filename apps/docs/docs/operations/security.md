@@ -544,7 +544,7 @@ Enforcement is global, default-on (`PRAHARI_AGENTS_LLM_CONTRACT_ENFORCED=1`), an
 A violation raises `LLMContractViolation` before the provider request. Disabling
 enforcement bypasses validation; it does not make raw evidence safe to transmit.
 
-Copilot uses the shared tool loop and `safe_ainvoke`. Its read tools return
+Prahari AI uses the shared tool loop and `safe_ainvoke`. Its read tools return
 allowlisted record fields and selected scalar event facts, including endpoint,
 device, finding and normalized activity fields. They omit opaque raw payloads,
 full log lines, request bodies and headers. The complete JSON tool result is

@@ -3,7 +3,7 @@
   "name": "io.github.dr1320/prahari",
   "title": "Prahari",
   "description": "Query Prahari alerts, cases, detections and the agent decision ledger from an MCP-aware assistant.",
-  "version": "25.2.0",
+  "version": "25.3.0",
   "websiteUrl": "https://dr1320.github.io/Prahari/docs/integrations/mcp",
   "repository": {
     "url": "https://github.com/dr1320/Prahari",

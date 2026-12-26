@@ -35,7 +35,7 @@ describe.each(['page', 'dock'])('Copilot %s composer', (surface) => {
       await act(async () => { render(<CopilotView />); });
     } else {
       render(<CopilotDock />);
-      fireEvent.click(screen.getByRole('button', { name: 'Open AI Copilot' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Open Prahari AI' }));
     }
   });
 
