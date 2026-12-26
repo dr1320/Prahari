@@ -138,7 +138,7 @@ For insurers, foreign reinsurance branches, brokers, corporate agents, third-par
 | Investigate with evidence that holds up | Policy 2.20, clause 3.4; policy 2.10, clause 3.7(2) | Prahari does part of it |
 | Have a crisis management plan | Policy 2.18, clause 3.3(3) | Yours to show |
 | Test for weaknesses | Policy 2.16, clause 3.5.1(2) and (3) | Yours to show |
-| Run red team exercises | Policy 2.6, technical vulnerability management, items 8 and 9 | Yours to show |
+| Run red team exercises | Policy 2.6, clause 3.6(8) and (9) | Yours to show |
 | Have an independent audit every year | Section 1.10 | Yours to show |
 
 ## Telecom Cyber Security Rules, 2024
