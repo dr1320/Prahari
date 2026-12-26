@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [25.4.0] - 2026-12-26
+
 ### Added
 
 - **Compliance checklists for insurers and telecom companies.** IRDAI's 2026 guidelines

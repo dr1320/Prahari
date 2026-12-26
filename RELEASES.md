@@ -2,7 +2,9 @@
 
 This file mirrors what used to live in the "What's new" section of [`README.md`](README.md). The complete, machine-readable inventory (with file paths, env-var diffs, and per-release test counts) lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-> **TL;DR for first-time visitors:** Prahari is on `v25.3.0`, released 2026-12-26. **It prepares you for an Indian audit.** The Compliance page lists 51 duties from CERT-In, RBI, SEBI and the DPDP Rules, collects the proof Prahari holds and says which are yours to show. The assistant is now called Prahari AI. 32 dependency warnings are fixed. **Prahari moved to `github.com/dr1320/Prahari`:** the old image address refuses downloads, so run `git pull` in an existing install before updating it. See [`CHANGELOG.md`](CHANGELOG.md).
+> **TL;DR for first-time visitors:** Prahari is on `v25.4.0`, released 2026-12-26. **Approved response actions now happen.** Attacking computers watched by Kavach EDR showed that an approved isolation was recorded as completed while the computer stayed on the network, and that alerts a source published late were lost. Both are fixed, for every connected product. **Update if you use Prahari to respond, and check any computer you isolated from it before.** There are also compliance checklists for insurers and telecom companies. See [`CHANGELOG.md`](CHANGELOG.md).
+>
+> **Previously:** Prahari was on `v25.3.0`, released 2026-12-26. **It prepares you for an Indian audit.** The Compliance page lists 51 duties from CERT-In, RBI, SEBI and the DPDP Rules, collects the proof Prahari holds and says which are yours to show. The assistant is now called Prahari AI. 32 dependency warnings are fixed. **Prahari moved to `github.com/dr1320/Prahari`:** the old image address refuses downloads, so run `git pull` in an existing install before updating it. See [`CHANGELOG.md`](CHANGELOG.md).
 >
 > **Previously:** Prahari was on `v25.2.0`, released 2026-12-26. **It installs and upgrades with no internet at all.** One command on a connected computer packs every program, the AI model and the reference data into a folder; the installer inside it, for Linux or Windows, checks every file and does the rest. Three bundled components that contacted their makers no longer do, on any installation. Air-gap mode now reaches threat intelligence, and Prahari starts on a host with IPv6 switched off. Nothing has to change when upgrading from v25.1.0.
 >
@@ -96,10 +98,14 @@ This file mirrors what used to live in the "What's new" section of [`README.md`]
 
 ## What's new
 
-`VERSION` is `25.3.0`. The **v25.3.0** release (2026-12-26) adds compliance checklists
-for India, renames the assistant to Prahari AI and moves every address to the
-renamed GitHub account. Its notes are at the top of this page and, in full, in
-[`CHANGELOG.md`](CHANGELOG.md).
+`VERSION` is `25.4.0`. The **v25.4.0** release (2026-12-26) makes approved response actions
+run on the connected product, stops losing alerts that arrive late, and adds checklists
+for insurers and telecom companies. Its notes are at the top of this page and, in full,
+in [`CHANGELOG.md`](CHANGELOG.md).
+
+`VERSION` was `25.3.0`. The **v25.3.0** release (2026-12-26) added compliance checklists
+for India, renamed the assistant to Prahari AI and moved every address to the
+renamed GitHub account. Its notes are in [`CHANGELOG.md`](CHANGELOG.md).
 
 `VERSION` was `25.2.0`. The **v25.2.0** release (2026-12-26) added installation without
 internet and stopped three bundled components contacting their makers. Its notes are
