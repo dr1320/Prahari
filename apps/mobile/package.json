@@ -2,12 +2,12 @@
   "name": "@prahari/mobile",
   "version": "0.1.0",
   "private": true,
-  "description": "Native responder console for Prahari \u2014 approve a containment from a phone.",
+  "description": "Native responder console for Prahari — approve a containment from a phone.",
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -50,7 +50,11 @@
       "terser@>=5.0.0 <5.51.3": ">=5.51.3 <6",
       "semver@>=7.0.0 <7.8.6": ">=7.8.6 <8",
       "semver@>=6.0.0 <6.3.2": ">=6.3.2 <7",
-      "vite@>=8.3.0 <8.3.7": ">=8.3.7 <8.4.0"
+      "vite@>=8.3.0 <8.3.7": ">=8.3.7 <8.4.0",
+      "tar": ">=8.0.2 <9"
+    },
+    "patchedDependencies": {
+      "@expo/cli@54.0.27": "patches/@expo__cli@54.0.27.patch"
     }
   }
 }

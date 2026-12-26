@@ -157,56 +157,19 @@ pnpm|CVE-2026-97058|sprintf-js: GHSA-hp3w-g68c-fv3c affects <=1.1.3 with first_p
 # ── 2026-11-17 ────────────────────────────────────────────────────────────────
 pnpm|GHSA-fc5q-39xc-vjpf|picomatch ReDoS via repeated extglobs; no patched version exists (range <= 4.0.7, first_patched null). Every consumer in this lockfile is build/test/lint tooling (vite, vitest, jest, tsup, eslint, rollup-pluginutils, sucrase, chokidar/readdirp watchers) whose glob patterns are repo-authored config, never attacker input, and none ships in a runtime image. Re-check for an upstream patch at expiry.|2027-02-14
 
-# ── 2026-12-01 — tar: the only patched release is an incompatible rewrite ────
-# The fix-by-override was tried first and measured: #2164 forced tar 8.0.4
-# into apps/mobile and both mobile platform builds broke the same day —
-# tar 8 is an explicit rewrite ("Migration from version 7": promises only,
-# extract() reads `input` or `file`) and @expo/cli's extractNpmTarballAsync
-# calls the v7 API, dying with "TypeError: extract needs input or file".
-# tar 8 also drops node <22 while this repo supports >=20.0.0.
-pnpm|GHSA-25mm-r35j-6hgm|tar 7.5.24 (OSV: the whole 7.x line >=7.5.22 is affected, patched only in the 8.0.0 rewrite), apps/mobile only, reached solely through @expo/cli (Expo dev server/CLI). Sync extraction hangs after a failing entry — DoS-class, local dev tooling fed registry tarballs, not attacker input; apps/mobile is excluded from pnpm-workspace.yaml and built by no Dockerfile, so nothing ships. Forcing tar 8 was measured to break both mobile platform builds (#2164, reverted) and its node >=22 floor exceeds the repo's supported >=20.0.0. Retire when a patched 7.x ships, the Expo SDK reaches a CLI without node-tar (@expo/cli >=58 replaced tar with multitars), or the repo node floor moves to 22.|2027-02-28
+# ── 2026-12-26 — tar, parse5, domutils: fixed, entries removed ─────────────
+# tar 8 is a rewrite, and forcing it alone broke both mobile builds (#2164):
+# @expo/cli called the version 7 extract. apps/mobile/patches/ now changes that
+# one call, and `expo prebuild` writes the same Android and iOS projects as
+# before, file for file. When Expo moves, pnpm fails on a patch that no longer
+# applies: @expo/cli >=58 has no node-tar, so drop the patch and the override.
+# parse5, domutils and css-what are overridden to their next major. Their older
+# consumers (Docusaurus, a snapshot serializer) load them unchanged, and the docs
+# site builds to the same files.
 
-# The same wave published sixteen more advisories against tar's 7.x line on
-# 2026-12-01/02, landing in tranches (CVE-2026-140234 through -140252, one
-# coordinated batch): symlink-containment bypasses, PAX header parsing and
-# injection defects, an async-extraction deadlock, a resource-exhaustion
-# entry and a crash-on-zstd-magic entry. Every one records the incompatible
-# 8.x rewrite as its only patch (first_patched 8.0.0, one 8.0.2; no 7.x
-# release followed, and 7.x looks closed: five 8.0.x releases have shipped
-# since 7.5.24). Same single copy, same basis as the entry above: tar 7.5.24
-# in apps/mobile only, reached solely through @expo/cli, which feeds it
-# npm-registry template tarballs during prebuild — the same trust domain as
-# every installed devDependency — never attacker-controlled archives;
-# nothing ships. The escape/forgery classes would need a malicious registry
-# tarball, which already implies a supply-chain compromise senior to this
-# defect. Retire all seventeen entries together (same conditions, same
-# expiry). This list is the complete set affecting tar 7.5.24 in the GitHub
-# advisory DB as of 2026-12-02T04:00Z (queried via
-# /advisories?ecosystem=npm&affects=tar@7.5.24).
-pnpm|GHSA-mhqm-9wj8-w7r4|tar <8.0.0 symlink containment bypass via nested symlink + '..' (lexical linkpath check); patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-jmj2-9c5q-vw73|tar >=7.5.5 <8.0.0 symlink linkpath containment bypass via entry paths ending in '/.'; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-hqgx-p3r3-2cfg|tar <8.0.0 SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-9239-v992-p74f|tar <8.0.0 DoS via unbounded memory allocation bypassing maxDecompressionRatio (published 2026-12-05); patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships (apps/mobile is workspace-excluded and in no Dockerfile); tar 8 was measured to break both mobile platform builds (#2164, reverted) and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-gvrf-jx37-rjv5|tar <8.0.0 lexical symlink linkpath escape check: '..' after an in-archive symlink creates symlinks outside the extraction directory; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-6wwr-g865-f46r|tar >=7.5.22 <8.0.0 nested symlink target can escape the extraction root; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-4pf9-5fpx-xmr6|tar >=7.5.5 <8.0.0 symlink target escapes the extraction directory through an in-archive symlink chain; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-3wwj-8j6r-q339|tar >=7.5.5 <8.0.0 chained-symlink containment bypass lets tar.x() create links resolving outside the extraction directory (regression since 7.5.5); patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-98v3-7xjr-fg83|tar >=7.5.22 <8.0.0 async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path — DoS-class like the hang above; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-wpwg-r92p-fjjh|tar <8.0.0 incomplete NUL-byte truncation in ustar/GNU/PAX names causes name differentials and async crashes; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-rgjp-p5j7-w36x|tar >=7.5.0 <8.0.0 parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-qv2w-fc3h-pm27|tar <8.0.0 archive framing differential from PAX size applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-mpg7-vg3p-wc3m|tar <8.0.0 newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite; the advisory's RCE scenario is npm postinstall on Windows — this copy is macOS/Linux dev tooling extracting registry template tarballs); patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile only via @expo/cli, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-ffhw-4r4q-5cwv|tar <8.0.0 global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-7c32-79xj-j3jp|tar <8.0.2 small archive exhausts memory or CPU through path-reservation bookkeeping — DoS-class; the only patch line is 8.x (8.0.2). Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-72fp-85cc-g945|tar >=7.5.22 <8.0.0 crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd — DoS-class; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-p96f-8xj2-g85p|tar >=7.0.0 <8.0.0 ReadEntry pending PAX size reapplication permits metadata-body file smuggling (moderate; suppressed to keep the audit at zero findings and retire the whole tar-7.x wave as one unit); patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-xm6h-2993-3ch9|tar <8.0.0 PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth (uncatchable OOM) — DoS-class; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-9hmx-4f52-v64x|tar <8.0.0 decompression within the ratio limit buffers in memory without backpressure and zero-size entries queue without bound — DoS-class; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-9239-v992-p74f|tar <8.0.0 unbounded memory allocation bypassing maxDecompressionRatio — DoS-class; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
+# Two older findings that arrived with the tar entries and are not tar.
 pnpm|GHSA-c6wh-w8c3-cv3g|glob <=14.0.5 absolute `ignore` pattern silently bypassed when root/cwd contains braces — moderate, suppressed to keep the audit at zero findings. Both copies are ancient transitive globs (root lock 2.x–7.x, mobile lock 7.2.3) under build-time tooling; the modern `ignore`-option API at issue postdates them and none of our cwds contain braces. Fixed only in 14.0.6, unreachable without major-bumping the parent toolchains; retire when those parents move.|2027-02-28
 pnpm|GHSA-3924-r96c-gp9w|minimatch brace-expansion edge over-matching (low) in old transitive copies (3.x/5.x/11.0.x) under build-time tooling; suppressed to keep the audit at zero findings. Fixed only in the current major; retire when parent toolchains move.|2027-02-28
-pnpm|GHSA-5qxq-cgm8-6j7r|tar <8.0.0 async extract: deep symlink linkpath reaches quadratic getDirs (uncapped) — DoS-class; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
-pnpm|GHSA-343g-5v7x-x325|tar <8.0.0 uncapped linkpath drives quadratic getDirs in async path reservation — DoS-class; patched only in 8.0.0. Same copy and basis as GHSA-25mm-r35j-6hgm above: apps/mobile dev tooling via @expo/cli extracting registry template tarballs, nothing ships; tar 8 breaks @expo/cli's v7 extract call and needs node >=22 vs the repo's >=20. Retire with the entry above.|2027-02-28
 
 # ── 2026-12-10 orjson heap overflow in dumps() — no fixed release exists ────
 # OSV lists 3.10.6 through 3.13.0 as affected and names no fixed version;
@@ -229,16 +192,6 @@ python|PYSEC-2026-4406|No fixed orjson release exists (3.13.0, the latest, is af
 # build the way tar 8 breaks @expo/cli above. Same basis, same expiry; retire
 # when the Expo toolchain moves off simple-plist 1.x.
 pnpm|GHSA-rwwr-mcmf-whxp|plist <5.0.1 binary-parser recursion; apps/mobile build tooling via simple-plist@1.3.1, nothing ships; patch is a major the consumer cannot take|2027-02-28
-
-# ── 2026-12-21 parse5 7.x — the advisory's only patch is in the next major ──
-# GHSA-wp8c-jm64-5g84 names >=7.0.0 <8.1.1 with 8.1.1 the first patch. The
-# root's 8.x copies are overridden to 8.1.1; the one remaining 7.3.0 rides
-# Docusaurus 3.10's cheerio (build-time, docs site only, parses the site's
-# own HTML) — and cheerio's own stable 1.2.0 still pins parse5 ^7.3.0, so
-# there is no consumer bump that leaves 7.x, and forcing 8.x under a CJS
-# consumer risks the ESM break. Short expiry on purpose: re-check for a 7.x
-# patch release and retire this the day one ships.
-pnpm|GHSA-wp8c-jm64-5g84|parse5 7.3.0 under Docusaurus's cheerio (docs build tooling; 8.x copies overridden to 8.1.1; no 7.x patch exists; cheerio stable also pins ^7.3.0)|2027-01-31
 
 # ── 2026-12-22 lightgbm SHAP OOB write — no fixed release exists ─────────────
 # CVE-2026-92786 / GHSA-fhjh-xqqj-cjf5: a crafted text-format model causes
@@ -263,23 +216,3 @@ python|GHSA-fhjh-xqqj-cjf5|Same finding under its GHSA id, same basis and expiry
 # this the day a fixed release ships.
 python|CVE-2026-137940|No fixed pillow release exists (13.0.0, the latest, is affected); ImageMath is never invoked anywhere in this tree|2027-01-31
 python|GHSA-rr9w-vmjp-9cg9|Same finding under its GHSA id, same basis and expiry|2027-01-31
-
-# ── 2026-12-22 domutils CPU exhaustion — the only patch is the next major ────
-# GHSA-42h4-gpjh-8xhf: deeply nested or very wide documents make domutils
-# traversal spend excessive CPU. Vulnerable range is >=1.3.0 <=4.0.2 and the
-# first patch is 4.1.0. Every copy here sits under a consumer that pins an
-# older major: 1.7.0 under htmlparser2 3.x (jest-serializer-html, a test
-# snapshot serializer), 2.8.0 under css-select 4.x (renderkid -> pretty-error
-# -> html-webpack-plugin in the Docusaurus build) and 3.2.2 under
-# cheerio-select 2.x (Docusaurus's blog plugin). All of it is docs-build or
-# test tooling parsing the repository's own HTML; nothing ships it or feeds
-# it outside input. Forcing 4.x under those consumers risks the same CJS/ESM
-# break recorded for parse5 above. Short expiry: retire when Docusaurus and
-# the serializer move to a patched domutils.
-pnpm|GHSA-42h4-gpjh-8xhf|domutils 1.x-3.x under docs-build and test tooling only (Docusaurus, jest-serializer-html); patch is a major its consumers pin below; nothing ships|2027-01-31
-# GHSA-67qx-9g9r-35qr, published later the same day: nested feed items
-# multiply media objects in domutils' getFeed(). Range >=2.8.0 <=4.0.2, first
-# patch 4.1.0 again, under the same two docs-build consumers (css-select 4.x
-# and cheerio-select 2.x). Nothing in this tree parses RSS or Atom feeds, so
-# getFeed() is never reached. Same basis and expiry as the entry above.
-pnpm|GHSA-67qx-9g9r-35qr|domutils 2.x-3.x getFeed() under Docusaurus build tooling only; no feed parsing anywhere in this tree; patch is a major its consumers pin below|2027-01-31

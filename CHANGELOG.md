@@ -29,6 +29,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   kept in India. CERT-In's own FAQ also allows storage abroad if the logs can be
   produced to it in a reasonable time.
 
+### Security
+
+- **32 of 36 dependency warnings fixed.** `tar`, `parse5`, `domutils` and `css-what`
+  are on patched versions. All four were in tools that build the documentation, run
+  tests or build the mobile app, and none is in the images. The other four have no
+  patched version yet: `pillow`'s faulty function is never called, and `lightgbm`'s
+  needs a model file, while Prahari trains its model in memory and loads none.
+
 ### Changed
 
 - **The packages have the release's version.** Their own numbers never moved, so
