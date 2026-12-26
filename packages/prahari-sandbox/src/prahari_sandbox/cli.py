@@ -132,7 +132,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(
             f"Ran {len(ledger)} steps in {elapsed_ms} ms. {SYNTHETIC_NOTICE}.\n"
             "Ready for the real stack? `pnpm prahari:demo` from a fresh clone of\n"
-            "  https://github.com/dramitsinghindia/Prahari\n"
+            "  https://github.com/dr1320/Prahari\n"
         )
         return 0
 

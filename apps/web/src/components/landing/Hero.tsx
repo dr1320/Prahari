@@ -48,7 +48,7 @@ export function Hero() {
                 is no hosted always-on demo. The quickstart's `make demo` is
                 the live path to the investigation this button promised. */}
             <a
-              href="https://dramitsinghindia.github.io/Prahari/docs/quickstart"
+              href="https://dr1320.github.io/Prahari/docs/quickstart"
               target="_blank"
               rel="noreferrer"
               className="group inline-flex items-center gap-2 rounded-lg bg-velvet-emerald px-5 py-3 text-sm font-semibold text-velvet-content-primary transition hover:bg-velvet-emerald-mint"
@@ -70,7 +70,7 @@ export function Hero() {
               Open console
             </Link>
             <a
-              href="https://github.com/dramitsinghindia/Prahari"
+              href="https://github.com/dr1320/Prahari"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-lg border border-velvet-content-primary/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-gray-200 transition hover:border-velvet-content-primary/30 hover:bg-white/[0.08]"

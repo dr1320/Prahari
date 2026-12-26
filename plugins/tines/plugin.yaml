@@ -9,7 +9,7 @@ description: >
   Personal Access Token with at least read-only scope on the target tenant.
 author: Prahari Core Team
 tags: [saas, soar, automation, audit, tines]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/tines.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/tines.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

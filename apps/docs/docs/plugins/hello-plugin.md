@@ -35,7 +35,7 @@ plugins/community/_examples/hello-plugin/README.md
 packages/plugin-sdk-py/tests/test_hello_plugin_example.py
 ```
 
-The `_examples/` directory is **deliberately not** picked up by [`scripts/build_marketplace.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/build_marketplace.py). The marketplace builder scans `plugins/community/<id>/plugin.yaml`, and the tutorial avoids both signals on purpose:
+The `_examples/` directory is **deliberately not** picked up by [`scripts/build_marketplace.py`](https://github.com/dr1320/Prahari/blob/main/scripts/build_marketplace.py). The marketplace builder scans `plugins/community/<id>/plugin.yaml`, and the tutorial avoids both signals on purpose:
 
 1. It lives one directory deeper, under `_examples/hello-plugin/`.
 2. Its manifest is named `prahari-plugin.yaml` (the SDK loader filename), not `plugin.yaml` (the marketplace filename).
@@ -70,7 +70,7 @@ The example uses `prahari.hello-plugin` because the Prahari project itself is th
 
 ## Step 2 — Write the manifest
 
-The manifest is parsed by [`load_manifest`](https://github.com/dramitsinghindia/Prahari/blob/main/packages/plugin-sdk-py/src/prahari_plugin_sdk/loader.py) and validated against [`PluginManifest`](https://github.com/dramitsinghindia/Prahari/blob/main/packages/plugin-sdk-py/src/prahari_plugin_sdk/plugin.py). Anything that doesn't match the schema is rejected at load time with a `PluginLoadError`.
+The manifest is parsed by [`load_manifest`](https://github.com/dr1320/Prahari/blob/main/packages/plugin-sdk-py/src/prahari_plugin_sdk/loader.py) and validated against [`PluginManifest`](https://github.com/dr1320/Prahari/blob/main/packages/plugin-sdk-py/src/prahari_plugin_sdk/plugin.py). Anything that doesn't match the schema is rejected at load time with a `PluginLoadError`.
 
 ```yaml title="plugins/community/_examples/hello-plugin/prahari-plugin.yaml"
 id: prahari.hello-plugin

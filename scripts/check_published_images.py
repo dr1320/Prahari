@@ -5,7 +5,7 @@ Why this exists
 ---------------
 Nothing in this repository checked that. The result was not a hypothetical:
 
-* ``ghcr.io/dramitsinghindia/prahari-web:latest`` — what ``docker compose up`` pulls for
+* ``ghcr.io/dr1320/prahari-web:latest`` — what ``docker compose up`` pulls for
   the console — was built from a commit two releases behind ``main``, so every
   honest-state fix, fabrication removal and first-run improvement of the week
   was invisible to anyone following the documented quickstart. The publish
@@ -251,7 +251,7 @@ _INTERPOLATION = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)(?::?-([^}]*))?\}")
 #: matching a placeholder registry or an unresolved variable: those are
 #: illustrations, and resolving them would test the example rather than
 #: anything an operator would run.
-_DOCS_IMAGE = re.compile(r"(ghcr\.io/dramitsinghindia/[a-z0-9._-]+):([A-Za-z0-9][A-Za-z0-9._-]*)")
+_DOCS_IMAGE = re.compile(r"(ghcr\.io/dr1320/[a-z0-9._-]+):([A-Za-z0-9][A-Za-z0-9._-]*)")
 
 _TIMEOUT = 20
 
@@ -302,7 +302,7 @@ class Reference:
 
     @property
     def first_party(self) -> bool:
-        return self.repository.startswith(f"{REGISTRY}/dramitsinghindia/")
+        return self.repository.startswith(f"{REGISTRY}/dr1320/")
 
     @property
     def moving(self) -> bool:
@@ -503,7 +503,7 @@ def collect_helm_references(root: Path) -> list[Reference]:
 
 
 def collect_docs_references(root: Path) -> list[Reference]:
-    """Fully-written ``ghcr.io/dramitsinghindia/<image>:<tag>`` strings in tracked prose.
+    """Fully-written ``ghcr.io/dr1320/<image>:<tag>`` strings in tracked prose.
 
     A published page telling somebody to pull an image is the same claim the
     compose file makes, and it was wrong in the same way:
@@ -1055,7 +1055,7 @@ def scan(root: Path, client: GhcrClient | None, *, require_fresh: bool, require_
     report.references = collect_compose_references(root) + collect_helm_references(root) + collect_docs_references(root)
     if not report.first_party:
         raise ScanError(
-            f"{COMPOSE_REL} and {CHART_REL} name no {REGISTRY}/dramitsinghindia image at all. Found nothing and scanned "
+            f"{COMPOSE_REL} and {CHART_REL} name no {REGISTRY}/dr1320 image at all. Found nothing and scanned "
             "nothing print the same word, so this is a refusal rather than a clean result."
         )
     report.tree = tree_version(root)
@@ -1176,10 +1176,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"tree version     {report.tree}")
     prose = sum(1 for r in report.first_party if not r.tracks_tree)
     print(f"sources          {COMPOSE_REL}, {CHART_REL}/values.yaml, and {prose} reference(s) in tracked prose")
-    print(
-        f"references       {len(report.first_party)} first-party ({REGISTRY}/dramitsinghindia), {len(report.third_party)} "
-        "third-party not resolved"
-    )
+    print(f"references       {len(report.first_party)} first-party ({REGISTRY}/dr1320), {len(report.third_party)} third-party not resolved")
     print(f"freshness        {'enforced' if args.require_fresh else 'reported only (pass --require-fresh to enforce)'}")
     moving = [r for r in report.first_party if r.moving and r.tracks_tree]
     if report.head is not None:
@@ -1251,7 +1248,7 @@ def _reference(**overrides: object) -> Reference:
     base: dict[str, object] = {
         "source": "docker-compose.yml",
         "service": "web",
-        "repository": f"{REGISTRY}/dramitsinghindia/prahari-web",
+        "repository": f"{REGISTRY}/dr1320/prahari-web",
         "tag": "latest",
         "tag_origin": "the default in ${PRAHARI_VERSION:-…}",
     }
@@ -1485,7 +1482,7 @@ def self_test() -> int:
             codes(
                 _report(
                     Resolution(ABSENT, detail="no such package in the registry — it has never been published"),
-                    repository=f"{REGISTRY}/dramitsinghindia/prahari-honeytokens",
+                    repository=f"{REGISTRY}/dr1320/prahari-honeytokens",
                 )
             ),
         ),
@@ -1497,7 +1494,7 @@ def self_test() -> int:
                     Resolution(ABSENT, detail="no such package in the registry — it has never been published"),
                     source="apps/docs/docs/deployment/kubernetes.md",
                     service="prose",
-                    repository=f"{REGISTRY}/dramitsinghindia/prahari-api",
+                    repository=f"{REGISTRY}/dr1320/prahari-api",
                     tag="v5.2.0",
                     tracks_tree=False,
                 )
@@ -1584,12 +1581,12 @@ def self_test() -> int:
         ("a literal tag is left alone", _expand("postgres:16-alpine"), ("postgres:16-alpine", False)),
         (
             "a tagless reference means latest",
-            _split("ghcr.io/dramitsinghindia/prahari-web"),
-            ("ghcr.io/dramitsinghindia/prahari-web", "latest"),
+            _split("ghcr.io/dr1320/prahari-web"),
+            ("ghcr.io/dr1320/prahari-web", "latest"),
         ),
         ("a registry port is not mistaken for a tag", _split("localhost:5000/prahari-web"), ("localhost:5000/prahari-web", "latest")),
         ("a digest reference keeps its digest", _split("ghcr.io/x@sha256:abc")[1], "sha256:abc"),
-        ("ghcr.io/dramitsinghindia is first-party", _reference().first_party, True),
+        ("ghcr.io/dr1320 is first-party", _reference().first_party, True),
         ("ghcr.io/berriai is not", _reference(repository="ghcr.io/berriai/litellm").first_party, False),
         ("latest is a moving tag", _reference().moving, True),
         ("v11.0.0 is not", _reference(tag="v11.0.0").moving, False),
@@ -1608,20 +1605,20 @@ def self_test() -> int:
         chart.mkdir(parents=True)
         (chart / "Chart.yaml").write_text('appVersion: "9.9.9"\n', encoding="utf-8")
         (chart / "values.yaml").write_text(
-            'services:\n  api:\n    image:\n      repository: ghcr.io/dramitsinghindia/prahari-core-api\n      tag: ""\n'
-            'ueba:\n  image:\n    repository: ghcr.io/dramitsinghindia/prahari-ueba\n    tag: "1.2.3"\n'
+            'services:\n  api:\n    image:\n      repository: ghcr.io/dr1320/prahari-core-api\n      tag: ""\n'
+            'ueba:\n  image:\n    repository: ghcr.io/dr1320/prahari-ueba\n    tag: "1.2.3"\n'
             'mcp:\n  enabled: false\n  image:\n    repository: ""\n    tag: ""\n',
             encoding="utf-8",
         )
         parsed = {r.service: (r.repository, r.tag) for r in collect_helm_references(tree)}
     record(
         "CHART: an empty tag resolves to Chart.AppVersion rather than to nothing",
-        parsed.get("services.api.image") == ("ghcr.io/dramitsinghindia/prahari-core-api", "9.9.9"),
+        parsed.get("services.api.image") == ("ghcr.io/dr1320/prahari-core-api", "9.9.9"),
         f"got {parsed.get('services.api.image')!r}",
     )
     record(
         "CHART: a nested block outside services/ is found by walking, not by being named",
-        parsed.get("ueba.image") == ("ghcr.io/dramitsinghindia/prahari-ueba", "1.2.3"),
+        parsed.get("ueba.image") == ("ghcr.io/dr1320/prahari-ueba", "1.2.3"),
         f"got {parsed.get('ueba.image')!r}",
     )
     record(
@@ -1745,7 +1742,7 @@ def self_test() -> int:
                     head=settled,
                     source="apps/docs/docs/operations/codespaces.md",
                     service="prose",
-                    repository=f"{REGISTRY}/dramitsinghindia/prahari-devcontainer",
+                    repository=f"{REGISTRY}/dr1320/prahari-devcontainer",
                     tracks_tree=False,
                 ),
                 require_fresh=False,

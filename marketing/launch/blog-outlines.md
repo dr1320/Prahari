@@ -43,7 +43,7 @@ run. Keep them engineering-first; the CTA is "run this", not "book a demo".
 - Reusing the exact verdict engine (vendored, sync-gated) in CI.
 - Idempotent PR comments + the weekly posture digest with an A–F grade.
 - Why the deterministic floor matters in CI (no key, nothing leaves the runner).
-- **Run it:** add `uses: dramitsinghindia/prahari-action@v1` to a workflow.
+- **Run it:** add `uses: dr1320/prahari-action@v1` to a workflow.
 
 ## 5. "The SOC that attacks itself every night" (P2 — self-play purple team)
 

@@ -8,7 +8,7 @@ description: >
   access from unexpected regions or service accounts.
 author: Prahari Core Team
 tags: [data, snowflake, warehouse, events, connector, exfil]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/plugins/snowflake-events
+homepage: https://github.com/dr1320/Prahari/tree/main/plugins/snowflake-events
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

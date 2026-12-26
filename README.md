@@ -25,7 +25,7 @@ dashboard, and its state is read from your own data so it stays right if you con
 [`docs/openapi.yaml`](docs/openapi.yaml) — interactive docs are off in this production-class stack. Stuck? `make doctor`, which
 on a host where you have not run `make up` yet says exactly that.
 
-Press **Load sample data** in the wizard. Five scenarios take the same ingest path a real connector uses — not inserted rows — so watching them become alerts means watching the pipeline work. They span low to critical on purpose, because a first run where everything is a crisis teaches you nothing about how triage separates signal from routine. They are attributed to `Prahari` in the source column, refuse to load into a tenant that already has real alerts, and do **not** mark setup complete. ([what each step proves](https://dramitsinghindia.github.io/Prahari/docs/console/getting-started)) For the larger fixed corpus used by demos and evals, `make demo` loads a **synthetic** dataset — the pipeline shape, never a benchmark, a customer or an incident. Every row is `is_synthetic = true` and labelled in the console.
+Press **Load sample data** in the wizard. Five scenarios take the same ingest path a real connector uses — not inserted rows — so watching them become alerts means watching the pipeline work. They span low to critical on purpose, because a first run where everything is a crisis teaches you nothing about how triage separates signal from routine. They are attributed to `Prahari` in the source column, refuse to load into a tenant that already has real alerts, and do **not** mark setup complete. ([what each step proves](https://dr1320.github.io/Prahari/docs/console/getting-started)) For the larger fixed corpus used by demos and evals, `make demo` loads a **synthetic** dataset — the pipeline shape, never a benchmark, a customer or an incident. Every row is `is_synthetic = true` and labelled in the console.
 
 ## Connect real data
 
@@ -40,7 +40,7 @@ curl -X POST http://localhost:8081/v1/ingest/batch \
 
 Or pull, by configuring one of **102 click-and-connect data connectors** in **Settings → Connectors** — Splunk, Sentinel,
 Elastic, CrowdStrike, Okta, AWS and Kubernetes audit among those with vendor-specific normalization and setup docs
-([coverage](https://dramitsinghindia.github.io/Prahari/docs/connectors/api-coverage)). Without a vendor profile a connector still ingests
+([coverage](https://dr1320.github.io/Prahari/docs/connectors/api-coverage)). Without a vendor profile a connector still ingests
 through a generic mapping resolving host, user and source IP.
 
 **A real cloud estate does not hand you its logs over a REST call.** Four collectors read the surfaces one
@@ -51,7 +51,7 @@ a **syslog/CEF** listener that also reads [firewall logs](apps/docs/docs/connect
 **Vulnerability intelligence collects itself — no sources to configure.** A CVE names its advisory, patch note and often a
 proof-of-concept repo; those references are the seed and the crawler walks outward, scoring each host by what it yields.
 Extraction is deterministic code, never a model, because an exploit write-up is adversary-authored. Any public host, never
-your own network; off by default ([how](https://dramitsinghindia.github.io/Prahari/docs/integrations/vulnerability-intelligence)).
+your own network; off by default ([how](https://dr1320.github.io/Prahari/docs/integrations/vulnerability-intelligence)).
 
 Bringing existing detections? `packages/prahari-migrate` translates Splunk SPL, Sentinel KQL and Elastic EQL and **refuses
 rather than approximating** what it cannot carry, because an almost-right rule is harder to find than a missing one: of the
@@ -85,7 +85,7 @@ spine; Postgres holds the alerts, cases and the tamper-evident audit chain; Redi
 `full` adds ClickHouse (the event lake), Neo4j (the entity graph) and OpenSearch (full-text search).
 
 **[docs/architecture/README.md](docs/architecture/README.md)** walks that path one step at a time —
-eleven steps, five diagrams, every box linking to the code — and [mirrors to the docs portal](https://dramitsinghindia.github.io/Prahari/docs/architecture).
+eleven steps, five diagrams, every box linking to the code — and [mirrors to the docs portal](https://dr1320.github.io/Prahari/docs/architecture).
 
 ## Deployment profiles
 

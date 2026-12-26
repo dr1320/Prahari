@@ -96,7 +96,7 @@
 .EXAMPLE
     # One-liner from PowerShell (run as your normal user, not Administrator —
     # winget will elevate per-package as needed):
-    iwr -useb https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.ps1 | iex
+    iwr -useb https://raw.githubusercontent.com/dr1320/Prahari/main/install.ps1 | iex
 
 .EXAMPLE
     # From inside a clone:
@@ -126,7 +126,7 @@
     present and the right version?" before doing anything.
 
 .LINK
-    https://github.com/dramitsinghindia/Prahari
+    https://github.com/dr1320/Prahari
 #>
 
 [CmdletBinding()]
@@ -381,7 +381,7 @@ function Invoke-Preflight {
         # branch we're about to clone. We use a temp file rather than
         # `iex (iwr ...)` because dot-sourcing is cleaner and the file
         # has multiple functions we want in scope.
-        $url = "https://raw.githubusercontent.com/dramitsinghindia/Prahari/$Branch/scripts/install/preflight.ps1"
+        $url = "https://raw.githubusercontent.com/dr1320/Prahari/$Branch/scripts/install/preflight.ps1"
         $preflightLocal = Join-Path $env:TEMP "prahari-preflight-$([guid]::NewGuid().ToString('N')).ps1"
         Write-Info "Fetching preflight.ps1 from $url ..."
         try {
@@ -460,7 +460,7 @@ Please either:
   1. Install Docker Desktop manually from https://docker.com/products/docker-desktop
      and re-run this installer, OR
   2. Re-run this installer from an interactive PowerShell window:
-       irm https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.ps1 | iex
+       irm https://raw.githubusercontent.com/dr1320/Prahari/main/install.ps1 | iex
 "@ 2
     }
 
@@ -608,7 +608,7 @@ Could not install pnpm via corepack OR npm.
 
 Workaround: install pnpm manually, then re-run this script:
   npm install -g pnpm@8.15.1
-  irm https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.ps1 | iex
+  irm https://raw.githubusercontent.com/dr1320/Prahari/main/install.ps1 | iex
 "@
         }
     }
@@ -758,7 +758,7 @@ function Resolve-Repo {
     $attempt     = 0
     while ($attempt -lt $maxAttempts) {
         $attempt++
-        & git clone --branch $Branch --depth 50 https://github.com/dramitsinghindia/Prahari.git $CloneDir
+        & git clone --branch $Branch --depth 50 https://github.com/dr1320/Prahari.git $CloneDir
         if ($LASTEXITCODE -eq 0) {
             $script:RepoRoot = $CloneDir
             Write-Ok "Cloned Prahari to $RepoRoot"
@@ -784,7 +784,7 @@ Common causes:
   * Corporate proxy not configured for git
     (try: git config --global http.proxy http://proxy:port)
   * Branch '$Branch' doesn't exist on the remote
-    (try: git ls-remote --heads https://github.com/dramitsinghindia/Prahari.git)
+    (try: git ls-remote --heads https://github.com/dr1320/Prahari.git)
 
 Then re-run this installer.
 "@ 5
@@ -1408,9 +1408,9 @@ function Invoke-Main {
         Write-Host '    1. Re-run with: .\install.ps1 -Diagnose'
         Write-Host '       (preflight only — no installs)'
         Write-Host '    2. Read the troubleshooting guide:'
-        Write-Host '       https://github.com/dramitsinghindia/Prahari/blob/main/docs/QUICK_INSTALL.md#troubleshooting'
+        Write-Host '       https://github.com/dr1320/Prahari/blob/main/docs/QUICK_INSTALL.md#troubleshooting'
         Write-Host '    3. File an issue with the system info below:'
-        Write-Host '       https://github.com/dramitsinghindia/Prahari/issues/new?template=installer-failure.yml'
+        Write-Host '       https://github.com/dr1320/Prahari/issues/new?template=installer-failure.yml'
         Write-Host ''
         Write-Host '  System info:' -ForegroundColor DarkGray
         try {

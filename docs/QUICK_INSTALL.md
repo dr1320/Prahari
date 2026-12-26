@@ -13,7 +13,7 @@ case where you don't (or you're handing the repo to someone who doesn't).
 ### Linux + macOS
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/dr1320/Prahari/main/install.sh | bash
 ```
 
 ### Windows 10 / 11
@@ -21,7 +21,7 @@ curl -fsSL https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/insta
 Open PowerShell **as Administrator** and run:
 
 ```powershell
-iwr -useb https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.ps1 | iex
+iwr -useb https://raw.githubusercontent.com/dr1320/Prahari/main/install.ps1 | iex
 ```
 
 When the script finishes it starts the CORE stack with `make up`, creates the
@@ -224,7 +224,7 @@ general-purpose tools you almost certainly use for other projects.
 
 ```bash
 ./uninstall.sh                  # stop the demo stack, drop volumes
-./uninstall.sh --images         # also remove ghcr.io/dramitsinghindia/prahari-* images
+./uninstall.sh --images         # also remove ghcr.io/dr1320/prahari-* images
 ./uninstall.sh --node-modules   # also delete node_modules trees
 ./uninstall.sh --repo           # also delete the repo clone
 ./uninstall.sh --all            # all of the above
@@ -235,7 +235,7 @@ general-purpose tools you almost certainly use for other projects.
 
 ```powershell
 .\uninstall.ps1                 # stop the demo stack, drop volumes
-.\uninstall.ps1 -Images         # also remove ghcr.io/dramitsinghindia/prahari-* images
+.\uninstall.ps1 -Images         # also remove ghcr.io/dr1320/prahari-* images
 .\uninstall.ps1 -NodeModules    # also delete node_modules trees
 .\uninstall.ps1 -Repo           # also delete the repo clone
 .\uninstall.ps1 -All            # all of the above
@@ -420,7 +420,7 @@ packages** — that means `sudo` on Linux/macOS and Administrator on Windows.
 
 If you're piping `curl | bash` from the internet, you're trusting that:
 
-1. The script at `https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.sh`
+1. The script at `https://raw.githubusercontent.com/dr1320/Prahari/main/install.sh`
    matches the script in this repo (you can inspect the source link).
 2. GitHub's TLS hasn't been MITM-ed.
 3. The repo's owner hasn't been compromised.
@@ -429,7 +429,7 @@ If any of those make you uneasy, the alternative is to clone first and
 inspect the script before running:
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari
 less install.sh        # or your editor of choice
 ./install.sh

@@ -143,7 +143,7 @@ Three tiers:
 2. **Imported rules** — 6,113 rules from SigmaHQ, Splunk Security Content, Chronicle and MITRE CAR, each carrying provenance and an upstream link. Tagged `tier: imported`. 2,171 of them execute: the Sigma compiler translates rules into the matcher's own language, while Splunk SPL, Chronicle YARA-L and MITRE CAR pseudocode have no evaluator in this repository and are kept for provenance and coverage mapping.
 3. **Community contributions** — rules submitted via PR or installed from the marketplace. Tagged by author and license.
 
-**3,368 of the 7,409 execute, and that is the number to quote for coverage.** A rule counts as executable only after a vendor-shaped event was replayed through its real connector and the real engine and the rule was watched to fire — it is a claim that the rule is *reachable*, not that it detects an attack. See [Detection Coverage](../detections/coverage.md) and the [truth table](https://github.com/dramitsinghindia/Prahari/blob/main/docs/detections/truth-table.md).
+**3,368 of the 7,409 execute, and that is the number to quote for coverage.** A rule counts as executable only after a vendor-shaped event was replayed through its real connector and the real engine and the rule was watched to fire — it is a claim that the rule is *reachable*, not that it detects an attack. See [Detection Coverage](../detections/coverage.md) and the [truth table](https://github.com/dr1320/Prahari/blob/main/docs/detections/truth-table.md).
 
 Everything executable runs on the same engine: native YAML over OpenSearch + ClickHouse plus YARA, KQL, EQL, and SPL via federated search.
 
@@ -209,7 +209,7 @@ For GDPR / CCPA workflows, the audit log surfaces every read/write of identifiab
 
 ### Can I delete a user's data on request?
 
-**Not through a dedicated endpoint — there isn't one.** This answer used to name `DELETE /api/v1/identity/{user_id}/data` and describe it tombstoning every alert, case and event for an identity. **No such route has ever existed**, in the code or in [`docs/openapi.yaml`](https://github.com/dramitsinghindia/Prahari/blob/main/docs/openapi.yaml), and the project's own security pack lists a data-subject-request endpoint as a [gap](https://github.com/dramitsinghindia/Prahari/blob/main/docs/security/questionnaire.md#the-gap-list). Two documents disagreeing about a compliance control is worse than the gap itself, so this one is corrected to match the tree.
+**Not through a dedicated endpoint — there isn't one.** This answer used to name `DELETE /api/v1/identity/{user_id}/data` and describe it tombstoning every alert, case and event for an identity. **No such route has ever existed**, in the code or in [`docs/openapi.yaml`](https://github.com/dr1320/Prahari/blob/main/docs/openapi.yaml), and the project's own security pack lists a data-subject-request endpoint as a [gap](https://github.com/dr1320/Prahari/blob/main/docs/security/questionnaire.md#the-gap-list). Two documents disagreeing about a compliance control is worse than the gap itself, so this one is corrected to match the tree.
 
 What does exist today:
 
@@ -217,7 +217,7 @@ What does exist today:
 - **Audit export** — `services/api/app/services/audit_export.py` produces CSV and HTML bundles for a subject-access response assembled by hand.
 - **Retention windows and legal hold** — see above, and [Data governance](./data-governance.md).
 
-Assembling and executing a subject request is therefore an operator procedure, not an API call. [ADR-0002](https://github.com/dramitsinghindia/Prahari/blob/main/docs/decisions/0002-compliance-claims.md) records the open question.
+Assembling and executing a subject request is therefore an operator procedure, not an API call. [ADR-0002](https://github.com/dr1320/Prahari/blob/main/docs/decisions/0002-compliance-claims.md) records the open question.
 
 ---
 
@@ -233,7 +233,7 @@ Three. All three ship from this monorepo today; the npm + PyPI releases land in 
 
 - **Python** — `pip install -e packages/sdk-py` today (`pip install prahari-sdk` once it's on PyPI in v8.0). Async first, typed against the OpenAPI spec.
 - **TypeScript** — `pnpm --filter @prahari/sdk-ts install` today (`pnpm add @prahari/sdk-ts` once it's on npm in v8.0). Also typed against the OpenAPI spec.
-- **Go** — `go get github.com/dramitsinghindia/Prahari/packages/sdk-go` (works today; Go modules don't need a registry hop).
+- **Go** — `go get github.com/dr1320/Prahari/packages/sdk-go` (works today; Go modules don't need a registry hop).
 
 All three handle auth, retries, pagination, and backoff. See [Plugin SDK overview](../plugins/overview).
 
@@ -255,7 +255,7 @@ The agent and the platform are AGPL-3.0-licensed. There are no enterprise-editio
 
 ### Who maintains it?
 
-The Prahari community. The project is hosted at [github.com/dramitsinghindia/Prahari](https://github.com/dramitsinghindia/Prahari). Contribution guidelines are in [contributing/guidelines](../contributing/guidelines). Security advisories are handled privately via GitHub Security Advisories.
+The Prahari community. The project is hosted at [github.com/dr1320/Prahari](https://github.com/dr1320/Prahari). Contribution guidelines are in [contributing/guidelines](../contributing/guidelines). Security advisories are handled privately via GitHub Security Advisories.
 
 ### How do I file a bug or feature request?
 

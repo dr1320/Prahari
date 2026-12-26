@@ -26,20 +26,24 @@ The osquery browser-extension binaries are signed with `cosign` (keyless / OIDC)
 cosign verify-blob \
   --certificate <artifact>.pem \
   --signature <artifact>.sig \
-  --certificate-identity-regexp 'https://github.com/dramitsinghindia/Prahari/.*' \
+  --certificate-identity-regexp 'https://github.com/dr1320/Prahari/.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
   <artifact>
 ```
 
+Images up to v25.2.0 were signed before this GitHub account was renamed. For
+those, use `github.com/dramitsinghindia/Prahari` as the identity. Do not accept
+that name on anything newer: it no longer belongs to this project.
+
 ### Container image signatures (`publish-images.yml`, `release.yml`)
 
-Every `ghcr.io/dramitsinghindia/*` service image pushed to `main` or a release tag is signed with `cosign` (keyless / OIDC). Verify before running:
+Every `ghcr.io/dr1320/*` service image pushed to `main` or a release tag is signed with `cosign` (keyless / OIDC). Verify before running:
 
 ```bash
 cosign verify \
-  --certificate-identity-regexp 'https://github.com/dramitsinghindia/Prahari/.*' \
+  --certificate-identity-regexp 'https://github.com/dr1320/Prahari/.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/dramitsinghindia/prahari-core-api:<version>
+  ghcr.io/dr1320/prahari-core-api:<version>
 ```
 
 ### Per-image CycloneDX SBOM attestation
@@ -49,9 +53,9 @@ Each image carries a CycloneDX SBOM attached as a cosign attestation (generated 
 ```bash
 cosign verify-attestation \
   --type cyclonedx \
-  --certificate-identity-regexp 'https://github.com/dramitsinghindia/Prahari/.*' \
+  --certificate-identity-regexp 'https://github.com/dr1320/Prahari/.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/dramitsinghindia/prahari-core-api:<version> \
+  ghcr.io/dr1320/prahari-core-api:<version> \
   | jq -r '.payload' | base64 -d | jq '.predicate'
 ```
 
@@ -60,9 +64,9 @@ cosign verify-attestation \
 Images are built with `provenance: mode=max` and `sbom: true`, so BuildKit attaches SLSA provenance and an SPDX SBOM directly to the image manifest:
 
 ```bash
-docker buildx imagetools inspect ghcr.io/dramitsinghindia/prahari-core-api:<version> \
+docker buildx imagetools inspect ghcr.io/dr1320/prahari-core-api:<version> \
   --format '{{ json .Provenance }}'
-docker buildx imagetools inspect ghcr.io/dramitsinghindia/prahari-core-api:<version> \
+docker buildx imagetools inspect ghcr.io/dr1320/prahari-core-api:<version> \
   --format '{{ json .SBOM }}'
 ```
 

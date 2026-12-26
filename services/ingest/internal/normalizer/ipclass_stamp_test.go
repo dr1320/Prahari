@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/activity"
+	"github.com/dr1320/Prahari/services/ingest/internal/activity"
 )
 
 // Depth plan wave 2, item 1.6.

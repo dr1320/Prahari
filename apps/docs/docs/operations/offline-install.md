@@ -20,7 +20,7 @@ On a connected computer with Docker, Git and Python 3.11 or newer, and 45 GB of
 free disk (25 GB where the folder goes, the rest for Docker):
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 ```
 
 ```bash

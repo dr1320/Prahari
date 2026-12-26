@@ -5,7 +5,7 @@ sidebar_position: 4
 # Azure (Container Apps + Postgres Flexible Server)
 
 A serverless-first Terraform skeleton lives at
-[`infra/terraform/azure/`](https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform/azure).
+[`infra/terraform/azure/`](https://github.com/dr1320/Prahari/tree/main/infra/terraform/azure).
 It mirrors the [GCP skeleton](./gcp) file-for-file on Azure: Container Apps for
 the customer-visible services (API, web, ingest), Azure Database for
 PostgreSQL Flexible Server 16, and Azure Cache for Redis — all on private
@@ -67,7 +67,7 @@ ingest_url  = "https://prahari-ingest.<env-id>.eastus.azurecontainerapps.io"
 ## Container images
 
 The defaults point at the public GHCR demo images
-(`ghcr.io/dramitsinghindia/prahari-{api,web,ingest}:latest`) so the skeleton runs with
+(`ghcr.io/dr1320/prahari-{api,web,ingest}:latest`) so the skeleton runs with
 zero CI work. For a real deployment, push your own images to the ACR this
 stack provisions:
 
@@ -155,7 +155,7 @@ This is a **skeleton**, not the full Azure migration:
 - **Key Vault public access stays on** to keep first-run secret population
   simple (it mirrors GCP Secret Manager's API-plane reachability). Lock it
   down with a private endpoint + `network_acls` for a hardened install.
-- **Demo image source.** `ghcr.io/dramitsinghindia/prahari-*` is the zero-config default;
+- **Demo image source.** `ghcr.io/dr1320/prahari-*` is the zero-config default;
   don't ship that to production.
 
 ## Tear-down
@@ -170,10 +170,10 @@ Postgres server and Redis cache are deleted with the rest of the stack.
 
 ## See also
 
-- [`infra/terraform/azure/README.md`](https://github.com/dramitsinghindia/Prahari/blob/main/infra/terraform/azure/README.md) — operator runbook
+- [`infra/terraform/azure/README.md`](https://github.com/dr1320/Prahari/blob/main/infra/terraform/azure/README.md) — operator runbook
 - [Environment variables reference](./env-vars) — what each Container App
   consumes
 - [GCP skeleton](./gcp) — equivalent skeleton on Google Cloud (Cloud Run +
   Cloud SQL + Memorystore)
-- [AWS BYOC module](https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform/byoc)
+- [AWS BYOC module](https://github.com/dr1320/Prahari/tree/main/infra/terraform/byoc)
   — equivalent skeleton for AWS (EKS + RDS + ElastiCache)

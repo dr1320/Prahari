@@ -1,4 +1,4 @@
-module github.com/dramitsinghindia/Prahari/osquery-extensions
+module github.com/dr1320/Prahari/osquery-extensions
 
 go 1.26.0
 

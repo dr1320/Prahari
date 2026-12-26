@@ -8,7 +8,7 @@ decision-making process, and how to become a maintainer.
 
 | Name | GitHub | Areas |
 |------|--------|-------|
-| Amit Singh | [@dramitsinghindia](https://github.com/dramitsinghindia) | This repository: reviews, security, releases |
+| Amit Singh | [@dr1320](https://github.com/dr1320) | This repository: reviews, security, releases |
 
 ## Upstream
 

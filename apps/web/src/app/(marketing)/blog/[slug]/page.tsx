@@ -173,7 +173,7 @@ function PostFooter({ post }: { post: BlogPost }) {
             All posts
           </Link>
           <a
-            href="https://github.com/dramitsinghindia/Prahari/discussions"
+            href="https://github.com/dr1320/Prahari/discussions"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-md bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-400"

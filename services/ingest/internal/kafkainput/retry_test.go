@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/inbox"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/inbox"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
 	kafka "github.com/segmentio/kafka-go"
 )
 

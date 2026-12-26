@@ -6,7 +6,7 @@ import (
 	"os"
 	"strconv"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/envmode"
+	"github.com/dr1320/Prahari/services/ingest/internal/envmode"
 )
 
 // Config holds all ingest service configuration

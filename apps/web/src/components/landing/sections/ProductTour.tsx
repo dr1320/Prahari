@@ -34,7 +34,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { docs } from '@/lib/docs';
 
 const MANIFEST_URL =
-  'https://github.com/dramitsinghindia/Prahari/blob/main/apps/web/public/screenshots/README.md';
+  'https://github.com/dr1320/Prahari/blob/main/apps/web/public/screenshots/README.md';
 
 interface Shot {
   src: string;

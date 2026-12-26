@@ -57,13 +57,13 @@ curl -X POST http://localhost:8081/v1/ingest/batch \
                   "parent_process":"winword.exe"}]}'
 ```
 
-**Pull.** [`services/connectors`](https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors)
+**Pull.** [`services/connectors`](https://github.com/dr1320/Prahari/tree/main/services/connectors)
 polls a vendor API on a schedule, decrypts that tenant's stored credentials
 through the vault at poll time, and forwards the result to the same ingest
 endpoint. It runs in **CORE**, so a default install can pull as well as receive.
 The registry is **now 102 connectors** — that figure is generated from
 `services/connectors/app/connectors/__init__.py` by
-[`scripts/generate_connector_count.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/generate_connector_count.py),
+[`scripts/generate_connector_count.py`](https://github.com/dr1320/Prahari/blob/main/scripts/generate_connector_count.py),
 which fails CI if this sentence disagrees with the tree.
 
 ### What a poll window guarantees, and why it is the riskiest part of collection
@@ -91,7 +91,7 @@ which several are: what gets discarded is then the *beginning* of whatever
 burst overflowed the window, which is the part an investigation needs most.
 
 Continuations go through one shared helper,
-[`app/connectors/_paging.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/connectors/app/connectors/_paging.py),
+[`app/connectors/_paging.py`](https://github.com/dr1320/Prahari/blob/main/services/connectors/app/connectors/_paging.py),
 holding three properties that are each a defect somebody has shipped: a
 partial read is **kept** rather than thrown away when a later page fails; a
 page cap is **announced** when it binds rather than silently cutting the
@@ -101,7 +101,7 @@ a different request.
 
 This is a gate rather than a review question, because six connectors shipped
 the same defect inside two days.
-[`scripts/check_connector_paging.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/check_connector_paging.py)
+[`scripts/check_connector_paging.py`](https://github.com/dr1320/Prahari/blob/main/scripts/check_connector_paging.py)
 requires every connector whose `fetch_alerts` issues an HTTP request to either
 follow a continuation — the shared helpers, its own loop, or a boto3 paginator
 not cut short by `MaxItems` — or carry a **written reason** recording what the
@@ -138,10 +138,10 @@ rather than accepting the write. Procedure:
 
 ## 2 · Ingest normalizes it
 
-[`services/ingest`](https://github.com/dramitsinghindia/Prahari/tree/main/services/ingest)
+[`services/ingest`](https://github.com/dr1320/Prahari/tree/main/services/ingest)
 (Go, container port 8080) maps the vendor payload onto a common OCSF-shaped
 envelope using a per-connector **profile**, in
-[`internal/normalizer`](https://github.com/dramitsinghindia/Prahari/tree/main/services/ingest/internal/normalizer).
+[`internal/normalizer`](https://github.com/dr1320/Prahari/tree/main/services/ingest/internal/normalizer).
 
 A profile decides two things that matter downstream: the OCSF `class_uid` — a
 vendor finding that already passed the vendor's own correlation belongs at
@@ -156,7 +156,7 @@ profile**, which resolves `actor.user.name`, `device.name` and
 platform pivots on; what a vendor profile adds is that vendor's own field names
 and its OCSF class.
 
-[`scripts/check_connector_profiles.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/check_connector_profiles.py)
+[`scripts/check_connector_profiles.py`](https://github.com/dr1320/Prahari/blob/main/scripts/check_connector_profiles.py)
 fails CI if a connector identifier stops resolving in either direction.
 
 ## 3 · It enters the event spine
@@ -207,17 +207,17 @@ resumes. Three properties a bare retry loop gets wrong:
 
 ## 4 · Fusion evaluates detections
 
-[`services/fusion`](https://github.com/dramitsinghindia/Prahari/tree/main/services/fusion)
+[`services/fusion`](https://github.com/dr1320/Prahari/tree/main/services/fusion)
 (container port 8003) consumes the spine and runs **3,368 executable detection
 rules** against each event.
 
 The rules the engine runs are compiled into
-[`app/data/detection_ruleset.json`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/data/detection_ruleset.json)
+[`app/data/detection_ruleset.json`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/data/detection_ruleset.json)
 and its imported counterpart beside it. The YAML under `detections/` is a
 *projection* of those, not the engine's input — 7,409 rules are on disk and
 3,368 load, which is why the corpus figure and the executable figure are
 published separately. See
-[the detection truth table](https://github.com/dramitsinghindia/Prahari/blob/main/docs/detections/truth-table.md).
+[the detection truth table](https://github.com/dr1320/Prahari/blob/main/docs/detections/truth-table.md).
 
 :::note The executable figure went down, and that was the fix
 It was 2,603. Rules naming a counter no telemetry emits were being loaded and
@@ -238,10 +238,10 @@ It does not claim the rules detect attacks, only that they are reachable.
 
 | Step | Code |
 |---|---|
-| Match a rule against an event | [`detection_engine.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/detection_engine.py) · [`detection_matcher.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/detection_matcher.py) |
-| Derive fields rules match on | [`derived_fields.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/derived_fields.py) |
-| Rules needing a time window | [`windowed_detection.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/windowed_detection.py) |
-| Events the consumer cannot parse | [`dlq.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/dlq.py) → `prahari.alerts.dlq` |
+| Match a rule against an event | [`detection_engine.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/detection_engine.py) · [`detection_matcher.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/detection_matcher.py) |
+| Derive fields rules match on | [`derived_fields.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/derived_fields.py) |
+| Rules needing a time window | [`windowed_detection.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/windowed_detection.py) |
+| Events the consumer cannot parse | [`dlq.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/dlq.py) → `prahari.alerts.dlq` |
 
 ### Detections that need more than one event
 
@@ -259,7 +259,7 @@ A single-event match cannot express "five failures then a success". A separate
 
 Fifteen of the 90 are compiled from Sigma **correlation** documents — `event_count`,
 `value_count`, `temporal` and `temporal_ordered` — by
-[`scripts/sigma_correlation.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/sigma_correlation.py).
+[`scripts/sigma_correlation.py`](https://github.com/dr1320/Prahari/blob/main/scripts/sigma_correlation.py).
 It refuses what it cannot carry and records why on the rule: a correlation
 grouping by two fields is refused because the engine accumulates against one
 entity, a `lt` condition is refused because firing when a count is *low*
@@ -279,13 +279,13 @@ and summing them would make two incomparable numbers into one.
 
 ## 5 · Enrichment, if it is running
 
-[`services/enrichment`](https://github.com/dramitsinghindia/Prahari/tree/main/services/enrichment)
+[`services/enrichment`](https://github.com/dr1320/Prahari/tree/main/services/enrichment)
 adds threat-intel and vulnerability context at fuse time. It is a
 `full`-profile service. **In CORE it is absent and fusion skips it** — not
 retried, not silently failed, skipped.
 
 Separately and in CORE,
-[`services/threatintel`](https://github.com/dramitsinghindia/Prahari/tree/main/services/threatintel)
+[`services/threatintel`](https://github.com/dr1320/Prahari/tree/main/services/threatintel)
 polls the CISA Known Exploited Vulnerabilities catalogue — public, keyless,
 authoritative — into Qdrant, which is what the console's Threat Intelligence
 page reads. It is the only externally-sourced real data a fresh install has:
@@ -303,21 +303,21 @@ believed, so the page does not.
 Two separate decisions, often confused:
 
 **Promotion** asks whether this event should become an alert at all.
-[`promoter.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/promoter.py)
+[`promoter.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/promoter.py)
 promotes an OCSF category-2 finding or anything at `severity_id >= 4`. Routine
 telemetry is not promoted; with the `full` profile it is still archived to the
 event lake and remains huntable.
 
 **Correlation** asks whether this alert belongs with others.
-[`correlator.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/correlator.py)
+[`correlator.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/correlator.py)
 keys on `{tenant}:{entity}:{tactic}` in Redis, so ten related alerts become one
 thing an analyst looks at rather than ten.
 
 Fusion also writes, at fuse time and without an LLM:
 
-- a deterministic **correlation narrative** ([`narrative.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/narrative.py)) — reads never call a model;
-- a **confidence** score, 0–100 with a `low | medium | high` band ([`confidence.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/confidence.py)), which is independent of severity;
-- **provenance** ([`provenance.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/provenance.py)) so the alert can say which connector fed it.
+- a deterministic **correlation narrative** ([`narrative.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/narrative.py)) — reads never call a model;
+- a **confidence** score, 0–100 with a `low | medium | high` band ([`confidence.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/confidence.py)), which is independent of severity;
+- **provenance** ([`provenance.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/provenance.py)) so the alert can say which connector fed it.
 
 The queue below is the output of exactly this path: eleven alerts, each
 attributed to the vendor whose profile normalized it, produced from twelve
@@ -328,19 +328,19 @@ no real intrusion.
 
 ## 7 · The alert is written, and announced
 
-[`alert_sink.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/fusion/app/services/alert_sink.py)
+[`alert_sink.py`](https://github.com/dr1320/Prahari/blob/main/services/fusion/app/services/alert_sink.py)
 inserts the row into PostgreSQL and publishes to **`prahari.alerts.fused`**.
 
 Two consumers pick it up.
-[`services/realtime`](https://github.com/dramitsinghindia/Prahari/tree/main/services/realtime)
+[`services/realtime`](https://github.com/dr1320/Prahari/tree/main/services/realtime)
 (Node, container port 4000) pushes it to the console over WebSocket.
-[`services/agents`](https://github.com/dramitsinghindia/Prahari/tree/main/services/agents)
+[`services/agents`](https://github.com/dr1320/Prahari/tree/main/services/agents)
 takes it for triage — the next step.
 
 ## 8 · An agent triages it
 
 `FusedAlertTriageWorker` in
-[`services/agents`](https://github.com/dramitsinghindia/Prahari/tree/main/services/agents)
+[`services/agents`](https://github.com/dr1320/Prahari/tree/main/services/agents)
 (container port 8084) auto-triages **every** fused alert.
 
 ```mermaid
@@ -366,10 +366,10 @@ sequenceDiagram
 
 Four properties, each enforced in code rather than asserted:
 
-- **The contract runs before the request.** A prompt about to carry raw OCSF, vendor log lines or secret-shaped values is refused, not redacted afterwards ([`prompt_sanitizer.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/agents/app/investigator/prompt_sanitizer.py)).
+- **The contract runs before the request.** A prompt about to carry raw OCSF, vendor log lines or secret-shaped values is refused, not redacted afterwards ([`prompt_sanitizer.py`](https://github.com/dr1320/Prahari/blob/main/services/agents/app/investigator/prompt_sanitizer.py)).
 - **The model never writes a query.** It picks a typed tool and passes arguments; the tool writes the SQL or the traversal.
 - **Citations are checked.** A verdict citing an indicator that was not in the evidence is demoted rather than auto-closed. Groundedness is nullable, and `null` means *not assessed* — a different fact from zero.
-- **Every alias resolves at the gateway.** Prahari asks for `prahari-triage`, not for a model name; [`infra/litellm/config.yaml`](https://github.com/dramitsinghindia/Prahari/blob/main/infra/litellm/config.yaml) maps aliases to models, so swapping local for hosted is three variables in `.env`.
+- **Every alias resolves at the gateway.** Prahari asks for `prahari-triage`, not for a model name; [`infra/litellm/config.yaml`](https://github.com/dr1320/Prahari/blob/main/infra/litellm/config.yaml) maps aliases to models, so swapping local for hosted is three variables in `.env`.
 
 ### What the default install actually does
 
@@ -380,7 +380,7 @@ over 50 alerts from the committed synthetic corpus, through the gateway exactly
 as production routes, at the production `temperature=0.0` / `max_tokens=512`,
 replies triage could use went from **44 of 50 to 50 of 50** once the model was
 asked for a JSON object rather than having its prose corrected afterwards
-([`scripts/measure_triage_reliability.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/measure_triage_reliability.py)).
+([`scripts/measure_triage_reliability.py`](https://github.com/dr1320/Prahari/blob/main/scripts/measure_triage_reliability.py)).
 All six failures carried a correct verdict and confidence with a malformed
 `rationale`, and `finish_reason` was `stop` on all 50, so truncation was not
 involved. When validation does fail, triage falls back to the deterministic
@@ -415,9 +415,9 @@ projected back onto the alert row, which is what the Investigation Rail's
 The point is not audit for its own sake: a verdict you cannot inspect is a
 verdict you have to trust, and this project does not ask you to.
 
-- Schema: [`008_investigation_ledger.sql`](https://github.com/dramitsinghindia/Prahari/blob/main/services/api/migrations/008_investigation_ledger.sql)
-- Writer: [`ledger.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/agents/app/investigator/ledger.py)
-- Reader: [`investigations.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/api/app/api/v1/endpoints/investigations.py)
+- Schema: [`008_investigation_ledger.sql`](https://github.com/dr1320/Prahari/blob/main/services/api/migrations/008_investigation_ledger.sql)
+- Writer: [`ledger.py`](https://github.com/dr1320/Prahari/blob/main/services/agents/app/investigator/ledger.py)
+- Reader: [`investigations.py`](https://github.com/dr1320/Prahari/blob/main/services/api/app/api/v1/endpoints/investigations.py)
 
 ## 10 · A human approves
 
@@ -432,7 +432,7 @@ implements it. See [Live actions](./concepts/live-actions) and
 
 ## 11 · The action runs, and is verified
 
-[`services/actions`](https://github.com/dramitsinghindia/Prahari/tree/main/services/actions)
+[`services/actions`](https://github.com/dr1320/Prahari/tree/main/services/actions)
 executes the approved capability against the vendor and then **probes the
 vendor to confirm it took effect**, rather than inferring success from an HTTP
 200. A capability whose effect cannot be verified is not eligible for automatic
@@ -442,13 +442,13 @@ Without vendor credentials an executor returns `simulated` and says so.
 `executed` is the single field that means a vendor was actually touched.
 
 Playbooks reach this same path. The engine's step vocabulary is **25 types**
-([`models.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/agents/app/playbook/models.py)),
+([`models.py`](https://github.com/dr1320/Prahari/blob/main/services/agents/app/playbook/models.py)),
 and all 25 are runnable and offered in the console editor. Nine execute
 directly; the other **16 are governed verbs**, graded against a capability
 contract at dispatch — `notify` and `osquery_live_query` among them, because
 messaging a channel and running a live query across a fleet are both things an
 operator should be able to withhold.
-[`scripts/check_playbook_schema_parity.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/check_playbook_schema_parity.py)
+[`scripts/check_playbook_schema_parity.py`](https://github.com/dr1320/Prahari/blob/main/scripts/check_playbook_schema_parity.py)
 holds the JSON schema, the engine, the shared TypeScript types and the editor in
 agreement **in both directions**: an editor offering a step the engine cannot
 run, and an engine carrying a step the editor hides, are the same defect seen
@@ -572,7 +572,7 @@ make up && make smoke
 detection, promotion, correlation and Postgres, then reads it back from the
 public API. It reaches past nothing and each stage reports PASS or FAIL
 separately, so a break names the boundary that broke. Source:
-[`tests/e2e/golden_pipeline/`](https://github.com/dramitsinghindia/Prahari/tree/main/tests/e2e/golden_pipeline).
+[`tests/e2e/golden_pipeline/`](https://github.com/dr1320/Prahari/tree/main/tests/e2e/golden_pipeline).
 
 ## Next
 

@@ -329,8 +329,8 @@ describe("the HTTP transport", () => {
 
 describe("safeUserAgent", () => {
   it("passes the shape this package produces", () => {
-    expect(safeUserAgent("prahari-mcp/0.1.0 (+https://github.com/dramitsinghindia/Prahari)")).toBe(
-      "prahari-mcp/0.1.0 (+https://github.com/dramitsinghindia/Prahari)",
+    expect(safeUserAgent("prahari-mcp/0.1.0 (+https://github.com/dr1320/Prahari)")).toBe(
+      "prahari-mcp/0.1.0 (+https://github.com/dr1320/Prahari)",
     );
     expect(safeUserAgent("prahari-mcp/0.1.0")).toBe("prahari-mcp/0.1.0");
   });

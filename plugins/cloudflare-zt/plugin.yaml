@@ -18,7 +18,7 @@ description: >
   Prahari multiplex both into one polling job and tangle the rate limits.
 author: Prahari Core Team
 tags: [edge, cloudflare, waf, zero-trust, access, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/cloudflare_zt.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/cloudflare_zt.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

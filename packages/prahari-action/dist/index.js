@@ -443,7 +443,7 @@ function renderComment(result, notes) {
     // No remote badge image here on purpose: this line promises "no data
     // leaves your CI", and a hotlinked badge makes every reader's browser
     // call a third-party deployment to render the comment.
-    "<sub>Triaged by the deterministic [Prahari](https://github.com/dramitsinghindia/Prahari) verdict engine \u2014 no LLM, no data leaves your CI.</sub>"
+    "<sub>Triaged by the deterministic [Prahari](https://github.com/dr1320/Prahari) verdict engine \u2014 no LLM, no data leaves your CI.</sub>"
   );
   return lines.join("\n");
 }
@@ -483,7 +483,7 @@ function renderDigest(result, previous, notes, coverage = { scanned: [], skipped
   if (notes.length) lines.push(...notes.map((n) => `> ${n}`));
   lines.push(
     "",
-    "<sub>Generated weekly by [Prahari](https://github.com/dramitsinghindia/Prahari). Deterministic; nothing leaves your CI.</sub>"
+    "<sub>Generated weekly by [Prahari](https://github.com/dr1320/Prahari). Deterministic; nothing leaves your CI.</sub>"
   );
   return lines.join("\n");
 }

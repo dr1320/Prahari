@@ -10,7 +10,7 @@ description: >
   connector instance covers every Orca surface.
 author: Prahari Core Team
 tags: [cloud, cnapp, cspm, cwpp, ciem, dspm, orca]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/orca.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/orca.py
 license: AGPL-3.0-only
 min_prahari_version: "7.1.0"
 config_schema:

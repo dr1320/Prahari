@@ -1,6 +1,6 @@
 """Wazuh manager client: active response on one endpoint.
 
-Kavach EDR (https://github.com/dramitsinghindia/edr-airgap-stack) installs two
+Kavach EDR (https://github.com/dr1320/edr-airgap-stack) installs two
 response scripts on every endpoint, ``isolate-host`` and ``edr-response``, and
 this client asks the Wazuh manager to run them. A plain Wazuh does not ship them:
 the manager accepts the command there and the endpoint logs that it has no such

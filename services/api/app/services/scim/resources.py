@@ -176,7 +176,7 @@ def service_provider_config() -> dict[str, Any]:
     """
     return {
         "schemas": [SERVICE_PROVIDER_CONFIG_SCHEMA],
-        "documentationUri": "https://dramitsinghindia.github.io/Prahari/docs/operations/scim",
+        "documentationUri": "https://dr1320.github.io/Prahari/docs/operations/scim",
         "patch": {"supported": True},
         # Bulk is not implemented. Neither provider requires it, and a
         # half-implemented bulk endpoint applies some operations and reports

@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/activity"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/attck"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/config"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/enrichment"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/eventcatalog"
+	"github.com/dr1320/Prahari/services/ingest/internal/activity"
+	"github.com/dr1320/Prahari/services/ingest/internal/attck"
+	"github.com/dr1320/Prahari/services/ingest/internal/config"
+	"github.com/dr1320/Prahari/services/ingest/internal/enrichment"
+	"github.com/dr1320/Prahari/services/ingest/internal/eventcatalog"
 	"github.com/google/uuid"
 	"github.com/rs/zerolog/log"
 )

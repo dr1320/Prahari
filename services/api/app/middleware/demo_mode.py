@@ -107,9 +107,9 @@ class DemoModeMiddleware(BaseHTTPMiddleware):
                     "This Prahari deployment is running in public demo mode. "
                     "Write actions are disabled here so every visitor sees "
                     "the same dataset. To run Prahari for real, self-host it "
-                    "in 5 minutes — see https://github.com/dramitsinghindia/Prahari."
+                    "in 5 minutes — see https://github.com/dr1320/Prahari."
                 ),
-                "self_host_url": "https://github.com/dramitsinghindia/Prahari#quickstart",
+                "self_host_url": "https://github.com/dr1320/Prahari#quickstart",
                 "blocked_path": path,
                 "blocked_method": method,
             },

@@ -28,10 +28,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/config"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/inbox"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/ingestauth"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/config"
+	"github.com/dr1320/Prahari/services/ingest/internal/inbox"
+	"github.com/dr1320/Prahari/services/ingest/internal/ingestauth"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
 	"github.com/google/uuid"
 )
 

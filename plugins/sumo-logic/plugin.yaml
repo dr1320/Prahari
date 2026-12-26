@@ -8,7 +8,7 @@ description: >
   supports log search jobs across the platform.
 author: Prahari Core Team
 tags: [siem, sumo-logic, cloud-siem]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/sumo_logic.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/sumo_logic.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

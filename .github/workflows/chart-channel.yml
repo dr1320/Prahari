@@ -40,7 +40,7 @@ jobs:
           set -uo pipefail
           MEDIA="application/vnd.oci.image.manifest.v1+json"
           reg_token=$(curl -fsS -u "x:${GH_TOKEN}" \
-            "https://ghcr.io/token?scope=repository:dramitsinghindia/charts/prahari:pull,push&service=ghcr.io" \
+            "https://ghcr.io/token?scope=repository:dr1320/charts/prahari:pull,push&service=ghcr.io" \
             | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 
           # chart tag -> "chartVersion (appVersion)", via the helm OCI config
@@ -48,12 +48,12 @@ jobs:
           describe() {
             local tag="$1" manifest digest
             manifest=$(curl -fsS -H "Authorization: Bearer ${reg_token}" -H "Accept: ${MEDIA}" \
-                         "https://ghcr.io/v2/dramitsinghindia/charts/prahari/manifests/${tag}" 2>/dev/null || true)
+                         "https://ghcr.io/v2/dr1320/charts/prahari/manifests/${tag}" 2>/dev/null || true)
             [ -n "$manifest" ] || return 0
             digest=$(printf '%s' "$manifest" | python3 -c 'import json,sys; print(json.load(sys.stdin)["config"]["digest"])' 2>/dev/null || true)
             [ -n "$digest" ] || return 0
             curl -fsSL -H "Authorization: Bearer ${reg_token}" \
-                 "https://ghcr.io/v2/dramitsinghindia/charts/prahari/blobs/${digest}" 2>/dev/null \
+                 "https://ghcr.io/v2/dr1320/charts/prahari/blobs/${digest}" 2>/dev/null \
               | python3 -c 'import json,sys; d=json.load(sys.stdin); print("{} (appVersion {})".format(d.get("version"), d.get("appVersion")))' \
                 2>/dev/null || true
           }
@@ -70,7 +70,7 @@ jobs:
           # manifest, refuse it if its own annotation names something else,
           # PUT the identical bytes under `stable`, read it back.
           curl -fsS -H "Authorization: Bearer ${reg_token}" -H "Accept: ${MEDIA}" \
-            "https://ghcr.io/v2/dramitsinghindia/charts/prahari/manifests/${CHART_VERSION}" -o /tmp/chart-manifest.json
+            "https://ghcr.io/v2/dr1320/charts/prahari/manifests/${CHART_VERSION}" -o /tmp/chart-manifest.json
           source_version=$(python3 -c 'import json; print((json.load(open("/tmp/chart-manifest.json")).get("annotations") or {}).get("org.opencontainers.image.version",""))')
           if [ "$source_version" != "$CHART_VERSION" ]; then
             echo "::error title=Helm::the ${CHART_VERSION} tag's manifest names '${source_version:-<nothing>}'; refusing to move the channel onto it"
@@ -78,7 +78,7 @@ jobs:
           fi
           curl -fsS -X PUT -H "Authorization: Bearer ${reg_token}" -H "Content-Type: ${MEDIA}" \
             --data-binary @/tmp/chart-manifest.json \
-            "https://ghcr.io/v2/dramitsinghindia/charts/prahari/manifests/stable" > /dev/null
+            "https://ghcr.io/v2/dr1320/charts/prahari/manifests/stable" > /dev/null
           after=$(describe stable)
           if [ "${after%% *}" != "$CHART_VERSION" ]; then
             echo "::error title=Helm::stable was pushed but resolves to '${after:-<nothing>}', not ${CHART_VERSION}"

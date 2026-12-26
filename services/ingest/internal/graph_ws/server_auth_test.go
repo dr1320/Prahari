@@ -33,9 +33,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/graph"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/inbox"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/ingestauth"
+	"github.com/dr1320/Prahari/services/ingest/internal/graph"
+	"github.com/dr1320/Prahari/services/ingest/internal/inbox"
+	"github.com/dr1320/Prahari/services/ingest/internal/ingestauth"
 	"github.com/google/uuid"
 )
 

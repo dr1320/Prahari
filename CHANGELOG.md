@@ -39,6 +39,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Prahari's GitHub address is now `github.com/dr1320/Prahari`.** The account was
+  renamed. Images are at `ghcr.io/dr1320/` and the documentation at
+  `dr1320.github.io/Prahari`. The old image address refuses downloads, so an
+  existing install needs the new files: run `git pull` in its folder, then update as
+  usual.
 - **The packages have the release's version.** Their own numbers never moved, so
   a registry would have refused every release after the first.
 

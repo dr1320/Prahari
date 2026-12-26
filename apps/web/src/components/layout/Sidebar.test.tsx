@@ -75,6 +75,6 @@ describe('Sidebar', () => {
 
   it('renders the AGPL-3.0 license attribution in the footer', () => {
     render(<Sidebar />);
-    expect(screen.getByRole('link', { name: /AGPL-3\.0 License/i })).toHaveAttribute('href', 'https://github.com/dramitsinghindia/Prahari');
+    expect(screen.getByRole('link', { name: /AGPL-3\.0 License/i })).toHaveAttribute('href', 'https://github.com/dr1320/Prahari');
   });
 });

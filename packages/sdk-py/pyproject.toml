@@ -29,10 +29,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/dramitsinghindia/Prahari"
-Documentation = "https://dramitsinghindia.github.io/Prahari"
-Repository = "https://github.com/dramitsinghindia/Prahari"
-Issues = "https://github.com/dramitsinghindia/Prahari/issues"
+Homepage = "https://github.com/dr1320/Prahari"
+Documentation = "https://dr1320.github.io/Prahari"
+Repository = "https://github.com/dr1320/Prahari"
+Issues = "https://github.com/dr1320/Prahari/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/prahari_sdk"]

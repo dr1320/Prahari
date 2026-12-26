@@ -18,7 +18,7 @@ Date: 2026-09-23 · macOS 15 on Apple Silicon (arm64) · Docker 29.5.2 ·
 Only commands printed in `README.md` were used.
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari && cd Prahari
+git clone https://github.com/dr1320/Prahari && cd Prahari
 make up
 make smoke
 ```

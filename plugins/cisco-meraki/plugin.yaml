@@ -13,7 +13,7 @@ description: >
   Read-only; nothing here changes a rule, a policy or a client.
 author: Prahari Core Team
 tags: [network, firewall, ids, ips, cisco, meraki, mx, security-events]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/cisco_meraki.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/cisco_meraki.py
 license: AGPL-3.0-only
 # The first release that contains this connector. The next release's PR
 # confirms or corrects this value, the same way it does for eset_protect.

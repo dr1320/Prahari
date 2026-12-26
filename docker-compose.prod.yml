@@ -78,7 +78,7 @@ services:
     build:
       context: ./services/api
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-core-api:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-core-api:${PRAHARI_VERSION:-latest}
     pull_policy: missing
     container_name: prahari-preflight-secrets
     restart: "no"

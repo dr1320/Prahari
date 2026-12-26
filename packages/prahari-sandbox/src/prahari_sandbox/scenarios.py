@@ -3,7 +3,7 @@
 A :class:`Scenario` is the input to one investigation run. The
 sandbox ships five built-ins under ``src/prahari_sandbox/scenarios/``
 that mirror the (deliberately broader) production fixture set under
-[`examples/`](https://github.com/dramitsinghindia/Prahari/tree/main/examples). A
+[`examples/`](https://github.com/dr1320/Prahari/tree/main/examples). A
 user can also supply an arbitrary JSON file from disk via
 ``prahari-sandbox demo --file <path>`` if they want to walk their own
 alert through the funnel.

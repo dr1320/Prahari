@@ -16,7 +16,7 @@ The CLI source lives under `packages/prahari-cli/`. Install it from the repo:
 
 ```bash
 # Today (from this monorepo):
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari && pip install -e packages/prahari-cli
 
 # v8.0+ (once prahari-cli lands on PyPI):

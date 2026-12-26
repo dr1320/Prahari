@@ -20,7 +20,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go/prahari"
+	"github.com/dr1320/Prahari/packages/plugin-sdk-go/prahari"
 )
 
 // JamfConnector implements the prahari.Connector interface for Jamf Pro.

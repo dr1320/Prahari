@@ -52,7 +52,7 @@ Coolify dashboard → **+ New Project** → name it `prahari` → **Create**.
 
 1. Inside the project: **+ New Resource** → **Docker Compose Empty**.
 2. **Source**: choose **Public Repository**.
-3. **Repository URL**: `https://github.com/dramitsinghindia/Prahari`
+3. **Repository URL**: `https://github.com/dr1320/Prahari`
 4. **Branch**: `main`
 5. **Base Directory**: `/` (the repo root, where `docker-compose.yml` lives)
 6. **Docker Compose File Location**: `docker-compose.yml`
@@ -176,7 +176,7 @@ demo on a busy week.
 
 ## Updates
 
-Coolify watches the GitHub repo by default. When `dramitsinghindia/Prahari` ships
+Coolify watches the GitHub repo by default. When `dr1320/Prahari` ships
 a new commit on `main`:
 
 - **Auto-deploy** (default): Coolify pulls and redeploys within minutes.

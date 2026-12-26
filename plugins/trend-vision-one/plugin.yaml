@@ -8,7 +8,7 @@ description: >
   Technique) detections. Supports endpoint isolation as an agent capability.
 author: Prahari Core Team
 tags: [edr, xdr, trend-micro, endpoint]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/trend_vision_one.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/trend_vision_one.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

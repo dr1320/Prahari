@@ -39,11 +39,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dramitsinghindia/Prahari.git",
+    "url": "git+https://github.com/dr1320/Prahari.git",
     "directory": "packages/sdk-ts"
   },
-  "homepage": "https://dramitsinghindia.github.io/Prahari/",
+  "homepage": "https://dr1320.github.io/Prahari/",
   "bugs": {
-    "url": "https://github.com/dramitsinghindia/Prahari/issues"
+    "url": "https://github.com/dr1320/Prahari/issues"
   }
 }

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/handler"
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/tenantauth"
+	"github.com/dr1320/Prahari/enrichment/internal/handler"
+	"github.com/dr1320/Prahari/enrichment/internal/tenantauth"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"

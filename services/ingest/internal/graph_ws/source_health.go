@@ -26,7 +26,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/streamhealth"
+	"github.com/dr1320/Prahari/services/ingest/internal/streamhealth"
 )
 
 // FailureClass and its values, re-exported so callers and tests of this

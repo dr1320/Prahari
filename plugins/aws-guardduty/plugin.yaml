@@ -10,7 +10,7 @@ description: >
   patterns. One connector per region.
 author: Prahari Core Team
 tags: [cloud, aws, guardduty, threat-detection, native]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/aws_guardduty.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/aws_guardduty.py
 license: AGPL-3.0-only
 min_prahari_version: "7.1.0"
 config_schema:

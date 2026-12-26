@@ -8,7 +8,7 @@ description: >
   and whether it is banned. Read-only; needs a machine account.
 author: Prahari Core Team
 tags: [network, ips, crowdsec, open-source]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/crowdsec.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/crowdsec.py
 license: AGPL-3.0-only
 min_prahari_version: "25.1.0"
 config_schema:

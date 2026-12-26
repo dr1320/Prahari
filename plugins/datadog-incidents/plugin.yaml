@@ -8,7 +8,7 @@ description: >
   API so Prahari can mirror infra alerts and security findings side-by-side.
 author: Prahari Core Team
 tags: [observability, datadog, incidents, signals, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/plugins/datadog-incidents
+homepage: https://github.com/dr1320/Prahari/tree/main/plugins/datadog-incidents
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

@@ -27,7 +27,7 @@ def test_the_profile_gated_services_are_all_offered_and_off_by_default() -> None
 
 
 def test_every_optional_image_is_one_the_release_publishes() -> None:
-    published = set(re.findall(r"image:\s*(ghcr\.io/dramitsinghindia/prahari-[a-z-]+)", PUBLISH))
+    published = set(re.findall(r"image:\s*(ghcr\.io/dr1320/prahari-[a-z-]+)", PUBLISH))
     for name, svc in VALUES["optionalServices"].items():
         assert svc["image"]["repository"] in published, f"{name} names an image no release publishes"
 

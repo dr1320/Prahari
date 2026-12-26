@@ -3,7 +3,7 @@ package normalizer
 import (
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/attck"
+	"github.com/dr1320/Prahari/services/ingest/internal/attck"
 )
 
 // Issue #1244, reported against `POST /v1/ingest/batch` with

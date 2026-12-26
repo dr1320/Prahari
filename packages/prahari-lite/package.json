@@ -60,11 +60,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dramitsinghindia/Prahari.git",
+    "url": "git+https://github.com/dr1320/Prahari.git",
     "directory": "packages/prahari-lite"
   },
-  "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/packages/prahari-lite#readme",
+  "homepage": "https://github.com/dr1320/Prahari/tree/main/packages/prahari-lite#readme",
   "bugs": {
-    "url": "https://github.com/dramitsinghindia/Prahari/issues"
+    "url": "https://github.com/dr1320/Prahari/issues"
   }
 }

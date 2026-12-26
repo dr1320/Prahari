@@ -1704,7 +1704,7 @@ function DeploymentAIPanel() {
               from this pod and mirror the egress gate exactly. To change them
               cluster-wide, update environment variables and redeploy. See{' '}
               <a
-                href="https://dramitsinghindia.github.io/Prahari/docs/operations/airgap/"
+                href="https://dr1320.github.io/Prahari/docs/operations/airgap/"
                 target="_blank"
                 rel="noreferrer"
                 className="text-blue-400 hover:text-blue-300 hover:underline"
@@ -2028,7 +2028,7 @@ function AboutPanel() {
         />
         <InfoTile label="Build" value="Self-hosted • Docker Compose" />
         <InfoTile label="License" value="AGPL-3.0" />
-        <InfoTile label="Source" value="github.com/dramitsinghindia/Prahari" mono />
+        <InfoTile label="Source" value="github.com/dr1320/Prahari" mono />
       </div>
       <div className="border-t border-gray-800 px-6 py-5 text-sm text-gray-400">
         <p>
@@ -2036,7 +2036,7 @@ function AboutPanel() {
           See the{' '}
           <a
             className="text-blue-400 hover:text-blue-300"
-            href="https://github.com/dramitsinghindia/Prahari/blob/main/CONTRIBUTING.md"
+            href="https://github.com/dr1320/Prahari/blob/main/CONTRIBUTING.md"
             target="_blank"
             rel="noreferrer"
           >
@@ -2047,7 +2047,7 @@ function AboutPanel() {
         <div className="mt-4 flex flex-wrap gap-2">
           <a
             className="rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
-            href="https://github.com/dramitsinghindia/Prahari"
+            href="https://github.com/dr1320/Prahari"
             target="_blank"
             rel="noreferrer"
           >
@@ -2055,7 +2055,7 @@ function AboutPanel() {
           </a>
           <a
             className="rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
-            href="https://github.com/dramitsinghindia/Prahari/blob/main/CHANGELOG.md"
+            href="https://github.com/dr1320/Prahari/blob/main/CHANGELOG.md"
             target="_blank"
             rel="noreferrer"
           >
@@ -2063,7 +2063,7 @@ function AboutPanel() {
           </a>
           <a
             className="rounded-lg border border-gray-700 bg-surface-card px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800"
-            href="https://github.com/dramitsinghindia/Prahari/blob/main/SECURITY.md"
+            href="https://github.com/dr1320/Prahari/blob/main/SECURITY.md"
             target="_blank"
             rel="noreferrer"
           >

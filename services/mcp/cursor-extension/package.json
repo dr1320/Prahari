@@ -7,13 +7,13 @@
   "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dramitsinghindia/Prahari.git",
+    "url": "git+https://github.com/dr1320/Prahari.git",
     "directory": "services/mcp/cursor-extension"
   },
   "bugs": {
-    "url": "https://github.com/dramitsinghindia/Prahari/issues"
+    "url": "https://github.com/dr1320/Prahari/issues"
   },
-  "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/mcp/cursor-extension",
+  "homepage": "https://github.com/dr1320/Prahari/tree/main/services/mcp/cursor-extension",
   "engines": {
     "vscode": "^1.80.0"
   },

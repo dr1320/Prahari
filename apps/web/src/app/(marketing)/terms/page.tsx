@@ -27,7 +27,7 @@ const SECTIONS: Array<{ heading: string; body: string[] }> = [
   {
     heading: 'Self-hosted distribution',
     body: [
-      'The Prahari source tree is released under the AGPL-3.0 licence — the canonical version lives at github.com/dramitsinghindia/Prahari/blob/main/LICENSE. The licence text is the binding instrument. These terms do not modify, restrict, or replace it.',
+      'The Prahari source tree is released under the AGPL-3.0 licence — the canonical version lives at github.com/dr1320/Prahari/blob/main/LICENSE. The licence text is the binding instrument. These terms do not modify, restrict, or replace it.',
     ],
   },
   {

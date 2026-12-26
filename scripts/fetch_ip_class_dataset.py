@@ -58,7 +58,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from gate_toolkit import repo_root  # noqa: E402
 
-USER_AGENT = "prahari-ip-class-dataset/1 (+https://github.com/dramitsinghindia/Prahari)"
+USER_AGENT = "prahari-ip-class-dataset/1 (+https://github.com/dr1320/Prahari)"
 TIMEOUT_SECONDS = 60
 
 #: Classes the shipped snapshot covers.  `check_ip_class_dataset.py` asserts

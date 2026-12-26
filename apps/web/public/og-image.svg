@@ -60,7 +60,7 @@
 
   <!-- Footer -->
   <g transform="translate(432,520)" font-family="Inter, system-ui, sans-serif">
-    <text x="0" y="0" font-size="20" fill="#64748b">github.com/dramitsinghindia/Prahari</text>
+    <text x="0" y="0" font-size="20" fill="#64748b">github.com/dr1320/Prahari</text>
     <text x="0" y="36" font-size="20" fill="#64748b">Self-hostable &#183; runs with no API keys</text>
   </g>
 

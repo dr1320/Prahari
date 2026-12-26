@@ -56,7 +56,7 @@ Non-vacuity
 * the repository under inspection is resolved from the checkout's own `origin`
   remote, after sentinel files prove the checkout is this repository. Taking
   it from `GITHUB_REPOSITORY` alone would let the gate render a confident
-  verdict about `dramitsinghindia/Prahari` while standing in a directory holding nothing
+  verdict about `dr1320/Prahari` while standing in a directory holding nothing
   — the meta-gate probe that copies `scripts/` into an empty repository caught
   exactly that on the first draft of this file.
 * the unwindowed fetch must return runs. Zero means the token, the repository
@@ -98,7 +98,7 @@ BRANCH = "main"
 API = "https://api.github.com"
 
 #: Files that must exist for a directory to be this repository. Cheap
-#: insurance against rendering a verdict about `dramitsinghindia/Prahari` while standing
+#: insurance against rendering a verdict about `dr1320/Prahari` while standing
 #: in a tree that is not it.
 SENTINELS = (".github/workflows/ci.yml", "scripts/check_workflow_concurrency.py", "CHANGELOG.md")
 

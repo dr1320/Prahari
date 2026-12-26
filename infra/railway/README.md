@@ -3,7 +3,7 @@
 Deploy Prahari to [Railway](https://railway.com) with one click — the lean
 demo profile, 4 services, plus Postgres + Redis plugins.
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template?template=https%3A%2F%2Fgithub.com%2Fdramitsinghindia%2FPrahari&plugins=postgresql%2Credis)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template?template=https%3A%2F%2Fgithub.com%2Fdr1320%2FPrahari&plugins=postgresql%2Credis)
 
 ## What this deploys
 
@@ -47,11 +47,11 @@ services take ~3 minutes to add via the dashboard.
 
 ### Step 1: Click the deploy button
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template?template=https%3A%2F%2Fgithub.com%2Fdramitsinghindia%2FPrahari&plugins=postgresql%2Credis)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template?template=https%3A%2F%2Fgithub.com%2Fdr1320%2FPrahari&plugins=postgresql%2Credis)
 
 This:
 
-1. Forks `dramitsinghindia/Prahari` to your GitHub account (or uses an existing fork).
+1. Forks `dr1320/Prahari` to your GitHub account (or uses an existing fork).
 2. Creates a new Railway project.
 3. Provisions a Postgres plugin (named `Postgres`).
 4. Provisions a Redis plugin (named `Redis`).

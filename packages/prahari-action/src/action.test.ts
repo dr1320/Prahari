@@ -86,7 +86,7 @@ describe("render", () => {
     const md = renderComment(result, ["Code scanning: skipped (not enabled)."]);
     expect(md).toContain(COMMENT_MARKER);
     expect(md).toContain("of 3");
-    expect(md).toContain("github.com/dramitsinghindia/Prahari");
+    expect(md).toContain("github.com/dr1320/Prahari");
   });
 
   it("PR comment hotlinks no remote image", () => {

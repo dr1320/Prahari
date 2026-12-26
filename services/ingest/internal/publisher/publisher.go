@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/config"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/enrichment"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/graph"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/kafkatls"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/config"
+	"github.com/dr1320/Prahari/services/ingest/internal/enrichment"
+	"github.com/dr1320/Prahari/services/ingest/internal/graph"
+	"github.com/dr1320/Prahari/services/ingest/internal/kafkatls"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
 	"github.com/rs/zerolog/log"
 	kafka "github.com/segmentio/kafka-go"
 )

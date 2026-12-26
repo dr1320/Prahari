@@ -9,7 +9,7 @@ description: Connect Prahari to Claude Desktop, Cursor, Cody, and Continue.dev v
 The `@prahari/mcp` server is the official [Model Context Protocol](https://modelcontextprotocol.io) bridge between Prahari and modern AI assistants. Once installed, your assistant can list alerts, pull cases, run agent investigations, and **replay every step the agent took** — without leaving the chat or the IDE.
 
 :::info Packaging status — ready, unpublished
-The MCP server ships from [`services/mcp/`](https://github.com/dramitsinghindia/Prahari/tree/main/services/mcp) and works today from a source build. It is **not on npm**: `release.yml` builds and packs it on every tag, but the upload is blocked on registry credentials, which is an account action rather than a code change. `npx -y @prahari/mcp` does not resolve — use the source-build path below.
+The MCP server ships from [`services/mcp/`](https://github.com/dr1320/Prahari/tree/main/services/mcp) and works today from a source build. It is **not on npm**: `release.yml` builds and packs it on every tag, but the upload is blocked on registry credentials, which is an account action rather than a code change. `npx -y @prahari/mcp` does not resolve — use the source-build path below.
 :::
 
 MCP is the interface Claude Desktop, Cursor, Cody, Continue.dev and Zed use to reach external tools, so an analyst working in any of them can query Prahari without switching windows.
@@ -17,7 +17,7 @@ MCP is the interface Claude Desktop, Cursor, Cody, Continue.dev and Zed use to r
 ## Build from source
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari/services/mcp
 pnpm install
 pnpm build               # writes services/mcp/dist/index.js
@@ -236,10 +236,10 @@ Directory sites index MCP servers from a descriptor committed next to the code r
 
 | File | Read by | What it carries |
 |---|---|---|
-| [`services/mcp/server.json`](https://github.com/dramitsinghindia/Prahari/blob/main/services/mcp/server.json) | the [official MCP registry](https://registry.modelcontextprotocol.io) | Name (`io.github.dramitsinghindia/prahari`), description, version, repository and icon. |
+| [`services/mcp/server.json`](https://github.com/dr1320/Prahari/blob/main/services/mcp/server.json) | the [official MCP registry](https://registry.modelcontextprotocol.io) | Name (`io.github.dr1320/prahari`), description, version, repository and icon. |
 | `glama.json` (repository root) | [Glama](https://glama.ai/mcp/servers) | The GitHub accounts permitted to maintain the listing. |
 
-**Prahari is not listed in the MCP registry yet, and the reason is the npm packaging status above rather than a missing descriptor.** The registry stores metadata only — it never hosts the artifact — so a listing has to name a package a client can actually install. It also verifies that whoever publishes the listing owns that package: for npm it reads an `mcpName` field out of the published `package.json` and requires it to equal the server name. `services/mcp/package.json` already declares `"mcpName": "io.github.dramitsinghindia/prahari"`, so that check will pass the moment the package exists; what is missing is the package. Until then `server.json` deliberately declares no `packages` entry, because a listing pointing at an unresolvable package is worse for a reader than no listing.
+**Prahari is not listed in the MCP registry yet, and the reason is the npm packaging status above rather than a missing descriptor.** The registry stores metadata only — it never hosts the artifact — so a listing has to name a package a client can actually install. It also verifies that whoever publishes the listing owns that package: for npm it reads an `mcpName` field out of the published `package.json` and requires it to equal the server name. `services/mcp/package.json` already declares `"mcpName": "io.github.dr1320/prahari"`, so that check will pass the moment the package exists; what is missing is the package. Until then `server.json` deliberately declares no `packages` entry, because a listing pointing at an unresolvable package is worse for a reader than no listing.
 
 Once `@prahari/mcp` is on npm, listing it is a short follow-up: add a `packages` entry naming the published version, then
 
@@ -255,4 +255,4 @@ Nothing in a registry listing changes how the server is installed by hand — th
 
 ## Source & contributions
 
-The package source lives in [`services/mcp`](https://github.com/dramitsinghindia/Prahari/tree/main/services/mcp). Tests, tool definitions, and the installer are all there. PRs welcome — the contract tests in [`tests/tools.test.ts`](https://github.com/dramitsinghindia/Prahari/blob/main/services/mcp/tests/tools.test.ts) will tell you immediately if you forget metadata, ordering, or naming conventions on a new tool.
+The package source lives in [`services/mcp`](https://github.com/dr1320/Prahari/tree/main/services/mcp). Tests, tool definitions, and the installer are all there. PRs welcome — the contract tests in [`tests/tools.test.ts`](https://github.com/dr1320/Prahari/blob/main/services/mcp/tests/tools.test.ts) will tell you immediately if you forget metadata, ordering, or naming conventions on a new tool.

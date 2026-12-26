@@ -66,7 +66,7 @@ DOMAINS_SHORT_URL = "https://netapi.com/api2/netapi-compromised-domains-short.tx
 
 #: Same convention as the CISA KEV client: identify the client rather than
 #: defaulting to ``python-httpx/x.y``.
-_USER_AGENT = "Prahari/1.0 (+https://github.com/dramitsinghindia/Prahari)"
+_USER_AGENT = "Prahari/1.0 (+https://github.com/dr1320/Prahari)"
 
 #: How many leading indicators are checked before anything is ingested.
 _SNIFF_LINES = 50

@@ -870,7 +870,7 @@ def build_report(manifest: dict[str, Any]) -> str:
     lines.append("the engine loads, so its numbers are smaller than the executable")
     lines.append("total by design. For the corpus figures — executable, on disk, and")
     lines.append("why they differ — see")
-    lines.append("[the detection truth table](https://github.com/dramitsinghindia/Prahari/blob/main/docs/detections/truth-table.md).")
+    lines.append("[the detection truth table](https://github.com/dr1320/Prahari/blob/main/docs/detections/truth-table.md).")
     lines.append("")
     lines.append("Candidates are the rules whose ids appear in the compiled ruleset,")
     lines.append("which is the same authority the truth table uses. It used to be the")
@@ -915,7 +915,7 @@ def build_report(manifest: dict[str, Any]) -> str:
     lines.append("")
     lines.append(
         "The curated rule IDs are listed in "
-        "[`marketplace/curated.json`](https://github.com/dramitsinghindia/Prahari/blob/main/marketplace/curated.json) "
+        "[`marketplace/curated.json`](https://github.com/dr1320/Prahari/blob/main/marketplace/curated.json) "
         "under each family. Every entry has a `path` field pointing at the "
         "on-disk YAML. Run `pnpm marketplace:curate --check` in CI to enforce "
         "drift; run `python3 scripts/curate_detections.py` locally to regenerate."

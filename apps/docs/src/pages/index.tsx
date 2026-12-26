@@ -20,7 +20,7 @@ function HomepageHeader() {
           </Link>
           <Link
             className="button button--outline button--secondary button--lg"
-            href="https://github.com/dramitsinghindia/Prahari">
+            href="https://github.com/dr1320/Prahari">
             GitHub
           </Link>
         </div>

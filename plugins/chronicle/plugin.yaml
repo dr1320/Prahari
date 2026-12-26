@@ -8,7 +8,7 @@ description: >
   Auth is via a Google Cloud service account JSON key with chronicle.* roles.
 author: Prahari Core Team
 tags: [siem, google, chronicle, secops]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/chronicle.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/chronicle.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

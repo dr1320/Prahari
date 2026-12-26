@@ -61,7 +61,7 @@ export function FinalCta() {
           className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4"
         >
           <a
-            href="https://github.com/dramitsinghindia/Prahari"
+            href="https://github.com/dr1320/Prahari"
             rel="noreferrer"
             target="_blank"
             className="group inline-flex h-11 items-center justify-center gap-2 rounded-md bg-velvet-emerald-cta px-6 text-sm font-semibold text-velvet-content-primary shadow-[0_1px_0_rgba(255,255,255,0.18)_inset] transition-[filter,box-shadow] duration-200 ease-landing-out-quart hover:brightness-110 motion-safe:hover:shadow-glow-emerald-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-velvet-emerald-mint focus-visible:ring-offset-2 focus-visible:ring-offset-velvet-surface-base"

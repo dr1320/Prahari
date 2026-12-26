@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/osquery-extensions/internal/config"
-	"github.com/dramitsinghindia/Prahari/osquery-extensions/internal/prahariapi"
+	"github.com/dr1320/Prahari/osquery-extensions/internal/config"
+	"github.com/dr1320/Prahari/osquery-extensions/internal/prahariapi"
 )
 
 func newTestClient(t *testing.T, handler http.HandlerFunc) (*prahariapi.Client, *httptest.Server) {

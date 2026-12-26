@@ -41,7 +41,7 @@ resolved closure** as exact ``==`` pins, one per line, carrying each entry's
 environment markers. Installed with ``pip install --no-deps -r``, pip performs
 no resolution at all: the set it lands on is the set the lock names, which is
 the set the image ships. Measured against the published
-``ghcr.io/dramitsinghindia/prahari-core-api:latest``: 97 main-group entries, **0 version
+``ghcr.io/dr1320/prahari-core-api:latest``: 97 main-group entries, **0 version
 mismatches**.
 
 The pip wheel cache the matrix was built around survives, because this is

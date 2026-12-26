@@ -304,7 +304,7 @@ export function OnboardingView() {
         <NextStepCard
           title="Bring your own data"
           body="No connector for your tool? Push raw events into Prahari over a tenant-scoped HTTPS endpoint."
-          href="https://dramitsinghindia.github.io/Prahari/docs/operations/credentials/"
+          href="https://dr1320.github.io/Prahari/docs/operations/credentials/"
           cta="Push-ingest docs"
         />
         <NextStepCard

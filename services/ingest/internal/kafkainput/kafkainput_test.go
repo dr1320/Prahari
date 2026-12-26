@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/inbox"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/streamhealth"
+	"github.com/dr1320/Prahari/services/ingest/internal/inbox"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/streamhealth"
 	"github.com/google/uuid"
 	kafka "github.com/segmentio/kafka-go"
 )

@@ -16,7 +16,7 @@ audit-log decision in `remediation_gate_log`.
 This page is the canonical reference for the model. For a longer,
 narrative-style treatment with worked examples, migration playbooks, and
 references to industry frameworks, read the
-[**L0–L4 Automation Maturity white paper**](https://github.com/dramitsinghindia/Prahari/blob/main/apps/web/public/papers/l0-l4-automation-maturity.pdf).
+[**L0–L4 Automation Maturity white paper**](https://github.com/dr1320/Prahari/blob/main/apps/web/public/papers/l0-l4-automation-maturity.pdf).
 
 ## Why a tier model
 
@@ -34,10 +34,10 @@ to the question, "what is allowed to run without a human in the loop?"
 ## The five tiers
 
 The implementation lives in
-[`services/actions/app/services/maturity.py`](https://github.com/dramitsinghindia/Prahari/tree/main/services/actions/app/services/maturity.py),
+[`services/actions/app/services/maturity.py`](https://github.com/dr1320/Prahari/tree/main/services/actions/app/services/maturity.py),
 gated by `evaluate_gate()` against the action's blast radius. Blast radii are
 defined in
-[`services/actions/app/models/action.py`](https://github.com/dramitsinghindia/Prahari/tree/main/services/actions/app/models/action.py)
+[`services/actions/app/models/action.py`](https://github.com/dr1320/Prahari/tree/main/services/actions/app/models/action.py)
 as `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`.
 
 | Tier | Name | Auto-executed blast radius | Everything else | Default for | Honest MTTR target |
@@ -362,7 +362,7 @@ story is mature. A small number of pilot tenants are running L4-whitelisted
 closed loops for `isolate_host` on quarantine-tagged hosts.
 
 The white paper companion to this page —
-[`l0-l4-automation-maturity.pdf`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/web/public/papers/l0-l4-automation-maturity.pdf) —
+[`l0-l4-automation-maturity.pdf`](https://github.com/dr1320/Prahari/blob/main/apps/web/public/papers/l0-l4-automation-maturity.pdf) —
 goes deeper on:
 
 - The case for an explicit maturity model (vs. opaque "automation level"

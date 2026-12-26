@@ -8,7 +8,7 @@
 
         default          Stop the stack and delete its named volumes.
                          (Equivalent to: docker compose down -v)
-        -RemoveImages    Also remove ghcr.io/dramitsinghindia/prahari-* images
+        -RemoveImages    Also remove ghcr.io/dr1320/prahari-* images
                          (saves ~2-3 GB of disk).
         -RemoveNodeModules
                          Also delete node_modules trees in the repo (~1 GB).
@@ -26,7 +26,7 @@
           Prahari compose projects. We're surgical here.
 
 .PARAMETER RemoveImages
-    Also remove the ghcr.io/dramitsinghindia/prahari-* container images.
+    Also remove the ghcr.io/dr1320/prahari-* container images.
 
 .PARAMETER RemoveNodeModules
     Also delete node_modules trees inside the repo.
@@ -214,7 +214,7 @@ function Stop-PrahariStack {
 }
 
 # ─── Step 2: remove Prahari images ────────────────────────────────────────────
-# Only ghcr.io/dramitsinghindia/prahari-* — leaves alpine/postgres/redis/kafka alone
+# Only ghcr.io/dr1320/prahari-* — leaves alpine/postgres/redis/kafka alone
 # because those are widely shared and cheap to re-pull.
 
 function Remove-PrahariImages {
@@ -228,9 +228,9 @@ function Remove-PrahariImages {
         return
     }
     Write-Section "Removing Prahari container images"
-    $images = docker images --format '{{.Repository}}:{{.Tag}}' | Where-Object { $_ -like 'ghcr.io/dramitsinghindia/prahari-*' }
+    $images = docker images --format '{{.Repository}}:{{.Tag}}' | Where-Object { $_ -like 'ghcr.io/dr1320/prahari-*' }
     if (-not $images) {
-        Write-Info "No ghcr.io/dramitsinghindia/prahari-* images found."
+        Write-Info "No ghcr.io/dr1320/prahari-* images found."
         return
     }
     $images | ForEach-Object { Write-Host "  $_" }

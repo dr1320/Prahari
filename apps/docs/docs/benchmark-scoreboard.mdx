@@ -9,7 +9,7 @@ import Scoreboard from '@site/src/components/Scoreboard';
 # Public benchmark scoreboard
 
 Append-only weekly history of every published Prahari eval run. Each row is one
-end-to-end run of [`scripts/run_evals.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/run_evals.py)
+end-to-end run of [`scripts/run_evals.py`](https://github.com/dr1320/Prahari/blob/main/scripts/run_evals.py)
 against the [200-incident corpus](./benchmark-methodology.md#2-dataset),
 labelled with the agent version, the commit SHA, and whether it was a
 deterministic substrate run or a real wet-eval against a live LLM.
@@ -45,9 +45,9 @@ here is provably what the current agent scores — not a stale figure.
 ## How this page is updated
 
 The scoreboard is sourced from a single checked-in JSON file at
-[`apps/docs/static/data/scoreboard.json`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/static/data/scoreboard.json),
+[`apps/docs/static/data/scoreboard.json`](https://github.com/dr1320/Prahari/blob/main/apps/docs/static/data/scoreboard.json),
 validated against
-[`scoreboard.schema.json`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/static/data/scoreboard.schema.json)
+[`scoreboard.schema.json`](https://github.com/dr1320/Prahari/blob/main/apps/docs/static/data/scoreboard.schema.json)
 on every docs build via `pnpm --filter @prahari/docs scoreboard:check`.
 
 There are two ways a row reaches that file:
@@ -73,7 +73,7 @@ correction in `notes` and link the issue.
 Every row in the table can be reproduced from a fresh clone:
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari
 git checkout <commit_sha>     # the value in the "Commit" column
 pnpm install
@@ -101,7 +101,7 @@ weekly workflow inputs documented in
 
 The full per-suite breakdown (`alert_reduction`,
 `investigation_completeness`, `response_quality`, `playbook_completion_rate`,
-per-template macros) lives in [`scoreboard.json`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/static/data/scoreboard.json)
+per-template macros) lives in [`scoreboard.json`](https://github.com/dr1320/Prahari/blob/main/apps/docs/static/data/scoreboard.json)
 and is rendered on the [main benchmark page](./benchmark.md) for the latest
 run; the scoreboard table keeps a tight five-number summary so the trend
 remains scannable.
@@ -112,7 +112,7 @@ If you reproduce one of the rows on your own laptop and the numbers move,
 that's a signal worth filing — either the harness is non-deterministic on
 your platform (a bug we want to know about) or your fork has diverged. Open
 an issue on
-[github.com/dramitsinghindia/Prahari/issues](https://github.com/dramitsinghindia/Prahari/issues)
+[github.com/dr1320/Prahari/issues](https://github.com/dr1320/Prahari/issues)
 with the JSON output of `pnpm eval:public` attached and the Prahari team will
 investigate.
 
@@ -122,10 +122,10 @@ on the public scoreboard, see
 
 ## Provenance
 
-- Data file: [`apps/docs/static/data/scoreboard.json`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/static/data/scoreboard.json)
-- JSON Schema: [`apps/docs/static/data/scoreboard.schema.json`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/static/data/scoreboard.schema.json)
-- Renderer: [`apps/docs/src/components/Scoreboard/index.tsx`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/src/components/Scoreboard/index.tsx)
+- Data file: [`apps/docs/static/data/scoreboard.json`](https://github.com/dr1320/Prahari/blob/main/apps/docs/static/data/scoreboard.json)
+- JSON Schema: [`apps/docs/static/data/scoreboard.schema.json`](https://github.com/dr1320/Prahari/blob/main/apps/docs/static/data/scoreboard.schema.json)
+- Renderer: [`apps/docs/src/components/Scoreboard/index.tsx`](https://github.com/dr1320/Prahari/blob/main/apps/docs/src/components/Scoreboard/index.tsx)
 - Validator: `pnpm --filter @prahari/docs scoreboard:check` →
-  [`apps/docs/scripts/validate-scoreboard.mjs`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/scripts/validate-scoreboard.mjs)
+  [`apps/docs/scripts/validate-scoreboard.mjs`](https://github.com/dr1320/Prahari/blob/main/apps/docs/scripts/validate-scoreboard.mjs)
 - Methodology: [Benchmark methodology](./benchmark-methodology.md)
 - Latest snapshot tables: [Benchmark](./benchmark.md)

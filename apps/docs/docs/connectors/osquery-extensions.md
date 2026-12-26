@@ -186,7 +186,7 @@ All endpoints accept `?host_identifier=<string>` and, for the alert cache,
 ## Building from source
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari/services/osquery-extensions
 
 # Run tests

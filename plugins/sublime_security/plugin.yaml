@@ -11,7 +11,7 @@ description: >
   carry BEC / credential / phishing / impersonation substrings).
 author: Prahari Core Team
 tags: [email-security, saas, sublime, phishing]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/sublime_security.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/sublime_security.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

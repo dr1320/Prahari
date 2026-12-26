@@ -199,7 +199,7 @@ both directions. Its `x-prahari-execution` map records what the engine does
 with each step type, so you can tell before authoring whether a verb
 executes, simulates, or is vocabulary the engine will fail closed on.
 
-Implementation: [`services/actions/app/executors/notification.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/actions/app/executors/notification.py).
+Implementation: [`services/actions/app/executors/notification.py`](https://github.com/dr1320/Prahari/blob/main/services/actions/app/executors/notification.py).
 
 Failure mode is non-fatal but visible: if the webhook returns non-2xx the executor returns `ActionStatus.FAILED` with the underlying error string, the playbook step is marked failed, and the rest of the playbook runs as authored (typically with the failure path branching to `escalate_to_human`).
 

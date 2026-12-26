@@ -111,19 +111,19 @@ variable "redis_version" {
 variable "api_image" {
   description = "Container image for the API service (FastAPI). Defaults to the GHCR demo image."
   type        = string
-  default     = "ghcr.io/dramitsinghindia/prahari-core-api:latest"
+  default     = "ghcr.io/dr1320/prahari-core-api:latest"
 }
 
 variable "web_image" {
   description = "Container image for the web service (Next.js)."
   type        = string
-  default     = "ghcr.io/dramitsinghindia/prahari-web:latest"
+  default     = "ghcr.io/dr1320/prahari-web:latest"
 }
 
 variable "ingest_image" {
   description = "Container image for the ingest service (Go)."
   type        = string
-  default     = "ghcr.io/dramitsinghindia/prahari-ingest:latest"
+  default     = "ghcr.io/dr1320/prahari-ingest:latest"
 }
 
 variable "api_min_instances" {

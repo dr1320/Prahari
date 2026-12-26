@@ -1,6 +1,6 @@
 """DefSIEM connector: alerts from a DefSIEM server's REST API.
 
-DefSIEM (https://github.com/dramitsinghindia/defsiem) is a SIEM for closed
+DefSIEM (https://github.com/dr1320/defsiem) is a SIEM for closed
 networks. It has already decoded, matched and correlated the event, so this
 connector pulls its alerts and leaves its raw events where they are.
 

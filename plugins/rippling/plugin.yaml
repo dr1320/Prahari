@@ -10,7 +10,7 @@ description: >
   fetched.
 author: Prahari Core Team
 tags: [hr, workforce, identity, context, rippling]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/rippling.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/rippling.py
 license: AGPL-3.0-only
 min_prahari_version: "21.0.0"
 config_schema:

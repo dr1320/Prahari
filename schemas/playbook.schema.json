@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/dramitsinghindia/Prahari/schemas/playbook.schema.json",
+  "$id": "https://github.com/dr1320/Prahari/schemas/playbook.schema.json",
   "title": "Prahari Playbook",
   "description": "The authoring contract for Prahari playbooks. Every step type listed in `properties.steps.items.properties.type.enum` is accepted by the runtime model (`services/agents/app/playbook/models.py::StepType`), and `x-prahari-execution` records what the engine actually does with it. Kept in lockstep with the engine by `scripts/check_playbook_schema_parity.py`.",
   "type": "object",

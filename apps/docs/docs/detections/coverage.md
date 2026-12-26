@@ -10,14 +10,14 @@ sidebar_position: 2
 
 # Detection Coverage
 
-Generated: `2026-12-24T01:24:53Z`
+Generated: `2026-12-26T18:12:27Z`
 
 This page is a **curated selection**, not the size of the corpus.
 It picks the highest-scoring rules per threat family from the set
 the engine loads, so its numbers are smaller than the executable
 total by design. For the corpus figures — executable, on disk, and
 why they differ — see
-[the detection truth table](https://github.com/dramitsinghindia/Prahari/blob/main/docs/detections/truth-table.md).
+[the detection truth table](https://github.com/dr1320/Prahari/blob/main/docs/detections/truth-table.md).
 
 Candidates are the rules whose ids appear in the compiled ruleset,
 which is the same authority the truth table uses. It used to be the
@@ -69,5 +69,5 @@ Sigma compiler began translating rules where they sat: rules under
 
 ## How to audit
 
-The curated rule IDs are listed in [`marketplace/curated.json`](https://github.com/dramitsinghindia/Prahari/blob/main/marketplace/curated.json) under each family. Every entry has a `path` field pointing at the on-disk YAML. Run `pnpm marketplace:curate --check` in CI to enforce drift; run `python3 scripts/curate_detections.py` locally to regenerate.
+The curated rule IDs are listed in [`marketplace/curated.json`](https://github.com/dr1320/Prahari/blob/main/marketplace/curated.json) under each family. Every entry has a `path` field pointing at the on-disk YAML. Run `pnpm marketplace:curate --check` in CI to enforce drift; run `python3 scripts/curate_detections.py` locally to regenerate.
 

@@ -173,8 +173,8 @@ the budget goes.
 With the ContextBundle on the working buffer, the orchestrator
 fans out to the sub-capabilities of `TriageAgent`. The four Prahari
 agents — Detect, Triage, Hunt, Respond — are documented in the
-[four-agent reference](https://dramitsinghindia.github.io/Prahari/docs/architecture/agents)
-([source](https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/docs/architecture/agents.md));
+[four-agent reference](https://dr1320.github.io/Prahari/docs/architecture/agents)
+([source](https://github.com/dr1320/Prahari/blob/main/apps/docs/docs/architecture/agents.md));
 Triage is the first agent every alert meets, and inside it the
 phishing, identity, cloud, and insider-threat capabilities run in
 parallel where the ContextBundle's typed shape allows.
@@ -342,7 +342,7 @@ model, and where most of the operator-facing decisions about
 autonomous response actually live.
 
 The architecture reference for the four-agent surface is at
-[`apps/docs/docs/architecture/agents.md`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/docs/architecture/agents.md).
+[`apps/docs/docs/architecture/agents.md`](https://github.com/dr1320/Prahari/blob/main/apps/docs/docs/architecture/agents.md).
 The orchestrator code path that implements the budget lives in
 `services/agents/app/orchestrator/`; pull requests against the
 ContextBundle ranker, the parallel topology, or the input contract

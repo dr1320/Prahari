@@ -12,8 +12,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/inbox"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/inbox"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
 	"github.com/google/uuid"
 	collogs "go.opentelemetry.io/proto/otlp/collector/logs/v1"
 	commonpb "go.opentelemetry.io/proto/otlp/common/v1"

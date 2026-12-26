@@ -4,7 +4,7 @@ There are a few places to ask, in roughly the order you should try them:
 
 ## 1. Docs
 
-The Docusaurus site at <https://dramitsinghindia.github.io/Prahari/> is published from
+The Docusaurus site at <https://dr1320.github.io/Prahari/> is published from
 [`apps/docs/docs/`](apps/docs/docs/) in this repo on every push to `main`.
 Hit the search box first — it covers connectors, quickstarts, operations
 runbooks, the eval-harness methodology, deployment guides, and the API
@@ -21,10 +21,10 @@ Useful starting points:
 
 For questions, ideas, show-and-tell, and roadmap input:
 
-- **Q&A** — <https://github.com/dramitsinghindia/Prahari/discussions/categories/q-a> (answers can be marked accepted)
-- **Show and tell** — <https://github.com/dramitsinghindia/Prahari/discussions/categories/show-and-tell>
-- **Ideas** — <https://github.com/dramitsinghindia/Prahari/discussions/categories/ideas>
-- **Announcements** — <https://github.com/dramitsinghindia/Prahari/discussions/categories/announcements> (read-only for non-maintainers)
+- **Q&A** — <https://github.com/dr1320/Prahari/discussions/categories/q-a> (answers can be marked accepted)
+- **Show and tell** — <https://github.com/dr1320/Prahari/discussions/categories/show-and-tell>
+- **Ideas** — <https://github.com/dr1320/Prahari/discussions/categories/ideas>
+- **Announcements** — <https://github.com/dr1320/Prahari/discussions/categories/announcements> (read-only for non-maintainers)
 
 Please don't open a GitHub *issue* for a question — they're reserved for
 bugs, feature requests, detection-rule proposals, and benchmark
@@ -33,7 +33,7 @@ submissions, each of which has its own template.
 ## 3. Try it yourself
 
 The fastest way to see the product is the
-[Codespaces quickstart](https://codespaces.new/dramitsinghindia/Prahari?quickstart=1) —
+[Codespaces quickstart](https://codespaces.new/dr1320/Prahari?quickstart=1) —
 zero local install, runs in your browser, and drives the real stack rather
 than a hosted screenshot of it. Offline and even quicker:
 `pip install -e packages/prahari-sandbox && prahari-sandbox demo` from a
@@ -43,7 +43,7 @@ score, and anything it cannot compute from your events says so.)
 
 ## 4. File a bug
 
-If you've found a reproducible bug, open a [Bug report](https://github.com/dramitsinghindia/Prahari/issues/new?template=bug_report.yml).
+If you've found a reproducible bug, open a [Bug report](https://github.com/dr1320/Prahari/issues/new?template=bug_report.yml).
 Please include:
 
 - Prahari `VERSION` (from `VERSION` or the `/api/v1/version` endpoint)
@@ -54,7 +54,7 @@ Please include:
 ## 5. Report a security issue (privately)
 
 **Do not open a public issue or discussion for a security issue.**
-Use [GitHub Security Advisories](https://github.com/dramitsinghindia/Prahari/security/advisories/new)
+Use [GitHub Security Advisories](https://github.com/dr1320/Prahari/security/advisories/new)
 or follow the [SECURITY.md](SECURITY.md) policy. We follow coordinated
 disclosure and credit reporters in [.github/CREDITS.md](.github/CREDITS.md).
 
@@ -62,7 +62,7 @@ disclosure and credit reporters in [.github/CREDITS.md](.github/CREDITS.md).
 
 If you have a fix or improvement to share, see [CONTRIBUTING.md](CONTRIBUTING.md).
 First-time contributors are welcome — pick a
-[`good first issue`](https://github.com/dramitsinghindia/Prahari/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+[`good first issue`](https://github.com/dr1320/Prahari/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
 
 ## Response expectations
 
@@ -72,5 +72,5 @@ Prahari is community-maintained; response times are best-effort:
 - Bug reports: triaged within a week for most weeks.
 - Feature requests / discussions: no SLA — community traction (👍, replies,
   PRs) is what drives prioritisation. See the
-  [v8.0 roadmap discussion](https://github.com/dramitsinghindia/Prahari/discussions/categories/announcements)
+  [v8.0 roadmap discussion](https://github.com/dr1320/Prahari/discussions/categories/announcements)
   for what's currently in flight.

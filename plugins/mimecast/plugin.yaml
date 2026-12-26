@@ -8,7 +8,7 @@ description: >
   protect verdicts as alerts.
 author: Prahari Core Team
 tags: [email, mimecast, saas, phishing]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/mimecast.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/mimecast.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

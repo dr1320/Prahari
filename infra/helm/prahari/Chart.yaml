@@ -24,7 +24,7 @@ type: application
 # template and no values key moved here either, but the application behind
 # the chart refuses grants it used to accept (see the v14.0.0 BREAKING
 # section), and the chart's major is the only coordinate a consumer pulling
-# `oci://ghcr.io/dramitsinghindia/charts/prahari` sees before they install it.
+# `oci://ghcr.io/dr1320/charts/prahari` sees before they install it.
 # 7.18.0: a migration Job behind `runMigrations` and an opt-in plugin PVC.
 # A minor rather than a patch because both add values keys, and a minor rather
 # than a major because every existing values file renders unchanged — both
@@ -82,13 +82,13 @@ keywords:
   - xdr
   - mitre-attack
 
-home: https://github.com/dramitsinghindia/Prahari
+home: https://github.com/dr1320/Prahari
 sources:
-  - https://github.com/dramitsinghindia/Prahari
+  - https://github.com/dr1320/Prahari
 
 maintainers:
   - name: Prahari Maintainers
-    url: https://github.com/dramitsinghindia/Prahari
+    url: https://github.com/dr1320/Prahari
 
 dependencies:
   - name: postgresql

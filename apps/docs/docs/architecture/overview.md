@@ -8,7 +8,7 @@ description: Where every service, package, and config lives in the Prahari monor
 
 This page is the canonical map of the Prahari monorepo. It used to live in `README.md`; it was extracted here so the front page stays focused on "what is Prahari and how do I run it" while this page stays useful for anyone navigating the code.
 
-For the data-flow architecture (Kafka spine, fusion, agents, storage tier, surface) see [Architecture](../architecture.md). For the deeper system-design write-up (ML fusion, Neo4j-at-ingest schema, threat-intel pipeline) see [`docs/architecture/SYSTEM_DESIGN.md`](https://github.com/dramitsinghindia/Prahari/blob/main/docs/architecture/SYSTEM_DESIGN.md).
+For the data-flow architecture (Kafka spine, fusion, agents, storage tier, surface) see [Architecture](../architecture.md). For the deeper system-design write-up (ML fusion, Neo4j-at-ingest schema, threat-intel pipeline) see [`docs/architecture/SYSTEM_DESIGN.md`](https://github.com/dr1320/Prahari/blob/main/docs/architecture/SYSTEM_DESIGN.md).
 
 ## Monorepo layout
 
@@ -40,10 +40,10 @@ Prahari/
 │   ├── ocsf/             # OCSF normalization helpers
 │   ├── sdk-ts/           # TypeScript client SDK for Prahari API (npm: @prahari/sdk — unpublished, see below)
 │   ├── sdk-py/           # Async Python client SDK (PyPI: prahari-sdk — not yet published)
-│   ├── sdk-go/           # Go client SDK + models (module: github.com/dramitsinghindia/Prahari/packages/sdk-go)
+│   ├── sdk-go/           # Go client SDK + models (module: github.com/dr1320/Prahari/packages/sdk-go)
 │   ├── plugin-sdk-ts/    # TypeScript plugin development SDK
 │   ├── plugin-sdk-py/    # Python plugin development SDK (PyPI: prahari-plugin-sdk — not yet published)
-│   ├── plugin-sdk-go/    # Go plugin development SDK (module: github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go)
+│   ├── plugin-sdk-go/    # Go plugin development SDK (module: github.com/dr1320/Prahari/packages/plugin-sdk-go)
 │   ├── prahari-cli/        # CLI: scaffold / validate / publish plugins & detections (PyPI: prahari-cli — not yet published)
 │   ├── prahari-sandbox/    # Offline 30-second simulator (PyPI: prahari-sandbox — not yet published)
 │   └── prahari-detections/ # Python detection-authoring framework (PyPI: prahari-detections — not yet published)
@@ -97,7 +97,7 @@ why the gateway without a model behind it could not do AI triage at all.
 *pull* from a vendor as well as receive a push, and the investigation agent's
 vendor tools have to reach something. CORE is 16 long-running services and
 `full` is 22 long-running services; both are enforced against `docker-compose.yml` by
-[`scripts/check_profile_service_counts.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/check_profile_service_counts.py),
+[`scripts/check_profile_service_counts.py`](https://github.com/dr1320/Prahari/blob/main/scripts/check_profile_service_counts.py),
 so this table cannot drift from the compose file without failing CI.
 
 | Service | Lang | Container | Host | Profile | Role |
@@ -136,7 +136,7 @@ so this table cannot drift from the compose file without failing CI.
 
 ## API surface
 
-The full OpenAPI 3.1 spec lives at [`docs/openapi.yaml`](https://github.com/dramitsinghindia/Prahari/blob/main/docs/openapi.yaml), and that committed file is the one to read.
+The full OpenAPI 3.1 spec lives at [`docs/openapi.yaml`](https://github.com/dr1320/Prahari/blob/main/docs/openapi.yaml), and that committed file is the one to read.
 
 The interactive views — `/api/docs` (Swagger) and `/api/redoc` (ReDoc) — are mounted **only when the API is not in production mode**, and `make up` starts a production-class stack, so on a default install both answer 404 along with `/api/openapi.json`. That is deliberate rather than a bug: a public deployment should not serve a live schema explorer. Read the committed spec, or run the API with a non-production `ENVIRONMENT` if you want the explorer.
 
@@ -150,7 +150,7 @@ Build them from source in the meantime.
 
 `release.yml` builds and packs all eight on every tag regardless, so the
 pipeline cannot rot while half of it is idle, and
-[`scripts/check_published_packages.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/check_published_packages.py)
+[`scripts/check_published_packages.py`](https://github.com/dr1320/Prahari/blob/main/scripts/check_published_packages.py)
 checks the tree against the live registries **in both directions**, so neither a
 package that quietly stopped resolving nor one described as unpublished after it
 shipped can survive a CI run.
@@ -161,6 +161,6 @@ sandbox package ships as `prahari-sandbox`; the npm name `prahari` is free.
 ## Next stops
 
 - [Architecture](../architecture.md) — data-flow + service interaction diagrams.
-- [`docs/architecture/SYSTEM_DESIGN.md`](https://github.com/dramitsinghindia/Prahari/blob/main/docs/architecture/SYSTEM_DESIGN.md) — deeper write-up.
+- [`docs/architecture/SYSTEM_DESIGN.md`](https://github.com/dr1320/Prahari/blob/main/docs/architecture/SYSTEM_DESIGN.md) — deeper write-up.
 - [`apps/docs/docs/intro.md`](../intro.md) — feature catalogue index.
 - [Plugin overview](../plugins/overview.md) — how to extend.

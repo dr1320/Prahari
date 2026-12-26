@@ -13,8 +13,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/graph"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/kafkatls"
+	"github.com/dr1320/Prahari/services/ingest/internal/graph"
+	"github.com/dr1320/Prahari/services/ingest/internal/kafkatls"
 	kafka "github.com/segmentio/kafka-go"
 )
 

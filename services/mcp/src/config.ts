@@ -182,7 +182,7 @@ export function resolveConfig(args: ParsedArgs, env: NodeJS.ProcessEnv = process
     apiKey,
     timeoutMs,
     verbose,
-    userAgent: `prahari-mcp/${packageVersion()} (+https://github.com/dramitsinghindia/Prahari)`,
+    userAgent: `prahari-mcp/${packageVersion()} (+https://github.com/dr1320/Prahari)`,
   };
 }
 

@@ -34,8 +34,8 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/dramitsinghindia/Prahari"
-Repository = "https://github.com/dramitsinghindia/Prahari"
+Homepage = "https://github.com/dr1320/Prahari"
+Repository = "https://github.com/dr1320/Prahari"
 
 [tool.hatch.build.targets.wheel]
 packages = ["prahari_detections"]

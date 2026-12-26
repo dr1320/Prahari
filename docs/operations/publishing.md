@@ -102,8 +102,8 @@ Each release also carries every package as a file, with
 setup below. Both installers take the file's address:
 
 ```bash
-pip install https://github.com/dramitsinghindia/Prahari/releases/download/vX.Y.Z/prahari_cli-X.Y.Z-py3-none-any.whl
-npm install https://github.com/dramitsinghindia/Prahari/releases/download/vX.Y.Z/prahari-mcp-X.Y.Z.tgz
+pip install https://github.com/dr1320/Prahari/releases/download/vX.Y.Z/prahari_cli-X.Y.Z-py3-none-any.whl
+npm install https://github.com/dr1320/Prahari/releases/download/vX.Y.Z/prahari-mcp-X.Y.Z.tgz
 ```
 
 ## Name availability
@@ -138,7 +138,7 @@ token is deleted and never used again.
 For each of `prahari`, `@prahari/mcp` and `@prahari/sdk`, on npmjs.com open
 **Settings → Trusted publisher → GitHub Actions** and enter:
 
-- Organization or user: `dramitsinghindia`
+- Organization or user: `dr1320`
 - Repository: `Prahari`
 - Workflow filename: `release.yml` (the **filename only**, with the
   extension, not a path)
@@ -179,7 +179,7 @@ For each of the five distributions, go to
 <https://pypi.org/manage/account/publishing/> and add a pending publisher:
 
 - PyPI project name: the package name from the table above
-- Owner: `dramitsinghindia`
+- Owner: `dr1320`
 - Repository name: `Prahari`
 - Workflow name: `release.yml`
 - Environment name: leave blank
@@ -191,12 +191,12 @@ There is no API token to store or rotate in this path.
 
 ## One-time setup: GitHub Marketplace (the Action)
 
-`dramitsinghindia/prahari-action` **does not exist as a repository**, so
-`uses: dramitsinghindia/prahari-action@v1` 404s. Until a Marketplace listing exists, the
+`dr1320/prahari-action` **does not exist as a repository**, so
+`uses: dr1320/prahari-action@v1` 404s. Until a Marketplace listing exists, the
 reference that resolves is the action's directory inside this monorepo:
 
 ```yaml
-- uses: dramitsinghindia/Prahari/packages/prahari-action@main
+- uses: dr1320/Prahari/packages/prahari-action@main
 ```
 
 That form needs no setup and is what the README and
@@ -209,7 +209,7 @@ alias is a repository-settings action, not an engineering one:
    `name`, `description` and `branding`.
 2. Accept the Marketplace developer agreement if prompted.
 3. Marketplace listings are per-repository and resolve to the repository
-   root, so the short `dramitsinghindia/prahari-action@v1` alias additionally requires a
+   root, so the short `dr1320/prahari-action@v1` alias additionally requires a
    dedicated repository with the action at its root. Mirroring
    `packages/prahari-action/` there on each tag is the remaining work; the
    subdirectory form above stays valid either way.
@@ -275,7 +275,7 @@ moving when nothing is being pushed.
 The gate names the drift directly:
 
 ```
-[revision-stale] docker-compose.yml (web): ghcr.io/dramitsinghindia/prahari-web:latest is a
+[revision-stale] docker-compose.yml (web): ghcr.io/dr1320/prahari-web:latest is a
 moving tag built 7 commit(s) behind 247b23556, which landed 421 minutes ago
 ```
 

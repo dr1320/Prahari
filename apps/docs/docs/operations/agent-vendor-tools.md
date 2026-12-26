@@ -160,7 +160,7 @@ call to isolate a host.
    that credential**, never from a request field, which is what stops an
    injected instruction redirecting a read at another tenant's estate.
 3. `connectors` and `actions` both run in the default `core` profile
-   ([ADR-0007](https://github.com/dramitsinghindia/Prahari/blob/main/docs/decisions/0007-connectors-and-actions-in-core.md)),
+   ([ADR-0007](https://github.com/dr1320/Prahari/blob/main/docs/decisions/0007-connectors-and-actions-in-core.md)),
    so no profile change is needed.
 
 Every model call and every tool call is written to the Investigation Ledger,

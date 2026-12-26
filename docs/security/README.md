@@ -40,7 +40,7 @@ So a claim here without a link beside it is a bug in this pack, and
 Nothing here asks to be taken on trust. The repository is the evidence:
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari
+git clone https://github.com/dr1320/Prahari
 cd Prahari
 
 # Which CI job proves which product claim — 293 rows, every one naming a gate.
@@ -77,7 +77,7 @@ claim stops being true. Rows marked `PARTIAL` name their own gap.
   time of writing, covering findings from both external reports and internal
   audits, each with the fix and the regression guard. See
   [the questionnaire](questionnaire.md#vulnerability-management) and the
-  [advisory list](https://github.com/dramitsinghindia/Prahari/security/advisories).
+  [advisory list](https://github.com/dr1320/Prahari/security/advisories).
 - **Not a statement about a deployment you have not seen.** Most of these
   controls are properties of the software. Whether your operator configured
   them is a question about your deployment, and

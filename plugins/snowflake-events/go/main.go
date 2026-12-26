@@ -13,7 +13,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go/prahari"
+	"github.com/dr1320/Prahari/packages/plugin-sdk-go/prahari"
 	// _ "github.com/snowflakedb/gosnowflake"
 )
 

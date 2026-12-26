@@ -2,7 +2,7 @@ import { themes as prismThemes } from "prism-react-renderer";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 
-// The live docs site is GitHub Pages: https://dramitsinghindia.github.io/Prahari/ — that
+// The live docs site is GitHub Pages: https://dr1320.github.io/Prahari/ — that
 // is the default below and the only URL this project publishes.
 //
 // A custom domain is supported. Point DOCS_URL at a host you control and have fetched:
@@ -11,7 +11,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 // Getting this wrong is not cosmetic: DOCS_URL lands in every canonical tag
 // and in the sitemap, so a hostname nobody can reach becomes the address
 // search engines are told is authoritative.
-const DOCS_URL = process.env.DOCS_URL || "https://dramitsinghindia.github.io";
+const DOCS_URL = process.env.DOCS_URL || "https://dr1320.github.io";
 const DOCS_BASE_URL = process.env.DOCS_BASE_URL || "/Prahari/";
 
 const SITE_DESCRIPTION =
@@ -33,7 +33,7 @@ const config: Config = {
   url: DOCS_URL,
   baseUrl: DOCS_BASE_URL,
 
-  organizationName: "dramitsinghindia",
+  organizationName: "dr1320",
   projectName: "Prahari",
 
   headTags: [
@@ -118,15 +118,15 @@ const config: Config = {
                   description: "Self-hosted, under the AGPL-3.0 licence.",
                 },
                 url: `${DOCS_URL}${DOCS_BASE_URL}`,
-                downloadUrl: "https://github.com/dramitsinghindia/Prahari",
-                codeRepository: "https://github.com/dramitsinghindia/Prahari",
+                downloadUrl: "https://github.com/dr1320/Prahari",
+                codeRepository: "https://github.com/dr1320/Prahari",
                 installUrl: `${DOCS_URL}${DOCS_BASE_URL}docs/quickstart`,
-                releaseNotes: "https://github.com/dramitsinghindia/Prahari/releases",
+                releaseNotes: "https://github.com/dr1320/Prahari/releases",
                 image: absoluteUrl("img/prahari-social-card.png"),
                 author: {
                   "@type": "Organization",
                   name: "Prahari contributors",
-                  url: "https://github.com/dramitsinghindia/Prahari",
+                  url: "https://github.com/dr1320/Prahari",
                 },
               },
               {
@@ -172,7 +172,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: "./sidebars.ts",
-          editUrl: "https://github.com/dramitsinghindia/Prahari/tree/main/apps/docs/",
+          editUrl: "https://github.com/dr1320/Prahari/tree/main/apps/docs/",
         },
         // No blog is published on the documentation site. Long-form writing
         // lives on the project website instead.
@@ -200,7 +200,7 @@ const config: Config = {
           label: "Docs",
         },
         {
-          href: "https://github.com/dramitsinghindia/Prahari",
+          href: "https://github.com/dr1320/Prahari",
           label: "GitHub",
           position: "right",
         },
@@ -222,15 +222,15 @@ const config: Config = {
           items: [
             {
               label: "GitHub Discussions",
-              href: "https://github.com/dramitsinghindia/Prahari/discussions",
+              href: "https://github.com/dr1320/Prahari/discussions",
             },
             {
               label: "Issues",
-              href: "https://github.com/dramitsinghindia/Prahari/issues",
+              href: "https://github.com/dr1320/Prahari/issues",
             },
             {
               label: "GitHub",
-              href: "https://github.com/dramitsinghindia/Prahari",
+              href: "https://github.com/dr1320/Prahari",
             },
           ],
         },

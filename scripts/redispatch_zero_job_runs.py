@@ -137,7 +137,7 @@ def self_test() -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "dramitsinghindia/Prahari"))
+    parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", "dr1320/Prahari"))
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()

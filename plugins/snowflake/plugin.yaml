@@ -15,7 +15,7 @@ description: >
   warehouses).
 author: Prahari Core Team
 tags: [data, snowflake, warehouse, exfil, audit, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/snowflake.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/snowflake.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

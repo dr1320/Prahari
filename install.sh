@@ -29,7 +29,7 @@
 #
 # Usage:
 #   One-liner (no clone needed):
-#     curl -fsSL https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.sh | bash
+#     curl -fsSL https://raw.githubusercontent.com/dr1320/Prahari/main/install.sh | bash
 #
 #   From inside a clone:
 #     ./install.sh
@@ -120,8 +120,8 @@ die() { err "$*"; exit 1; }
 # how to file a useful bug report.
 
 INSTALLER_VERSION="2026.05"
-TROUBLESHOOT_URL="https://github.com/dramitsinghindia/Prahari/blob/main/docs/QUICK_INSTALL.md#troubleshooting"
-ISSUES_URL="https://github.com/dramitsinghindia/Prahari/issues/new?template=installer-failure.yml"
+TROUBLESHOOT_URL="https://github.com/dr1320/Prahari/blob/main/docs/QUICK_INSTALL.md#troubleshooting"
+ISSUES_URL="https://github.com/dr1320/Prahari/issues/new?template=installer-failure.yml"
 
 on_error() {
   local exit_code=$?
@@ -350,7 +350,7 @@ run_preflight() {
     fi
     PREFLIGHT_TMP="$(mktemp 2>/dev/null || mktemp -t prahari-preflight)"
     trap cleanup_preflight_tmp EXIT
-    local pf_url="https://raw.githubusercontent.com/dramitsinghindia/Prahari/${BRANCH}/scripts/install/preflight.sh"
+    local pf_url="https://raw.githubusercontent.com/dr1320/Prahari/${BRANCH}/scripts/install/preflight.sh"
     info "Fetching preflight checks from ${pf_url}..."
     if ! curl -fsSL "$pf_url" -o "$PREFLIGHT_TMP"; then
       warn "Couldn't fetch preflight.sh from $pf_url. Continuing without preflight."
@@ -512,7 +512,7 @@ ensure_docker() {
   curl -fsSL https://get.docker.com -o "$script" \
     || die "couldn't download get.docker.com (check your network)."
   $SUDO sh "$script" \
-    || die "Docker install script failed. See output above and report at https://github.com/dramitsinghindia/Prahari/issues."
+    || die "Docker install script failed. See output above and report at https://github.com/dr1320/Prahari/issues."
   rm -f "$script"
 
   # Add user to docker group so we don't need sudo for `docker` commands.
@@ -715,7 +715,7 @@ ensure_repo() {
   local clone_attempts=0
   while [ $clone_attempts -lt 3 ]; do
     if git clone --branch "$BRANCH" --depth 50 \
-        https://github.com/dramitsinghindia/Prahari.git "$CLONE_DIR" 2>&1; then
+        https://github.com/dr1320/Prahari.git "$CLONE_DIR" 2>&1; then
       REPO_ROOT="$CLONE_DIR"
       ok "Cloned Prahari to $REPO_ROOT"
       return 0
@@ -728,7 +728,7 @@ ensure_repo() {
     fi
   done
   err "git clone failed after 3 attempts."
-  err "  Repo: https://github.com/dramitsinghindia/Prahari.git (branch: $BRANCH)"
+  err "  Repo: https://github.com/dr1320/Prahari.git (branch: $BRANCH)"
   err "  Target: $CLONE_DIR"
   err "Possible causes:"
   err "  - Network firewall blocking github.com"

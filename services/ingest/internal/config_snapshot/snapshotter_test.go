@@ -26,7 +26,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/graph"
+	"github.com/dr1320/Prahari/services/ingest/internal/graph"
 )
 
 // helper: build a minimal :Resource event the snapshotter can chew on.

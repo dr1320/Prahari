@@ -6,7 +6,7 @@ description: How Prahari versions releases, what each digit means, the deprecati
 
 # Upgrades and versioning
 
-Prahari follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) on a single shared version across the monorepo. The authoritative version lives in [`VERSION`](https://github.com/dramitsinghindia/Prahari/blob/main/VERSION); every release tag, container image, and SDK package is stamped with the same number.
+Prahari follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) on a single shared version across the monorepo. The authoritative version lives in [`VERSION`](https://github.com/dr1320/Prahari/blob/main/VERSION); every release tag, container image, and SDK package is stamped with the same number.
 
 This page is what you read before running `git pull` against a new release.
 
@@ -18,7 +18,7 @@ This page is what you read before running `git pull` against a new release.
 | **Minor** (`x.Y.0`) | ~Every 1–3 weeks | New connectors, new agents, new endpoints. Backwards compatible — your existing config keeps working. |
 | **Major** (`X.0.0`) | When breaking changes accumulate | Schema migrations that require downtime, removed endpoints, renamed env vars. |
 
-Every release ships with a [CHANGELOG.md](https://github.com/dramitsinghindia/Prahari/blob/main/CHANGELOG.md) entry that lists added features, behaviour changes, and any breaking notes. **Read it before upgrading across a major version.**
+Every release ships with a [CHANGELOG.md](https://github.com/dr1320/Prahari/blob/main/CHANGELOG.md) entry that lists added features, behaviour changes, and any breaking notes. **Read it before upgrading across a major version.**
 
 ## What "breaking" means in Prahari
 
@@ -48,7 +48,7 @@ If you depend on something marked deprecated, open an issue — sometimes we ext
 Run through this list every time:
 
 1. **Read the CHANGELOG** between your current version and the target. Pay attention to anything labelled "Breaking", "Migration", or "Action required".
-2. **Back up your database.** The API migration runner is forward-only — there is no downgrade — so the dump is the only thing standing between you and an unrecoverable schema. `make upgrade` takes one for you (step 2 of the procedure below) and refuses to continue if it comes back empty. For the off-host copy, and for the other six components, use [`scripts/backup.sh`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/backup.sh); [Backup and restore](./backup-and-restore.md) explains what each artefact contains and how to put it back.
+2. **Back up your database.** The API migration runner is forward-only — there is no downgrade — so the dump is the only thing standing between you and an unrecoverable schema. `make upgrade` takes one for you (step 2 of the procedure below) and refuses to continue if it comes back empty. For the off-host copy, and for the other six components, use [`scripts/backup.sh`](https://github.com/dr1320/Prahari/blob/main/scripts/backup.sh); [Backup and restore](./backup-and-restore.md) explains what each artefact contains and how to put it back.
 3. **Snapshot your `PRAHARI_CREDENTIAL_KEY`.** If you lose it during the upgrade, every encrypted connector credential in the database becomes unrecoverable: each `vault:v1:` token fails its integrity check against a key that never encrypted it, and nothing short of re-entering every vendor credential by hand gets them back. `scripts/backup.sh` now captures the key as its own component, and the preflight below refuses an upgrade on a deployment that has nothing to capture.
 4. **Confirm a maintenance window** for the API service. Migrations run inside a single transaction where possible; minor releases typically take seconds, major releases can take minutes on large `audit_log` tables.
 5. **Stage first.** If you operate a non-production tenant on the same code as production, upgrade it first and let it run for a day before promoting.
@@ -74,7 +74,7 @@ understand the migrated schema.
 Each step is there because of something that went wrong without it, so it is
 worth knowing what you are consenting to:
 
-1. **Preflight** ([`scripts/preflight_upgrade.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/preflight_upgrade.py)) refuses an upgrade a restore could not undo. Four conditions, each a hard stop: `.env` is absent; `PRAHARI_CREDENTIAL_KEY` is unset or empty; it is set but is not a readable Fernet key; or there is no non-empty backup from the last 24 hours. The first is the one that bites quietly — `scripts/ensure_env.py` is careful never to overwrite a secret that already has a value, but when `.env` is *missing* it copies the example and mints a **brand-new** Fernet key, which orphans every stored credential in one step. That is why the preflight runs before anything that could call it, and why `make upgrade` does not depend on the `env` target.
+1. **Preflight** ([`scripts/preflight_upgrade.py`](https://github.com/dr1320/Prahari/blob/main/scripts/preflight_upgrade.py)) refuses an upgrade a restore could not undo. Four conditions, each a hard stop: `.env` is absent; `PRAHARI_CREDENTIAL_KEY` is unset or empty; it is set but is not a readable Fernet key; or there is no non-empty backup from the last 24 hours. The first is the one that bites quietly — `scripts/ensure_env.py` is careful never to overwrite a secret that already has a value, but when `.env` is *missing* it copies the example and mints a **brand-new** Fernet key, which orphans every stored credential in one step. That is why the preflight runs before anything that could call it, and why `make upgrade` does not depend on the `env` target.
 2. **A pre-upgrade dump** to `backups/pre-upgrade-<timestamp>.sql.gz`, taken with the stack still on the old code. A `pg_dump | gzip` into a full disk exits 0 and leaves a file, so the preflight runs a second time afterwards with its backup arm enabled, and an empty dump is refused rather than reported as a backup. This is a local artefact for *this* operation and is a different thing from `scripts/backup.sh`, which is the off-host disaster-recovery path for all seven components.
 3. **Image pull** for the target tag.
 4. **Compare migration files** in the checkout and the API container by filename and SHA-256 of the UTF-8 text the runner executes. Line endings are normalized by the same text-reading behaviour as the runner, so CRLF checkouts match LF images. A missing, extra, or changed SQL file stops the upgrade before the migration runner executes. This also works with older images: the verifier is supplied by the host, then invokes the existing runner in the same container only when the files agree.
@@ -156,7 +156,7 @@ Take the database dump yourself first. Nothing in this path does it for you.
 ### Kubernetes
 
 The chart ships
-[`templates/migrations-job.yaml`](https://github.com/dramitsinghindia/Prahari/blob/main/infra/helm/prahari/templates/migrations-job.yaml),
+[`templates/migrations-job.yaml`](https://github.com/dr1320/Prahari/blob/main/infra/helm/prahari/templates/migrations-job.yaml),
 a `pre-install,pre-upgrade` hook that applies the chain before the Deployment is
 patched:
 
@@ -322,7 +322,7 @@ irreversible case has *an* answer, not a cheap one.
 
 Every major below changes behaviour rather than only schema, so read the row
 for each one you are crossing. The authoritative list of what breaks is the
-`### BREAKING` section of [`CHANGELOG.md`](https://github.com/dramitsinghindia/Prahari/blob/main/CHANGELOG.md);
+`### BREAKING` section of [`CHANGELOG.md`](https://github.com/dr1320/Prahari/blob/main/CHANGELOG.md);
 this table says what an operator has to **do**.
 
 | From, to | What changes | What you do |
@@ -352,14 +352,14 @@ between each, so that a failure names the version that caused it.
 
 Be precise about this, because "there is an upgrade test" and "your upgrade is
 tested" are different sentences.
-[`.github/workflows/upgrade-test.yml`](https://github.com/dramitsinghindia/Prahari/blob/main/.github/workflows/upgrade-test.yml)
+[`.github/workflows/upgrade-test.yml`](https://github.com/dr1320/Prahari/blob/main/.github/workflows/upgrade-test.yml)
 runs on every pull request and every push to `main`, with no path filter, and
 it carries data through the upgrade rather than migrating an empty schema —
 which is the only case that can fail.
 
 | Leg | Starting point | Required check? |
 |---|---|---|
-| **Previous minor to this tree, with data present** | the previous release | **Yes.** It is in [`.github/required-checks.json`](https://github.com/dramitsinghindia/Prahari/blob/main/.github/required-checks.json), so a pull request cannot break it and merge. |
+| **Previous minor to this tree, with data present** | the previous release | **Yes.** It is in [`.github/required-checks.json`](https://github.com/dr1320/Prahari/blob/main/.github/required-checks.json), so a pull request cannot break it and merge. |
 | **Cross-major upgrade (v21.0.0 → this tree)** | `v21.0.0`, one major back | No. |
 | **Cross-major upgrade (v17.0.0 → this tree)** | `v17.0.0`, five majors in one step | No. |
 
@@ -415,7 +415,7 @@ cp ~/Downloads/my-dashboard.json infra/docker/grafana/dashboards/
 git add infra/docker/grafana/dashboards/my-dashboard.json && git commit
 ```
 
-[`infra/docker/grafana/`](https://github.com/dramitsinghindia/Prahari/tree/main/infra/docker/grafana)
+[`infra/docker/grafana/`](https://github.com/dr1320/Prahari/tree/main/infra/docker/grafana)
 is mounted read-only at `/etc/grafana/provisioning`, so a dashboard committed
 there is reloaded from the file every 30 seconds and the next recreate is a
 non-event. It is also reviewable in a diff, which a dashboard living in a
@@ -431,15 +431,15 @@ provisioned dashboards. Export, commit, reload.
 
 Prahari does not currently offer formal LTS releases, and the support window is
 narrower than this page used to claim. The policy of record is
-[`SECURITY.md`](https://github.com/dramitsinghindia/Prahari/blob/main/SECURITY.md): the
+[`SECURITY.md`](https://github.com/dr1320/Prahari/blob/main/SECURITY.md): the
 **latest tagged release** receives critical fixes for 90 days after it ships,
 and **older tagged releases are best-effort only**. There is no guaranteed
 backport to the previous major; this page previously promised one, which
 `SECURITY.md` has never offered. Plan your upgrade on the assumption that
 staying a major behind means best-effort security coverage.
 
-If your environment requires a longer support window, raise it in [Discussions](https://github.com/dramitsinghindia/Prahari/discussions) — we're happy to discuss commercial support arrangements with the community.
+If your environment requires a longer support window, raise it in [Discussions](https://github.com/dr1320/Prahari/discussions) — we're happy to discuss commercial support arrangements with the community.
 
 ## Pre-1.0 history
 
-Versions `1.0.0` through `5.x` shipped during the original feature build-out and are documented in the [CHANGELOG](https://github.com/dramitsinghindia/Prahari/blob/main/CHANGELOG.md). The `6.0.0` release in May 2026 was the first version we consider production-ready; new deployments should start from the latest tagged release — read [`VERSION`](https://github.com/dramitsinghindia/Prahari/blob/main/VERSION) on `main` rather than any number written into a document, including this one.
+Versions `1.0.0` through `5.x` shipped during the original feature build-out and are documented in the [CHANGELOG](https://github.com/dr1320/Prahari/blob/main/CHANGELOG.md). The `6.0.0` release in May 2026 was the first version we consider production-ready; new deployments should start from the latest tagged release — read [`VERSION`](https://github.com/dr1320/Prahari/blob/main/VERSION) on `main` rather than any number written into a document, including this one.

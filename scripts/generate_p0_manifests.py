@@ -170,7 +170,7 @@ def _render_manifest(
     lines += [
         "author: Prahari Core Team",
         f"tags: {tags_yaml}",
-        f"homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/{homepage_suffix}",
+        f"homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/{homepage_suffix}",
         "license: AGPL-3.0-only",
         'min_prahari_version: "4.0.0"',
         "config_schema:",

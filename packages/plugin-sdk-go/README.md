@@ -6,7 +6,7 @@ actions, and data-source connectors.
 ## Installation
 
 ```bash
-go get github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go
+go get github.com/dr1320/Prahari/packages/plugin-sdk-go
 ```
 
 ## Quick Start
@@ -18,7 +18,7 @@ package main
 
 import (
     "context"
-    "github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go/prahari"
+    "github.com/dr1320/Prahari/packages/plugin-sdk-go/prahari"
 )
 
 type VTEnricher struct{ prahari.BasePlugin }

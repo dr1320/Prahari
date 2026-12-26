@@ -20,7 +20,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/config"
+	"github.com/dr1320/Prahari/services/ingest/internal/config"
 	"github.com/go-chi/chi/v5"
 )
 

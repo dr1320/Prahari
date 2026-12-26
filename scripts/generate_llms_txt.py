@@ -95,8 +95,8 @@ LLMS_FULL_TXT = STATIC_DIR / "llms-full.txt"
 # appear here — the docs site once baked one into its canonical tags because
 # these variables were unset, and this file would repeat that mistake at the
 # exact surface machine readers trust most.
-DOCS_ROOT = "https://dramitsinghindia.github.io/Prahari"
-REPO_URL = "https://github.com/dramitsinghindia/Prahari"
+DOCS_ROOT = "https://dr1320.github.io/Prahari"
+REPO_URL = "https://github.com/dr1320/Prahari"
 
 
 class GenerationError(RuntimeError):

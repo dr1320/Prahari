@@ -3,7 +3,7 @@ package normalizer
 import (
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/activity"
+	"github.com/dr1320/Prahari/services/ingest/internal/activity"
 )
 
 // The projection is on *every* normalized event, not only the ones a

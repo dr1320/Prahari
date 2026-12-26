@@ -357,8 +357,8 @@ def test_each_compose_file_pulls_the_image_built_for_it() -> None:
     root = ROOT_COMPOSE.read_text()
     demo = DEMO_COMPOSE.read_text()
 
-    root_ref = re.search(r"image:\s*(ghcr\.io/dramitsinghindia/prahari-web:\S+)", root)
-    demo_ref = re.search(r"image:\s*(ghcr\.io/dramitsinghindia/prahari-web:\S+)", demo)
+    root_ref = re.search(r"image:\s*(ghcr\.io/dr1320/prahari-web:\S+)", root)
+    demo_ref = re.search(r"image:\s*(ghcr\.io/dr1320/prahari-web:\S+)", demo)
     assert root_ref and demo_ref
 
     assert "demo" not in root_ref.group(1), (

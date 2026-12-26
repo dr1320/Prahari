@@ -26,7 +26,7 @@ package activity
 import (
 	"strings"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/activity/ipclass"
+	"github.com/dr1320/Prahari/services/ingest/internal/activity/ipclass"
 )
 
 // ActorKind is the closed set the projection may report.

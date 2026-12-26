@@ -38,7 +38,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
 	"github.com/go-chi/chi/v5"
 	"github.com/rs/zerolog/log"
 )

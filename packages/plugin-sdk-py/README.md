@@ -9,7 +9,7 @@ response actions, and data-source connectors.
 
 ```bash
 # Today (from this monorepo):
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari && pip install -e "packages/plugin-sdk-py[dev]"
 
 # Not yet on PyPI — the upload is blocked on registry credentials,

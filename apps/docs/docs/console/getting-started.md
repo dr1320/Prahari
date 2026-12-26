@@ -13,7 +13,7 @@ things.
 ## Install
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari && cd Prahari
+git clone https://github.com/dr1320/Prahari && cd Prahari
 make up
 ```
 

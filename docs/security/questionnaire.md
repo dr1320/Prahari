@@ -386,5 +386,5 @@ Each is a real absence, not a caveat.
 
 If a control you need is absent from both the answers and this table, it is
 more likely that nobody asked than that it is deliberately omitted —
-[open an issue](https://github.com/dramitsinghindia/Prahari/issues) and it will be
+[open an issue](https://github.com/dr1320/Prahari/issues) and it will be
 answered the same way: with the file, or with "no".

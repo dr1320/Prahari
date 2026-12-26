@@ -8,7 +8,7 @@ description: >
   Datadog logs platform.
 author: Prahari Core Team
 tags: [siem, datadog, cloud-siem]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/datadog_cloud_siem.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/datadog_cloud_siem.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

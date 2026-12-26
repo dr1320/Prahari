@@ -2,11 +2,11 @@
 
 > Run a Prahari agent investigation **offline in under 30 seconds**. No Docker, no API key, no network.
 
-[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-22c55e.svg)](https://github.com/dramitsinghindia/Prahari/blob/main/LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-22c55e.svg)](https://github.com/dr1320/Prahari/blob/main/LICENSE)
 
-`prahari-sandbox` is the quickest possible on-ramp to [Prahari](https://github.com/dramitsinghindia/Prahari). It walks one alert fixture through a four-stage agent funnel — **Detect → Triage → Hunt → Respond** — and prints the resulting Investigation Ledger to your terminal, offline, with no model behind it.
+`prahari-sandbox` is the quickest possible on-ramp to [Prahari](https://github.com/dr1320/Prahari). It walks one alert fixture through a four-stage agent funnel — **Detect → Triage → Hunt → Respond** — and prints the resulting Investigation Ledger to your terminal, offline, with no model behind it.
 
-It is the simulator-equivalent of the production [`services/agents/`](https://github.com/dramitsinghindia/Prahari/tree/main/services/agents) graph, collapsed into a single zero-dependency Python package. **When you're ready to run the real stack: `git clone https://github.com/dramitsinghindia/Prahari && cd Prahari && make up`.**
+It is the simulator-equivalent of the production [`services/agents/`](https://github.com/dr1320/Prahari/tree/main/services/agents) graph, collapsed into a single zero-dependency Python package. **When you're ready to run the real stack: `git clone https://github.com/dr1320/Prahari && cd Prahari && make up`.**
 
 ## Why this exists
 
@@ -54,7 +54,7 @@ Nothing here is a fallback to a default. If your file uses a spelling that is mi
 It is not yet on PyPI under this name, so install it from a clone:
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari && pip install -e packages/prahari-sandbox
 prahari-sandbox demo
 ```
@@ -130,7 +130,7 @@ Step  1  TRIAGE  TriageAgent  (1 ms)
 
 Change the second sign-in to New York and the same payload reports `0.0 km apart, implied speed 0.0 km/h — the same place ... These events do not show impossible travel`, with the `T1078` tag reported as **not supported by anything computed here**. That is the point of the rewrite: the verdict follows the events, and the tag is treated as an unverified claim by whoever wrote the file.
 
-The shape mirrors the production Investigation Rail at [`/alerts/[id]`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/docs/console/investigation-rail.md) — the four stages, the evidence chips and the "Decision" lines are the same. What differs is not cosmetic: the production rail carries a model's reasoning and the results of tools that ran, and this carries arithmetic and a list of things it could not work out.
+The shape mirrors the production Investigation Rail at [`/alerts/[id]`](https://github.com/dr1320/Prahari/blob/main/apps/docs/docs/console/investigation-rail.md) — the four stages, the evidence chips and the "Decision" lines are the same. What differs is not cosmetic: the production rail carries a model's reasoning and the results of tools that ran, and this carries arithmetic and a list of things it could not work out.
 
 ## Library use
 
@@ -173,4 +173,4 @@ This is on purpose. The sandbox is the **on-ramp**, not a replacement: it gives 
 
 ## License
 
-AGPL-3.0 — see the [repo LICENSE](https://github.com/dramitsinghindia/Prahari/blob/main/LICENSE).
+AGPL-3.0 — see the [repo LICENSE](https://github.com/dr1320/Prahari/blob/main/LICENSE).

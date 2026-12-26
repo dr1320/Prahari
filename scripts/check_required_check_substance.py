@@ -57,7 +57,7 @@ that is the failure mode it exists to catch:
 
 * the repository is resolved from the checkout's own `origin` remote after
   sentinel files prove the checkout is this repository — a gate that trusts
-  `GITHUB_REPOSITORY` will describe `dramitsinghindia/Prahari` while standing in an
+  `GITHUB_REPOSITORY` will describe `dr1320/Prahari` while standing in an
   empty directory;
 * a missing token is a failure, not a skip;
 * every context in the manifest must resolve to a real job in a real workflow

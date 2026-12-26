@@ -12,7 +12,7 @@ description: >
   publish. Read-only; nothing here closes, tags or triages a detection.
 author: Prahari Core Team
 tags: [ndr, network, detections, vectra, vectra-ai]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/vectra_ai.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/vectra_ai.py
 license: AGPL-3.0-only
 # The first release that contains this connector. v23.4.0 was cut before it
 # merged; the next release's PR confirms or corrects this value, the same way

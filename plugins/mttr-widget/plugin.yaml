@@ -8,7 +8,7 @@ description: >
   structured data ready for the Prahari dashboard widget renderer.
 author: Prahari Core Team
 tags: [metrics, mttr, mttd, dashboard, widget]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/plugins/mttr-widget
+homepage: https://github.com/dr1320/Prahari/tree/main/plugins/mttr-widget
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

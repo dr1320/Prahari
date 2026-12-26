@@ -65,7 +65,7 @@ function frame(inner: string): string {
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect x="0" y="0" width="1200" height="8" fill="${BRAND}"/>
 ${inner}
-  <text x="64" y="590" fill="#6b7394" font-family="${MONO}" font-size="22">github.com/dramitsinghindia/Prahari</text>
+  <text x="64" y="590" fill="#6b7394" font-family="${MONO}" font-size="22">github.com/dr1320/Prahari</text>
 </svg>
 `;
 }
@@ -143,7 +143,7 @@ export function renderCardMarkdown(data: ReportCardData): string {
         `- **${data.escalate}** escalate · **${data.review}** review · **${data.suppress}** suppressed`,
         `- **${data.elapsedSeconds.toFixed(1)}s** elapsed (${data.deterministic ? "deterministic, no LLM" : "LLM-assisted"})`,
         "",
-        "Reproduce: `npx @prahari/lite triage --demo` · https://github.com/dramitsinghindia/Prahari",
+        "Reproduce: `npx @prahari/lite triage --demo` · https://github.com/dr1320/Prahari",
       ].join("\n");
     case "coverage":
       return [
@@ -153,7 +153,7 @@ export function renderCardMarkdown(data: ReportCardData): string {
         `- Covered: **${data.covered} / ${data.total}** techniques (**${data.percent}%**)`,
         ...(data.topUncovered?.length ? [`- Top uncovered: ${data.topUncovered.slice(0, 10).join(", ")}`] : []),
         "",
-        "Grade yours: open `/tools/coverage` in your Prahari console · https://github.com/dramitsinghindia/Prahari",
+        "Grade yours: open `/tools/coverage` in your Prahari console · https://github.com/dr1320/Prahari",
       ].join("\n");
     case "replay":
       return [

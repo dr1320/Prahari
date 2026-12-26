@@ -9,7 +9,7 @@ description: >
   osquery table queried so detection rules can promote interesting rows.
 author: Prahari Core Team
 tags: [edr, osctrl, osquery, endpoint, open-source]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/osctrl.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/osctrl.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

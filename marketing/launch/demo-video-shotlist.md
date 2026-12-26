@@ -12,7 +12,7 @@ required. Captions on. Each shot is a real command against `main`.
 | 5 | 0:45–0:58 | Scrub the replay timeline; hover a step to show the rationale | Step rationale + confidence | "Prompt, tool call, evidence, rationale — per step." |
 | 6 | 0:58–1:12 | Terminal: `pnpm prahari:selfplay` (self-play campaign) — sped up | 5-stage attack chain running; detections firing; DAC proposals auto-filed | "It attacks itself nightly and files detections for every miss." |
 | 7 | 1:12–1:24 | Browser: the mesh/network stats page | Instances connected, signatures shared, community FP-suppression lift | "Every install makes every other install smarter." |
-| 8 | 1:24–1:30 | Repo landing + star button | github.com/dramitsinghindia/Prahari | "AGPL-3.0. Self-hostable. github.com/dramitsinghindia/Prahari" |
+| 8 | 1:24–1:30 | Repo landing + star button | github.com/dr1320/Prahari | "AGPL-3.0. Self-hostable. github.com/dr1320/Prahari" |
 
 ## Production notes
 

@@ -1632,7 +1632,7 @@ jobs:
       # same file `services/<name>/Dockerfile` installs from — expanded to its
       # complete resolved closure and installed with `--no-deps`, so pip
       # performs no resolution at all. Measured against the published
-      # `ghcr.io/dramitsinghindia/prahari-core-api:latest`: 97 main-group entries, 0
+      # `ghcr.io/dr1320/prahari-core-api:latest`: 97 main-group entries, 0
       # version mismatches.
       #
       # One virtualenv per service, because two locks cannot share an

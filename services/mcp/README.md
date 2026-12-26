@@ -2,7 +2,7 @@
 
 The [Model Context Protocol](https://modelcontextprotocol.io) server for **Prahari** — connects Claude Desktop, Cursor, Continue.dev, Cody, and any MCP-aware assistant to your alerts, cases, detections, event lake, and the agent decision ledger.
 
-[![license](https://img.shields.io/badge/license-AGPL--3.0-22c55e.svg)](https://github.com/dramitsinghindia/Prahari/blob/main/LICENSE)
+[![license](https://img.shields.io/badge/license-AGPL--3.0-22c55e.svg)](https://github.com/dr1320/Prahari/blob/main/LICENSE)
 [![install](https://img.shields.io/badge/install-monorepo%20source%20build-blue)](#install)
 [![npm](https://img.shields.io/badge/npm-ready%2C%20unpublished-f59e0b)](#packaging-status)
 
@@ -17,7 +17,7 @@ Everything below uses the monorepo source build, which does work. Where a comman
 ## Install
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari/services/mcp
 pnpm install
 pnpm build           # writes dist/index.js — the executable entry point
@@ -287,4 +287,4 @@ It deliberately declares **no `packages` entry**. That field is optional in the 
 
 ## License
 
-AGPL-3.0 — see [LICENSE](https://github.com/dramitsinghindia/Prahari/blob/main/LICENSE). Bug reports and PRs welcome at [github.com/dramitsinghindia/Prahari](https://github.com/dramitsinghindia/Prahari).
+AGPL-3.0 — see [LICENSE](https://github.com/dr1320/Prahari/blob/main/LICENSE). Bug reports and PRs welcome at [github.com/dr1320/Prahari](https://github.com/dr1320/Prahari).

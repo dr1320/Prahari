@@ -253,7 +253,7 @@ def test_missing_token_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)
     monkeypatch.delenv("GH_TOKEN", raising=False)
     with pytest.raises(gate.GateError):
-        gate.fetch("dramitsinghindia/Prahari", "refs/heads/main")
+        gate.fetch("dr1320/Prahari", "refs/heads/main")
 
 
 def test_gate_refuses_non_github_urls() -> None:

@@ -10,7 +10,7 @@
  * fills up as submissions are accepted).
  */
 const SUBMISSION_URL =
-  'https://github.com/dramitsinghindia/Prahari/issues/new?template=benchmark_submission.yml';
+  'https://github.com/dr1320/Prahari/issues/new?template=benchmark_submission.yml';
 
 const RULES: { title: string; body: string }[] = [
   {

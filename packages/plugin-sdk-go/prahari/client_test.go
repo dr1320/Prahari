@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go/prahari"
+	"github.com/dr1320/Prahari/packages/plugin-sdk-go/prahari"
 )
 
 // newTestServer returns a test HTTP server that handles the given pattern.

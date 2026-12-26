@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/publisher"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/publisher"
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 	"github.com/prometheus/client_golang/prometheus"

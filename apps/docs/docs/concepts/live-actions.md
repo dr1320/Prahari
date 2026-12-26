@@ -36,7 +36,7 @@ in as many words — *"Only `/dry-run` is proxied, never `/dispatch`"* — becau
 talk its way into a live vendor call through it.
 
 Callers reach governed execution through
-[`POST /api/v1/playbook-steps/dispatch`](https://github.com/dramitsinghindia/Prahari/blob/main/services/api/app/api/v1/endpoints/playbook_steps.py),
+[`POST /api/v1/playbook-steps/dispatch`](https://github.com/dr1320/Prahari/blob/main/services/api/app/api/v1/endpoints/playbook_steps.py),
 one step per request, each graded against its own capability contract.
 
 This page used to call `/api/v1/live-actions/dispatch` "one entry point" for
@@ -190,7 +190,7 @@ turn it into an execution.
 
 ## Writing a plugin executor
 
-Plugin authors implement [`LiveActionExecutor`](https://github.com/dramitsinghindia/Prahari/blob/main/services/actions/app/live_actions/executor.py)
+Plugin authors implement [`LiveActionExecutor`](https://github.com/dr1320/Prahari/blob/main/services/actions/app/live_actions/executor.py)
 and call `register_executor()` from their plugin's `setup()` hook:
 
 ```python

@@ -71,7 +71,7 @@
 - [ ] `severity` is one of: `critical`, `high`, `medium`, `low`
 - [ ] `category` matches the parent directory name
 - [ ] No secrets, API keys, or PII in the rule file
-- [ ] I have read the [Contributing Guide](https://github.com/dramitsinghindia/Prahari/blob/main/CONTRIBUTING.md)
+- [ ] I have read the [Contributing Guide](https://github.com/dr1320/Prahari/blob/main/CONTRIBUTING.md)
 
 ### References
 

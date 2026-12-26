@@ -7,7 +7,7 @@ builds it from source and takes several minutes. Later starts reuse the result.
 ## What it contains
 
 The image is built from
-[`.devcontainer/Dockerfile`](https://github.com/dramitsinghindia/Prahari/blob/main/.devcontainer/Dockerfile).
+[`.devcontainer/Dockerfile`](https://github.com/dr1320/Prahari/blob/main/.devcontainer/Dockerfile).
 It carries:
 
 - Node 22 + `pnpm@8.15.1` via `corepack`
@@ -23,9 +23,9 @@ It carries:
   resolves from cache rather than the network.
 
 The source lives at
-[`.devcontainer/Dockerfile`](https://github.com/dramitsinghindia/Prahari/blob/main/.devcontainer/Dockerfile);
+[`.devcontainer/Dockerfile`](https://github.com/dr1320/Prahari/blob/main/.devcontainer/Dockerfile);
 the workflow that would publish it is
-[`.github/workflows/devcontainer-build.yml`](https://github.com/dramitsinghindia/Prahari/blob/main/.github/workflows/devcontainer-build.yml).
+[`.github/workflows/devcontainer-build.yml`](https://github.com/dr1320/Prahari/blob/main/.github/workflows/devcontainer-build.yml).
 
 ## Why the Docker daemon needs runtime options
 
@@ -60,7 +60,7 @@ install rather than a missing capability.
 `devcontainer.json` therefore passes the runtime half explicitly
 (`runArgs`, a named volume for `/var/lib/docker` because overlay2 cannot run
 on the container's own overlay filesystem), and
-[`.devcontainer/start-docker.sh`](https://github.com/dramitsinghindia/Prahari/blob/main/.devcontainer/start-docker.sh)
+[`.devcontainer/start-docker.sh`](https://github.com/dr1320/Prahari/blob/main/.devcontainer/start-docker.sh)
 is the missing entrypoint. It runs from `postStartCommand` rather than
 `onCreateCommand` so a Codespace stop and resume comes back with a working
 daemon, and it is idempotent because that hook fires on every start.
@@ -87,7 +87,7 @@ and runs a container as the non-root user. Remove `--privileged` or the
 `/var/lib/docker` volume and it fails, which is the point.
 
 Both budgets are gated by
-[`.github/workflows/devcontainer-coldstart.yml`](https://github.com/dramitsinghindia/Prahari/blob/main/.github/workflows/devcontainer-coldstart.yml),
+[`.github/workflows/devcontainer-coldstart.yml`](https://github.com/dr1320/Prahari/blob/main/.github/workflows/devcontainer-coldstart.yml),
 which runs on every `main` push and on every successful devcontainer
 publish. A red run blocks the release that introduced the regression.
 
@@ -95,7 +95,7 @@ publish. A red run blocks the release that introduced the regression.
 
 ### In GitHub Codespaces
 
-Click [**Open in Codespaces**](https://codespaces.new/dramitsinghindia/Prahari?quickstart=1).
+Click [**Open in Codespaces**](https://codespaces.new/dr1320/Prahari?quickstart=1).
 The image is pulled automatically; `onCreateCommand` runs `pnpm install`;
 then open a terminal and run:
 
@@ -116,7 +116,7 @@ If you have
 installed, the same image works as a local dev environment:
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari && cd Prahari
+git clone https://github.com/dr1320/Prahari && cd Prahari
 devcontainer up --workspace-folder .
 devcontainer exec --workspace-folder . pnpm prahari:demo --no-open
 ```
@@ -139,11 +139,11 @@ every published build gets a `sha-<short_sha>` tag in addition to `latest`.
 ## If something breaks
 
 1. The local fallback `build:` block in
-   [`.devcontainer/devcontainer.json`](https://github.com/dramitsinghindia/Prahari/blob/main/.devcontainer/devcontainer.json)
+   [`.devcontainer/devcontainer.json`](https://github.com/dr1320/Prahari/blob/main/.devcontainer/devcontainer.json)
    means contributors without GHCR pull access can still build the image
    locally — at the cost of the ~5 min initial assembly time.
 2. Open an [issue tagged
-   `devex/devcontainer`](https://github.com/dramitsinghindia/Prahari/issues/new?labels=devex%2Fdevcontainer)
+   `devex/devcontainer`](https://github.com/dr1320/Prahari/issues/new?labels=devex%2Fdevcontainer)
    with the failing Codespace's name and the first error from the boot
    log. Most failures are dependency network blips, not image-content
    regressions.

@@ -2,7 +2,7 @@
   "name": "@prahari/mcp",
   "version": "25.2.0",
   "description": "MCP server that exposes Prahari (alerts, cases, agent investigations, the decision ledger) to Claude Desktop, Cursor, Cody, Continue, and any MCP-aware agent.",
-  "mcpName": "io.github.dramitsinghindia/prahari",
+  "mcpName": "io.github.dr1320/prahari",
   "keywords": [
     "prahari",
     "mcp",
@@ -16,14 +16,14 @@
   ],
   "license": "AGPL-3.0-only",
   "author": "Prahari contributors",
-  "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/mcp",
+  "homepage": "https://github.com/dr1320/Prahari/tree/main/services/mcp",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dramitsinghindia/Prahari.git",
+    "url": "git+https://github.com/dr1320/Prahari.git",
     "directory": "services/mcp"
   },
   "bugs": {
-    "url": "https://github.com/dramitsinghindia/Prahari/issues"
+    "url": "https://github.com/dr1320/Prahari/issues"
   },
   "type": "module",
   "main": "./dist/index.js",

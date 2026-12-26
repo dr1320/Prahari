@@ -53,8 +53,8 @@ tool call, and rationale) is a `docker compose up` away, and there's a
 zero-dependency Python sandbox (`pip install -e packages/prahari-sandbox`) if you
 don't want Docker.
 
-Repo: https://github.com/dramitsinghindia/Prahari
-Benchmark methodology: https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/docs/benchmark.md
+Repo: https://github.com/dr1320/Prahari
+Benchmark methodology: https://github.com/dr1320/Prahari/blob/main/apps/docs/docs/benchmark.md
 
 Happy to answer anything about the architecture, the eval design, or where it's
 still rough (autonomous response defaults to copilot/dry-run; live-LLM

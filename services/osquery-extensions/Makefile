@@ -1,5 +1,5 @@
 BINARY     := prahari-extension
-MODULE     := github.com/dramitsinghindia/Prahari/osquery-extensions
+MODULE     := github.com/dr1320/Prahari/osquery-extensions
 GOFLAGS    := -trimpath -ldflags "-s -w"
 PLATFORMS  := linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64
 

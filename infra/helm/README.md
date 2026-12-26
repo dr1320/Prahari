@@ -20,13 +20,13 @@ infra/helm/
 matching `Service`, `HorizontalPodAutoscaler`, `PodDisruptionBudget`, and a
 shared `Ingress`. The default `services` map covers:
 
-- `api` — FastAPI core API (`ghcr.io/dramitsinghindia/prahari-core-api`)
-- `ingest` — Go ingest service (`ghcr.io/dramitsinghindia/prahari-ingest`)
-- `enrichment` — Go enrichment service (`ghcr.io/dramitsinghindia/prahari-enrichment`)
-- `agents` — Python AI agents (`ghcr.io/dramitsinghindia/prahari-agents`)
-- `web` — Next.js UI (`ghcr.io/dramitsinghindia/prahari-web`)
-- `realtime` — WebSocket service (`ghcr.io/dramitsinghindia/prahari-realtime`)
-- `alert-fusion` — correlation and alert promotion (`ghcr.io/dramitsinghindia/prahari-fusion`;
+- `api` — FastAPI core API (`ghcr.io/dr1320/prahari-core-api`)
+- `ingest` — Go ingest service (`ghcr.io/dr1320/prahari-ingest`)
+- `enrichment` — Go enrichment service (`ghcr.io/dr1320/prahari-enrichment`)
+- `agents` — Python AI agents (`ghcr.io/dr1320/prahari-agents`)
+- `web` — Next.js UI (`ghcr.io/dr1320/prahari-web`)
+- `realtime` — WebSocket service (`ghcr.io/dr1320/prahari-realtime`)
+- `alert-fusion` — correlation and alert promotion (`ghcr.io/dr1320/prahari-fusion`;
   the chart's service key is `alert-fusion`, the source tree is `services/fusion`)
 
 Three feature services have their own templates rather than the generic

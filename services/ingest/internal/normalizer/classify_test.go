@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/config"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/eventcatalog"
+	"github.com/dr1320/Prahari/services/ingest/internal/config"
+	"github.com/dr1320/Prahari/services/ingest/internal/eventcatalog"
 )
 
 // A normalizer with the real catalogue loaded, which is what New() builds.

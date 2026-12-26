@@ -5,7 +5,7 @@ sidebar_position: 3
 # GCP (Cloud Run + Cloud SQL)
 
 A serverless-first Terraform skeleton lives at
-[`infra/terraform/gcp/`](https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform/gcp).
+[`infra/terraform/gcp/`](https://github.com/dr1320/Prahari/tree/main/infra/terraform/gcp).
 It targets Google Cloud Run for the customer-visible services (API, web,
 ingest), Cloud SQL for PostgreSQL 16, and Memorystore for Redis 7.2 — all
 private-IP, peered through a dedicated VPC.
@@ -63,7 +63,7 @@ ingest_url  = "https://prahari-ingest-xxxxxxxxxx-uc.a.run.app"
 ## Container images
 
 The defaults point at the public GHCR demo images
-(`ghcr.io/dramitsinghindia/prahari-{api,web,ingest}:latest`) so the skeleton runs with
+(`ghcr.io/dr1320/prahari-{api,web,ingest}:latest`) so the skeleton runs with
 zero CI work. For a real deployment, push your own images to the Artifact
 Registry repo this stack provisions:
 
@@ -148,7 +148,7 @@ This is a **skeleton**, not the full GCP migration:
   keys on Cloud SQL / Memorystore / Artifact Registry are a one-line addition
   (`encryption_key_name = ...`) and intentionally left out of the skeleton to
   keep the trust boundary small.
-- **Demo image source.** `ghcr.io/dramitsinghindia/prahari-*` is the default for the
+- **Demo image source.** `ghcr.io/dr1320/prahari-*` is the default for the
   zero-config experience; don't ship that to production.
 
 ## Tear-down
@@ -167,10 +167,10 @@ terraform destroy
 
 ## See also
 
-- [`infra/terraform/gcp/README.md`](https://github.com/dramitsinghindia/Prahari/blob/main/infra/terraform/gcp/README.md) — operator runbook
+- [`infra/terraform/gcp/README.md`](https://github.com/dr1320/Prahari/blob/main/infra/terraform/gcp/README.md) — operator runbook
 - [Environment variables reference](./env-vars) — what each Cloud Run service
   consumes
 - [Azure skeleton](./azure) — equivalent skeleton on Azure (Container Apps +
   Postgres Flexible Server + Cache for Redis)
-- [AWS BYOC module](https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform/byoc)
+- [AWS BYOC module](https://github.com/dr1320/Prahari/tree/main/infra/terraform/byoc)
   — equivalent skeleton for AWS (EKS + RDS + ElastiCache)

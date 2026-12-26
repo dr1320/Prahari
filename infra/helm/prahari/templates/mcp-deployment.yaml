@@ -11,7 +11,7 @@
 # would resolve. `scripts/check_published_images.py` only resolves references
 # it can see, and the chart's own guard is that the component is off: an
 # install that does not enable it never asks the registry for anything. The
-# day `ghcr.io/dramitsinghindia/prahari-mcp` is published, `values.yaml` gains the
+# day `ghcr.io/dr1320/prahari-mcp` is published, `values.yaml` gains the
 # repository and this comment goes.
 apiVersion: apps/v1
 kind: Deployment

@@ -4,12 +4,12 @@ sidebar_position: 2
 
 # Kubernetes Deployment
 
-The supported way to run Prahari on Kubernetes is the Helm chart shipped at [`infra/helm/prahari/`](https://github.com/dramitsinghindia/Prahari/tree/main/infra/helm/prahari) in the repo. It deploys the CORE services (api, ingest, enrichment, alert-fusion, agents, actions, connectors, threatintel, realtime, web, ueba) and the LLM gateway, with Kafka as a StatefulSet and optional bundled Postgres and Redis via subcharts. Honeytokens, purple team and the MCP server are optional components, and so are the Slack bot, the Teams bot, the escalation bridge and the osquery TLS server under `optionalServices`; all of these are off by default.
+The supported way to run Prahari on Kubernetes is the Helm chart shipped at [`infra/helm/prahari/`](https://github.com/dr1320/Prahari/tree/main/infra/helm/prahari) in the repo. It deploys the CORE services (api, ingest, enrichment, alert-fusion, agents, actions, connectors, threatintel, realtime, web, ueba) and the LLM gateway, with Kafka as a StatefulSet and optional bundled Postgres and Redis via subcharts. Honeytokens, purple team and the MCP server are optional components, and so are the Slack bot, the Teams bot, the escalation bridge and the osquery TLS server under `optionalServices`; all of these are off by default.
 
 ## Helm chart (in-repo)
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari
 
 # The chart depends on the Bitnami postgresql and redis charts. A clean
@@ -96,7 +96,7 @@ Every service lives under `services.<name>`. `--set api.image.tag=...`
 addresses a path no template reads and silently changes nothing; the working
 form is `--set services.api.image.tag=...`.
 
-Override any of the defaults in [`infra/helm/prahari/values.yaml`](https://github.com/dramitsinghindia/Prahari/blob/main/infra/helm/prahari/values.yaml). For production deployments, walk through the [Hardening Runbook](https://github.com/dramitsinghindia/Prahari/blob/main/docs/runbooks/HARDENING.md) before exposing the platform on the public internet.
+Override any of the defaults in [`infra/helm/prahari/values.yaml`](https://github.com/dr1320/Prahari/blob/main/infra/helm/prahari/values.yaml). For production deployments, walk through the [Hardening Runbook](https://github.com/dr1320/Prahari/blob/main/docs/runbooks/HARDENING.md) before exposing the platform on the public internet.
 
 ## Schema migrations and upgrades
 
@@ -114,7 +114,7 @@ helm upgrade prahari infra/helm/prahari --namespace prahari \
 ```
 
 That renders
-[`templates/migrations-job.yaml`](https://github.com/dramitsinghindia/Prahari/blob/main/infra/helm/prahari/templates/migrations-job.yaml),
+[`templates/migrations-job.yaml`](https://github.com/dr1320/Prahari/blob/main/infra/helm/prahari/templates/migrations-job.yaml),
 a `pre-install,pre-upgrade` hook at weight `-10` — ahead of anything else a
 hook might do, because nothing should touch the new schema before it exists.
 Four properties worth knowing:
@@ -179,7 +179,7 @@ Images are built by hand with the `Publish Images` workflow, not on every
 merge. To use a newer build, take the newest `sha-` tag of `prahari-core-api`
 from **Packages** on the repository's GitHub page, write `prahari-images.yaml`
 again, and upgrade. The MCP server also needs its repository named:
-`--set mcp.image.repository=ghcr.io/dramitsinghindia/prahari-mcp`.
+`--set mcp.image.repository=ghcr.io/dr1320/prahari-mcp`.
 
 The images keep their service's name, with two exceptions: the API is
 `prahari-core-api`, and `alert-fusion` is `prahari-fusion`.
@@ -200,10 +200,14 @@ Verify a signature before deploying:
 
 ```bash
 cosign verify \
-  --certificate-identity-regexp '^https://github.com/dramitsinghindia/Prahari' \
+  --certificate-identity-regexp '^https://github.com/dr1320/Prahari' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/dramitsinghindia/prahari-core-api:sha-cbef435
+  ghcr.io/dr1320/prahari-core-api:sha-cbef435
 ```
+
+Images up to v25.2.0 were signed before this GitHub account was renamed. For
+those, use `github.com/dramitsinghindia/Prahari` as the identity. Do not accept
+that name on anything newer: it no longer belongs to this project.
 
 ## Scaling
 

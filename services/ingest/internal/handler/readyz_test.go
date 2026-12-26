@@ -15,9 +15,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/config"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/graph"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/config"
+	"github.com/dr1320/Prahari/services/ingest/internal/graph"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
 )
 
 type readyPublisher struct{ err error }

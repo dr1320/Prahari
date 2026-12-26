@@ -73,7 +73,7 @@ const DEPLOYMENT_MODES: DeploymentMode[] = [
     controlsAligned: 'SOC 2 · ISO 27001 · GDPR · DPDP',
     artefact: 'infra/compose/docker-compose.airgap.yml',
     artefactHref:
-      'https://github.com/dramitsinghindia/Prahari/blob/main/infra/compose/docker-compose.airgap.yml',
+      'https://github.com/dr1320/Prahari/blob/main/infra/compose/docker-compose.airgap.yml',
   },
   {
     name: 'On-prem',
@@ -82,7 +82,7 @@ const DEPLOYMENT_MODES: DeploymentMode[] = [
     controlsAligned: 'SOC 2 · ISO 27001 · GDPR · DPDP',
     artefact: 'Helm chart (infra/helm/prahari)',
     artefactHref:
-      'https://github.com/dramitsinghindia/Prahari/blob/main/infra/helm/prahari/Chart.yaml',
+      'https://github.com/dr1320/Prahari/blob/main/infra/helm/prahari/Chart.yaml',
   },
   {
     name: 'Hybrid',
@@ -91,7 +91,7 @@ const DEPLOYMENT_MODES: DeploymentMode[] = [
     controlsAligned: 'SOC 2 · ISO 27001 · GDPR · DPDP',
     artefact: 'Terraform (infra/terraform/byoc/)',
     artefactHref:
-      'https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform/byoc',
+      'https://github.com/dr1320/Prahari/tree/main/infra/terraform/byoc',
   },
   {
     // Top-level main.tf IS the AWS stack — there is no `aws/` subdir.
@@ -102,7 +102,7 @@ const DEPLOYMENT_MODES: DeploymentMode[] = [
     controlsAligned: 'SOC 2 · ISO 27001 · GDPR · DPDP',
     artefact: 'Terraform root (infra/terraform/) + modules/eks',
     artefactHref:
-      'https://github.com/dramitsinghindia/Prahari/blob/main/infra/terraform/main.tf',
+      'https://github.com/dr1320/Prahari/blob/main/infra/terraform/main.tf',
   },
   {
     name: 'Public cloud — Azure',
@@ -111,7 +111,7 @@ const DEPLOYMENT_MODES: DeploymentMode[] = [
     controlsAligned: 'SOC 2 · ISO 27001 · GDPR · DPDP',
     artefact: 'Terraform (infra/terraform/azure/) · Container Apps',
     artefactHref:
-      'https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform/azure',
+      'https://github.com/dr1320/Prahari/tree/main/infra/terraform/azure',
   },
   {
     name: 'Public cloud — GCP',
@@ -120,7 +120,7 @@ const DEPLOYMENT_MODES: DeploymentMode[] = [
     controlsAligned: 'SOC 2 · ISO 27001 · GDPR · DPDP',
     artefact: 'Terraform (infra/terraform/gcp/) · Cloud Run',
     artefactHref:
-      'https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform/gcp',
+      'https://github.com/dr1320/Prahari/tree/main/infra/terraform/gcp',
   },
 ];
 
@@ -218,7 +218,7 @@ export default function SovereignPage() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href="https://github.com/dramitsinghindia/Prahari/discussions"
+              href="https://github.com/dr1320/Prahari/discussions"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-md bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-400"
@@ -234,7 +234,7 @@ export default function SovereignPage() {
               </svg>
             </a>
             <a
-              href="https://github.com/dramitsinghindia/Prahari/blob/main/infra/compose/docker-compose.airgap.yml"
+              href="https://github.com/dr1320/Prahari/blob/main/infra/compose/docker-compose.airgap.yml"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-gray-300 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
@@ -479,7 +479,7 @@ export default function SovereignPage() {
             Kubernetes clusters reachable from your operator network. The
             BYOC blueprint at{' '}
             <a
-              href="https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform/byoc"
+              href="https://github.com/dr1320/Prahari/tree/main/infra/terraform/byoc"
               target="_blank"
               rel="noreferrer"
               className="text-brand-300 underline decoration-brand-500/40 underline-offset-2 hover:text-brand-200"
@@ -503,31 +503,31 @@ export default function SovereignPage() {
             <RepoArtefact
               label="Air-gap overlay"
               path="infra/compose/docker-compose.airgap.yml"
-              href="https://github.com/dramitsinghindia/Prahari/blob/main/infra/compose/docker-compose.airgap.yml"
+              href="https://github.com/dr1320/Prahari/blob/main/infra/compose/docker-compose.airgap.yml"
               body="Compose overlay that adds an Ollama sidecar with a pinned model and flips PRAHARI_AIRGAPPED=true on every service that calls an LLM."
             />
             <RepoArtefact
               label="Helm chart"
               path="infra/helm/prahari/"
-              href="https://github.com/dramitsinghindia/Prahari/tree/main/infra/helm/prahari"
+              href="https://github.com/dr1320/Prahari/tree/main/infra/helm/prahari"
               body="Single Helm release for every backend service, the web console, and the realtime gateway. Production-shaped values for resource limits, secrets, and ingress."
             />
             <RepoArtefact
               label="Terraform configs"
               path="infra/terraform/"
-              href="https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform"
+              href="https://github.com/dr1320/Prahari/tree/main/infra/terraform"
               body="Top-level main.tf for AWS (S3 backend + modules/eks + RDS + ElastiCache + MSK), azure/ for Container Apps, gcp/ for Cloud Run, byoc/ for every other cloud — consumes your VPC, KMS, IAM rather than reinventing them."
             />
             <RepoArtefact
               label="Credential vault"
               path="services/api/app/services/credentials.py"
-              href="https://github.com/dramitsinghindia/Prahari/blob/main/services/api/app/services/credentials.py"
+              href="https://github.com/dr1320/Prahari/blob/main/services/api/app/services/credentials.py"
               body="Fernet AES-128-CBC + HMAC-SHA256. Per-tenant LLM credentials, connector secrets, and webhook tokens never leave the vault in plaintext."
             />
             <RepoArtefact
               label="Investigation ledger"
               path="services/agents/app/ledger/"
-              href="https://github.com/dramitsinghindia/Prahari/tree/main/services/agents/app/ledger"
+              href="https://github.com/dr1320/Prahari/tree/main/services/agents/app/ledger"
               body="Every prompt, tool call, evidence row, and decision the agent makes — durable and replayable. The auditor reads the events directly, not a vendor summary."
             />
             <RepoArtefact
@@ -554,7 +554,7 @@ export default function SovereignPage() {
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a
-              href="https://github.com/dramitsinghindia/Prahari/discussions"
+              href="https://github.com/dr1320/Prahari/discussions"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-md bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-400"
@@ -568,7 +568,7 @@ export default function SovereignPage() {
               See who runs it in production
             </Link>
             <a
-              href="https://github.com/dramitsinghindia/Prahari"
+              href="https://github.com/dr1320/Prahari"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-gray-300 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white"

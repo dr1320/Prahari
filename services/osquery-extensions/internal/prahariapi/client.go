@@ -10,7 +10,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/osquery-extensions/internal/config"
+	"github.com/dr1320/Prahari/osquery-extensions/internal/config"
 )
 
 // Client talks to the Prahari API on behalf of the extension.

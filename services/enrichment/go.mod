@@ -1,4 +1,4 @@
-module github.com/dramitsinghindia/Prahari/enrichment
+module github.com/dr1320/Prahari/enrichment
 
 go 1.26.0
 

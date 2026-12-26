@@ -11,17 +11,17 @@ secret scanning — and posts verdicts, suppression rationale, and prioritizatio
 as a PR comment or job summary. No LLM, no data leaves your CI runner.
 
 :::warning Use the subdirectory form
-`dramitsinghindia/prahari-action` **does not exist as a repository** — that reference
+`dr1320/prahari-action` **does not exist as a repository** — that reference
 404s, and every example on this page used to carry it. The form that resolves
 today points at the action's directory inside the monorepo:
 
 ```yaml
-- uses: dramitsinghindia/Prahari/packages/prahari-action@main
+- uses: dr1320/Prahari/packages/prahari-action@main
 ```
 
 Pin a tag rather than a branch, so a workflow cannot change underneath you.
 
-The short `dramitsinghindia/prahari-action@v1` alias needs a GitHub Marketplace listing,
+The short `dr1320/prahari-action@v1` alias needs a GitHub Marketplace listing,
 which is an account action rather than an engineering one, and is named
 against v8.2 alongside the npm and PyPI publishes. The Action itself is
 complete and dogfooded on this repo via `uses: ./packages/prahari-action`.
@@ -42,7 +42,7 @@ jobs:
   triage:
     runs-on: ubuntu-latest
     steps:
-      - uses: dramitsinghindia/Prahari/packages/prahari-action@main
+      - uses: dr1320/Prahari/packages/prahari-action@main
         with:
           mode: pr-comment
           min-severity: low
@@ -72,7 +72,7 @@ jobs:
   digest:
     runs-on: ubuntu-latest
     steps:
-      - uses: dramitsinghindia/Prahari/packages/prahari-action@main
+      - uses: dr1320/Prahari/packages/prahari-action@main
         with:
           mode: digest
 ```

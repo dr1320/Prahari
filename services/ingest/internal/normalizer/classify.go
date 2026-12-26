@@ -3,7 +3,7 @@ package normalizer
 import (
 	"fmt"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/eventcatalog"
+	"github.com/dr1320/Prahari/services/ingest/internal/eventcatalog"
 )
 
 // Event classification, from the catalogue loaded at boot.

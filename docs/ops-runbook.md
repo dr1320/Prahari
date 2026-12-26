@@ -9,7 +9,7 @@ project name `prahari`)
 > run on any host. This file previously named one contributor's home
 > directory and private IP, which read as instructions and worked on
 > exactly one machine.
-Origin: `https://github.com/dramitsinghindia/Prahari` · Fork: `https://github.com/alexmateescu/Prahari`
+Origin: `https://github.com/dr1320/Prahari` · Fork: `https://github.com/alexmateescu/Prahari`
 
 ## Service map (container → host port → role)
 

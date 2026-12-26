@@ -9,7 +9,7 @@ description: >
   agent action.
 author: Prahari Core Team
 tags: [siem, xsiam, palo-alto, cortex]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/cortex_xsiam.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/cortex_xsiam.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

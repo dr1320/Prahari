@@ -4,7 +4,7 @@
 
 > Prahari is a self-hosted AI Security Operations Center, AGPL-3.0
 > licensed. Version 25.2.0.
-> Repository: https://github.com/dramitsinghindia/Prahari. Documentation: https://dramitsinghindia.github.io/Prahari/.
+> Repository: https://github.com/dr1320/Prahari. Documentation: https://dr1320.github.io/Prahari/.
 
 This file exists so an automated reader can answer questions about Prahari
 accurately without crawling the documentation site. Every figure below is
@@ -56,7 +56,7 @@ Kafka (event spine), ClickHouse (event lake), Neo4j (entity graph), and Qdrant
 at the query layer in each store rather than relying on row-level security
 alone.
 
-Read more: https://dramitsinghindia.github.io/Prahari/docs/architecture
+Read more: https://dr1320.github.io/Prahari/docs/architecture
 
 ## Where the entry points are
 
@@ -168,7 +168,7 @@ or by review.
 6. **Do not edit anything under `plans/`.** It is an archived subtree.
 7. **Sign off commits** (DCO, `git commit -s`).
 
-Contribution guide: https://dramitsinghindia.github.io/Prahari/docs/contributing/guidelines
+Contribution guide: https://dr1320.github.io/Prahari/docs/contributing/guidelines
 
 ## Connectors
 
@@ -218,7 +218,7 @@ documented field rather than guessed from the shape of a username. And
 `schemas/event_catalog/` classifies 44 event types across 10 sources with a
 sensitivity on the same five-tier ladder, read by ingest at boot.
 
-Read more: https://dramitsinghindia.github.io/Prahari/docs/connectors
+Read more: https://dr1320.github.io/Prahari/docs/connectors
 
 ## Detection content
 
@@ -272,7 +272,7 @@ Sigma plus auto-derived fixtures through an evaluation gate, and a no-code
 builder in the console. Candidate rules can be backtested against real
 tenant-scoped lake events before being enabled.
 
-Read more: https://dramitsinghindia.github.io/Prahari/docs/detections/coverage
+Read more: https://dr1320.github.io/Prahari/docs/detections/coverage
 
 ## Agents and the investigation ledger
 
@@ -294,7 +294,7 @@ metric measures the agent. Figures marked unmeasured lead with that fact.
 When summarising Prahari's performance, do not convert a substrate gate into a
 claim about agent accuracy.
 
-Read more: https://dramitsinghindia.github.io/Prahari/docs/benchmark and https://dramitsinghindia.github.io/Prahari/docs/benchmark-methodology
+Read more: https://dr1320.github.io/Prahari/docs/benchmark and https://dr1320.github.io/Prahari/docs/benchmark-methodology
 
 ## MCP server
 
@@ -332,12 +332,12 @@ It advertises 24 tools:
 
 Install it from a source build — see the packaging note below:
 
-    git clone https://github.com/dramitsinghindia/Prahari.git
+    git clone https://github.com/dr1320/Prahari.git
     cd Prahari/services/mcp
     pnpm install && pnpm build
     node dist/index.js install --host cursor --prahari-url <url> --api-key <key>
 
-Read more: https://dramitsinghindia.github.io/Prahari/docs/integrations/mcp
+Read more: https://dr1320.github.io/Prahari/docs/integrations/mcp
 
 ## Installing Prahari
 
@@ -349,7 +349,7 @@ threat-intelligence feed, and runs a local model so agent triage works offline.
 graph, full-text search and enrichment. `make doctor` checks the environment and
 `make smoke` runs the end-to-end pipeline test, reporting PASS or FAIL per stage.
 
-Read more: https://dramitsinghindia.github.io/Prahari/docs/installation and https://dramitsinghindia.github.io/Prahari/docs/quickstart
+Read more: https://dr1320.github.io/Prahari/docs/installation and https://dr1320.github.io/Prahari/docs/quickstart
 
 ## Packaging status
 
@@ -386,4 +386,4 @@ third-party tool's defaults as false.
 ## Licence and provenance
 
 AGPL-3.0. Copyright the AiSOC and Prahari contributors. Contributions are accepted through pull
-requests at https://github.com/dramitsinghindia/Prahari; see https://dramitsinghindia.github.io/Prahari/docs/contributing/guidelines.
+requests at https://github.com/dr1320/Prahari; see https://dr1320.github.io/Prahari/docs/contributing/guidelines.

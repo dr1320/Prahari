@@ -9,7 +9,7 @@ description: >
   auditlogs:read scope on an Org-level Slack app.
 author: Prahari Core Team
 tags: [saas, slack, audit, collaboration]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/slack_audit.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/slack_audit.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

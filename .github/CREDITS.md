@@ -47,7 +47,7 @@ We deeply appreciate everyone who takes the time to report a security issue resp
 | [**@jay-cyble**](https://github.com/jay-cyble) (Jay Vasant) | Reported [#130](https://github.com/beenuar/AiSOC/issues/130) — a structured review of 13 security & UI issues found via code review + live-site inspection. Multiple findings were used to drive follow-up hardening tickets. |
 | [**@pavancharak**](https://github.com/pavancharak) | Reported [GHSA-ghpm-vc6j-hp5r](https://github.com/beenuar/AiSOC/security/advisories/GHSA-ghpm-vc6j-hp5r) — a deprovisioned user kept access through a static role fallback in `has_permission_db()`, and conflicting service-principal permission declarations. Also reported [GHSA-hrc5-w9r3-2g8r](https://github.com/beenuar/AiSOC/security/advisories/GHSA-hrc5-w9r3-2g8r) — re-roling was bounded in one direction only, so a tenant administrator could demote its only peer and then itself, walking the tenant to zero administrators. Verifying the second report also found the last-administrator guard had never worked (it bound text against a `uuid` column and answered 500) and that the audit trail recorded the post-update role as the previous one. Both fixed in [PR #1750](https://github.com/beenuar/AiSOC/pull/1750) (commit `2d034fc`). |
 
-If you want to report a vulnerability, please use [GitHub's private vulnerability reporting](https://github.com/dramitsinghindia/Prahari/security/advisories/new) and read [SECURITY.md](../SECURITY.md) first.
+If you want to report a vulnerability, please use [GitHub's private vulnerability reporting](https://github.com/dr1320/Prahari/security/advisories/new) and read [SECURITY.md](../SECURITY.md) first.
 
 ---
 
@@ -66,7 +66,7 @@ People outside the core maintainer team who have shipped code into AiSOC. Ordere
 | [**@officialasishkumar**](https://github.com/officialasishkumar) (Asish Kumar) | Five connector data-loss fixes in the collection-integrity family: the Slack audit cursor (shipped in v23.0.0), [PR #1801](https://github.com/beenuar/AiSOC/pull/1801) — Datadog Cloud SIEM `meta.page.after`, and [PR #1802](https://github.com/beenuar/AiSOC/pull/1802) (landed via [#1805](https://github.com/beenuar/AiSOC/pull/1805)) — Duo `next_offset`, [PR #1815](https://github.com/beenuar/AiSOC/pull/1815) — Cortex XDR/XSIAM offset paging with the shared `read_offset_pages` reader, and [PR #1814](https://github.com/beenuar/AiSOC/pull/1814) (landed via a carry) — Trend Vision One `nextLink`. Each cites the vendor's own paging contract and ships a real transport-level test suite. |
 | [**@Toufiqtoufiqbo**](https://github.com/Toufiqtoufiqbo) | [PR #1804](https://github.com/beenuar/AiSOC/pull/1804) — community detection rule `ai-agent-credential-file-read` (T1552.001: an AI agent's file tool reading credential-bearing paths) with positive and negative fixtures, plus two catalogue fixes the rule exposed (a `quarantine_reason` fallback asserting `enabled: false` about files the builder never opened, and the hunt tutorial contradicting the truth-table gate) and LF/POSIX-path portability for five generators whose `--check` was blind to CRLF drift on Windows. |
 
-The full, always-up-to-date list of code contributors lives on the [GitHub contributors page](https://github.com/dramitsinghindia/Prahari/graphs/contributors).
+The full, always-up-to-date list of code contributors lives on the [GitHub contributors page](https://github.com/dr1320/Prahari/graphs/contributors).
 
 ---
 
@@ -92,7 +92,7 @@ Folks who took the time to file high-signal issues that drove visible improvemen
 
 ## Maintainers
 
-This repository is maintained by [**@dramitsinghindia**](https://github.com/dramitsinghindia). AiSOC itself was created and is led upstream by [**@beenuar**](https://github.com/beenuar), with help from everyone listed above. See [`MAINTAINERS.md`](../MAINTAINERS.md).
+This repository is maintained by [**@dr1320**](https://github.com/dr1320). AiSOC itself was created and is led upstream by [**@beenuar**](https://github.com/beenuar), with help from everyone listed above. See [`MAINTAINERS.md`](../MAINTAINERS.md).
 
 If you'd like to take on ongoing responsibility for an area of the codebase (a connector family, the web console, the agents pipeline, infra, docs), open an issue tagged `maintainership` and let's talk.
 
@@ -103,7 +103,7 @@ If you'd like to take on ongoing responsibility for an area of the codebase (a c
 You're added automatically if:
 
 - You authored a merged PR
-- You reported a security issue that was acknowledged and triaged (via [private advisory](https://github.com/dramitsinghindia/Prahari/security/advisories/new) or a confirmed public issue)
+- You reported a security issue that was acknowledged and triaged (via [private advisory](https://github.com/dr1320/Prahari/security/advisories/new) or a confirmed public issue)
 - You filed a high-signal issue that drove a real change in the codebase
 
 If something landed because of you and you're not on this list, that's a bug — please open a PR against `.github/CREDITS.md` and we'll merge it.

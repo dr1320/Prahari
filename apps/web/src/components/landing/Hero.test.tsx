@@ -42,7 +42,7 @@ describe('Hero', () => {
     // `make demo` is the live path to the same seeded investigation.
     expect(screen.getByRole('link', { name: /run the demo locally/i })).toHaveAttribute(
       'href',
-      'https://dramitsinghindia.github.io/Prahari/docs/quickstart',
+      'https://dr1320.github.io/Prahari/docs/quickstart',
     );
     expect(screen.getByRole('link', { name: /open console/i })).toHaveAttribute('href', '/dashboard');
   });

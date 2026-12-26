@@ -47,7 +47,7 @@ API keys are created via `POST /api/v1/api-keys` and can be scoped to specific p
 production-class stack with the interactive docs disabled, so
 `/api/docs` there answers 404 — pointing you at it would be pointing you at
 nothing. Read the committed spec instead:
-[`docs/openapi.yaml`](https://github.com/dramitsinghindia/Prahari/blob/main/docs/openapi.yaml).
+[`docs/openapi.yaml`](https://github.com/dr1320/Prahari/blob/main/docs/openapi.yaml).
 
 They are served by the development overlay (`make up-dev`), which is the
 only documented local path that enables them:
@@ -80,7 +80,7 @@ only documented local path that enables them:
 | Method | Path | Description |
 |--------|------|-------------|
 | `GET/POST` | `/alerts` | List / ingest alerts |
-| `POST` | `/alerts/submit` | **Founder-flow direct-write submit** — synthesises an `Alert` row directly from a batch of OCSF events, bypassing Kafka / `services/ingest` / `services/fusion`. Powers `prahari submit` and the fresh-clone demo so the console at `/alerts` lights up immediately. See [`packages/prahari-cli`](https://github.com/dramitsinghindia/Prahari/tree/main/packages/prahari-cli) and [`examples/alerts/lateral-movement.json`](https://github.com/dramitsinghindia/Prahari/tree/main/examples/alerts/lateral-movement.json) for the canonical payload. |
+| `POST` | `/alerts/submit` | **Founder-flow direct-write submit** — synthesises an `Alert` row directly from a batch of OCSF events, bypassing Kafka / `services/ingest` / `services/fusion`. Powers `prahari submit` and the fresh-clone demo so the console at `/alerts` lights up immediately. See [`packages/prahari-cli`](https://github.com/dr1320/Prahari/tree/main/packages/prahari-cli) and [`examples/alerts/lateral-movement.json`](https://github.com/dr1320/Prahari/tree/main/examples/alerts/lateral-movement.json) for the canonical payload. |
 | `GET/PATCH/DELETE` | `/alerts/{id}` | Alert detail / update / delete |
 | `POST` | `/alerts/{id}/assign` | Assign to analyst |
 | `GET/POST` | `/rules` | Detection rule catalog |
@@ -460,7 +460,7 @@ the closure figures.
 ### Marketplace
 
 The marketplace surface is backed by the JSON index at
-[`marketplace/index.json`](https://github.com/dramitsinghindia/Prahari/blob/main/marketplace/index.json)
+[`marketplace/index.json`](https://github.com/dr1320/Prahari/blob/main/marketplace/index.json)
 and re-published to the web app at `/marketplace/index.json`.
 
 | Method | Path | Description |
@@ -569,9 +569,9 @@ Response includes `"next_cursor"` when more pages exist.
 
 | Language | Package | Notes |
 |----------|---------|-------|
-| Python | [`packages/sdk-py`](https://github.com/dramitsinghindia/Prahari/tree/main/packages/sdk-py) | Async client built on `httpx` |
-| TypeScript | [`packages/sdk-ts`](https://github.com/dramitsinghindia/Prahari/tree/main/packages/sdk-ts) | Browser + Node, fetch-based |
-| Go | [`packages/sdk-go`](https://github.com/dramitsinghindia/Prahari/tree/main/packages/sdk-go) | Typed models + thin client helpers |
+| Python | [`packages/sdk-py`](https://github.com/dr1320/Prahari/tree/main/packages/sdk-py) | Async client built on `httpx` |
+| TypeScript | [`packages/sdk-ts`](https://github.com/dr1320/Prahari/tree/main/packages/sdk-ts) | Browser + Node, fetch-based |
+| Go | [`packages/sdk-go`](https://github.com/dr1320/Prahari/tree/main/packages/sdk-go) | Typed models + thin client helpers |
 
 In addition, the [Model Context Protocol server](../integrations/mcp)
 (`@prahari/mcp`) exposes 11 of these endpoints as IDE-side tools for

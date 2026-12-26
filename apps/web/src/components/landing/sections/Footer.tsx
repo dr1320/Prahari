@@ -65,11 +65,11 @@ const COLUMNS: ReadonlyArray<LinkColumn> = [
       { label: 'Blog', href: '/blog' },
       {
         label: 'Changelog',
-        href: 'https://github.com/dramitsinghindia/Prahari/blob/main/CHANGELOG.md',
+        href: 'https://github.com/dr1320/Prahari/blob/main/CHANGELOG.md',
       },
       {
         label: 'Roadmap',
-        href: 'https://github.com/dramitsinghindia/Prahari/blob/main/ROADMAP.md',
+        href: 'https://github.com/dr1320/Prahari/blob/main/ROADMAP.md',
       },
     ],
   },
@@ -88,20 +88,20 @@ const COLUMNS: ReadonlyArray<LinkColumn> = [
     links: [
       {
         label: 'License (AGPL-3.0)',
-        href: 'https://github.com/dramitsinghindia/Prahari/blob/main/LICENSE',
+        href: 'https://github.com/dr1320/Prahari/blob/main/LICENSE',
       },
       { label: 'Privacy', href: '/privacy' },
       { label: 'Terms', href: '/terms' },
       {
         label: 'Security policy',
-        href: 'https://github.com/dramitsinghindia/Prahari/blob/main/SECURITY.md',
+        href: 'https://github.com/dr1320/Prahari/blob/main/SECURITY.md',
       },
     ],
   },
   {
     heading: 'GitHub & community',
     links: [
-      { label: 'GitHub repo', href: 'https://github.com/dramitsinghindia/Prahari' },
+      { label: 'GitHub repo', href: 'https://github.com/dr1320/Prahari' },
       // Discussions, not Discord: the old invite answered "Unknown Invite"
       // from Discord's own API (checked 2026-11-22), and SUPPORT.md names
       // GitHub Discussions as the project's community venue. Same rule as
@@ -109,9 +109,9 @@ const COLUMNS: ReadonlyArray<LinkColumn> = [
       // only once a working invite exists.
       {
         label: 'Discussions',
-        href: 'https://github.com/dramitsinghindia/Prahari/discussions',
+        href: 'https://github.com/dr1320/Prahari/discussions',
       },
-      { label: 'Releases', href: 'https://github.com/dramitsinghindia/Prahari/releases' },
+      { label: 'Releases', href: 'https://github.com/dr1320/Prahari/releases' },
     ],
   },
 ];
@@ -155,10 +155,10 @@ const SOCIAL_LINKS: ReadonlyArray<{
   href: string;
   Icon: (props: SVGProps<SVGSVGElement>) => ReactElement;
 }> = [
-  { label: 'GitHub', href: 'https://github.com/dramitsinghindia/Prahari', Icon: GithubMark },
+  { label: 'GitHub', href: 'https://github.com/dr1320/Prahari', Icon: GithubMark },
   {
     label: 'Discussions',
-    href: 'https://github.com/dramitsinghindia/Prahari/discussions',
+    href: 'https://github.com/dr1320/Prahari/discussions',
     Icon: DiscussionsIcon,
   },
 ];

@@ -2,12 +2,12 @@ import { describe, expect, it } from "vitest";
 
 import { isSafeRef } from "./up.js";
 
-const at = (ref: string) => new URL(`https://raw.githubusercontent.com/dramitsinghindia/Prahari/${ref}/f.yml`).pathname;
+const at = (ref: string) => new URL(`https://raw.githubusercontent.com/dr1320/Prahari/${ref}/f.yml`).pathname;
 
 describe("isSafeRef", () => {
   it.each(["main", "v24.5.0", "release/24.5", "feature/a.b_c-d", "0123abc"])("accepts %s", (ref) => {
     expect(isSafeRef(ref)).toBe(true);
-    expect(at(ref)).toBe(`/dramitsinghindia/Prahari/${ref}/f.yml`);
+    expect(at(ref)).toBe(`/dr1320/Prahari/${ref}/f.yml`);
   });
 
   it("refuses a ref that climbs into another repository", () => {

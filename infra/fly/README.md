@@ -25,7 +25,7 @@
 > deploy, the "Smoke checks" section below is the post-deploy verification
 > they ran, and "Bringing this back" is the precondition list they encoded.
 >
-> **The open-source front door is <https://dramitsinghindia.github.io/Prahari/>. The
+> **The open-source front door is <https://dr1320.github.io/Prahari/>. The
 > self-host path is `make up`. Neither involves Fly, and neither depends on
 > anything in this directory.**
 

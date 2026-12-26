@@ -92,4 +92,4 @@ show: attack-surface management (`/easm`) and team analytics
 (`/analytics/team`). Their addresses still open and say so.
 
 The menu, the page titles and the search read one list,
-[`apps/web/src/lib/navigation.ts`](https://github.com/dramitsinghindia/Prahari/blob/main/apps/web/src/lib/navigation.ts).
+[`apps/web/src/lib/navigation.ts`](https://github.com/dr1320/Prahari/blob/main/apps/web/src/lib/navigation.ts).

@@ -1,3 +1,3 @@
-module github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go
+module github.com/dr1320/Prahari/packages/plugin-sdk-go
 
 go 1.26.0

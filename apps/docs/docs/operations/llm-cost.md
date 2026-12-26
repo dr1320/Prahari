@@ -43,7 +43,7 @@ Two consequences worth knowing:
 
 - **The gateway has to be in the deployment for cost to be measurable.** It
   ships in the CORE profile
-  ([ADR-0006](https://github.com/dramitsinghindia/Prahari/blob/main/docs/decisions/0006-llm-gateway-in-core.md)),
+  ([ADR-0006](https://github.com/dr1320/Prahari/blob/main/docs/decisions/0006-llm-gateway-in-core.md)),
   so the default install measures cost.
 - **A model pinned directly at a provider is not measured.** Setting
   `PRAHARI_MODEL_PIN_<ROLE>` to a concrete provider model bypasses the gateway

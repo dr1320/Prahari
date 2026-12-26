@@ -55,7 +55,7 @@ def _repo_root() -> Path:
 ROOT = _repo_root()
 
 #: The canonical repository path, matching the GitHub org and repo casing.
-REPO_PATH = "github.com/dramitsinghindia/Prahari"
+REPO_PATH = "github.com/dr1320/Prahari"
 
 #: Directories whose modules are published for external consumption. A module
 #: under services/ is internal to a deployable image and is not `go get`-able

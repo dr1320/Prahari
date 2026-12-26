@@ -12,7 +12,7 @@ description: >
   Oracle's signing v1 spec).
 author: Prahari Core Team
 tags: [cloud, oci, oracle, audit]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/oci.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/oci.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

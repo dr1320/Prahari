@@ -17,7 +17,7 @@ limited, cannot flake, and runs in well under a second.
 
 Two properties are enforced:
 
-1. A link into this project's own source must use the canonical `dramitsinghindia/Prahari`
+1. A link into this project's own source must use the canonical `dr1320/Prahari`
    coordinates. Any other org is a typo or a leftover from a rename.
 2. The path after `blob/main/` or `tree/main/` must exist in the working tree.
 
@@ -40,7 +40,7 @@ from gate_toolkit import repo_root, self_test_if_requested
 self_test_if_requested(__file__)
 
 REPO_ROOT = repo_root()
-CANONICAL_OWNER = "dramitsinghindia"
+CANONICAL_OWNER = "dr1320"
 CANONICAL_REPO = "Prahari"
 #: The project this repository was imported from.
 UPSTREAM = ("beenuar", "AiSOC")

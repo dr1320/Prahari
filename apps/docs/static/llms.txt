@@ -46,43 +46,43 @@ Key facts a summary should get right:
 
 ## Start here
 
-- [Introduction](https://dramitsinghindia.github.io/Prahari/docs/intro): what Prahari is and the problem it addresses.
-- [Quickstart](https://dramitsinghindia.github.io/Prahari/docs/quickstart): bring up a working stack.
-- [Installation](https://dramitsinghindia.github.io/Prahari/docs/installation): deployment profiles and prerequisites.
-- [Architecture](https://dramitsinghindia.github.io/Prahari/docs/architecture): services, data flow, and the event spine.
-- [Glossary](https://dramitsinghindia.github.io/Prahari/docs/glossary): terms used throughout the documentation.
+- [Introduction](https://dr1320.github.io/Prahari/docs/intro): what Prahari is and the problem it addresses.
+- [Quickstart](https://dr1320.github.io/Prahari/docs/quickstart): bring up a working stack.
+- [Installation](https://dr1320.github.io/Prahari/docs/installation): deployment profiles and prerequisites.
+- [Architecture](https://dr1320.github.io/Prahari/docs/architecture): services, data flow, and the event spine.
+- [Glossary](https://dr1320.github.io/Prahari/docs/glossary): terms used throughout the documentation.
 
 ## Core capabilities
 
-- [Connectors](https://dramitsinghindia.github.io/Prahari/docs/connectors): 102 first-party integrations with per-connector setup guides.
-- [Detections](https://dramitsinghindia.github.io/Prahari/docs/detections/coverage): detection content, authoring modes, and MITRE ATT&CK coverage.
-- [Console](https://dramitsinghindia.github.io/Prahari/docs/console/investigation-rail): the analyst workbench and investigation rail.
-- [Concepts](https://dramitsinghindia.github.io/Prahari/docs/concepts/automation-maturity): the L0–L4 automation maturity model.
-- [Benchmark](https://dramitsinghindia.github.io/Prahari/docs/benchmark): the evaluation harness and what each metric does and does not measure.
-- [Benchmark methodology](https://dramitsinghindia.github.io/Prahari/docs/benchmark-methodology): how the corpus is built and graded.
+- [Connectors](https://dr1320.github.io/Prahari/docs/connectors): 102 first-party integrations with per-connector setup guides.
+- [Detections](https://dr1320.github.io/Prahari/docs/detections/coverage): detection content, authoring modes, and MITRE ATT&CK coverage.
+- [Console](https://dr1320.github.io/Prahari/docs/console/investigation-rail): the analyst workbench and investigation rail.
+- [Concepts](https://dr1320.github.io/Prahari/docs/concepts/automation-maturity): the L0–L4 automation maturity model.
+- [Benchmark](https://dr1320.github.io/Prahari/docs/benchmark): the evaluation harness and what each metric does and does not measure.
+- [Benchmark methodology](https://dr1320.github.io/Prahari/docs/benchmark-methodology): how the corpus is built and graded.
 
 ## Integrating with Prahari
 
-- [MCP server](https://dramitsinghindia.github.io/Prahari/docs/integrations/mcp): connect Claude Desktop, Cursor, Continue.dev or Cody to Prahari. Exposes 24 tools.
-- [API reference](https://dramitsinghindia.github.io/Prahari/docs/api/rest): the REST surface.
-- [Python plugin SDK](https://dramitsinghindia.github.io/Prahari/docs/plugins/python-sdk): build a connector or plugin in Python.
-- [Go plugin SDK](https://dramitsinghindia.github.io/Prahari/docs/plugins/go-sdk): build a connector or plugin in Go.
+- [MCP server](https://dr1320.github.io/Prahari/docs/integrations/mcp): connect Claude Desktop, Cursor, Continue.dev or Cody to Prahari. Exposes 24 tools.
+- [API reference](https://dr1320.github.io/Prahari/docs/api/rest): the REST surface.
+- [Python plugin SDK](https://dr1320.github.io/Prahari/docs/plugins/python-sdk): build a connector or plugin in Python.
+- [Go plugin SDK](https://dr1320.github.io/Prahari/docs/plugins/go-sdk): build a connector or plugin in Go.
 
 ## Operating it
 
-- [Deployment](https://dramitsinghindia.github.io/Prahari/docs/deployment/env-vars): environment variables per service.
-- [Credentials](https://dramitsinghindia.github.io/Prahari/docs/operations/credentials): the credential vault, threat model, and rotation.
-- [Security](https://dramitsinghindia.github.io/Prahari/docs/operations/security): security posture and static analysis.
-- [FAQ](https://dramitsinghindia.github.io/Prahari/docs/operations/faq): common operational questions.
+- [Deployment](https://dr1320.github.io/Prahari/docs/deployment/env-vars): environment variables per service.
+- [Credentials](https://dr1320.github.io/Prahari/docs/operations/credentials): the credential vault, threat model, and rotation.
+- [Security](https://dr1320.github.io/Prahari/docs/operations/security): security posture and static analysis.
+- [FAQ](https://dr1320.github.io/Prahari/docs/operations/faq): common operational questions.
 
 ## Source
 
-- [Repository](https://github.com/dramitsinghindia/Prahari): the monorepo. Issues, discussions, and contribution guides live here.
-- [Contributing](https://dramitsinghindia.github.io/Prahari/docs/contributing/guidelines): how to propose a change.
-- [Full description](https://dramitsinghindia.github.io/Prahari/llms-full.txt): expanded version of this file, including
+- [Repository](https://github.com/dr1320/Prahari): the monorepo. Issues, discussions, and contribution guides live here.
+- [Contributing](https://dr1320.github.io/Prahari/docs/contributing/guidelines): how to propose a change.
+- [Full description](https://dr1320.github.io/Prahari/llms-full.txt): expanded version of this file, including
   the repository layout, naming conventions, which figures are authoritative and
   how to re-derive each one, and the rules a contribution has to follow.
 
 ## Optional
 
-- [Benchmark scoreboard](https://dramitsinghindia.github.io/Prahari/docs/benchmark-scoreboard): published evaluation results.
+- [Benchmark scoreboard](https://dr1320.github.io/Prahari/docs/benchmark-scoreboard): published evaluation results.

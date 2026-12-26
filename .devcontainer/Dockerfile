@@ -2,7 +2,7 @@
 ###############################################################################
 # Prahari devcontainer image.
 #
-# This file is the source of `ghcr.io/dramitsinghindia/prahari-devcontainer:latest`, the
+# This file is the source of `ghcr.io/dr1320/prahari-devcontainer:latest`, the
 # prebuilt image referenced by .devcontainer/devcontainer.json. Building the
 # Codespaces side-cars (docker-in-docker, python, go, github-cli) into a
 # single image instead of resolving them via `features:` on every cold start
@@ -137,6 +137,6 @@ RUN groupadd --system docker 2>/dev/null || true; \
 USER node
 WORKDIR /workspaces/Prahari
 
-LABEL org.opencontainers.image.source="https://github.com/dramitsinghindia/Prahari"
+LABEL org.opencontainers.image.source="https://github.com/dr1320/Prahari"
 LABEL org.opencontainers.image.description="Prebuilt devcontainer for Prahari contributors and Codespaces."
 LABEL org.opencontainers.image.licenses="MIT"

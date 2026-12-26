@@ -8,7 +8,7 @@ description: >
   alerts to a dedicated mailbox. Pairs with the email-forwarded ingest template.
 author: Prahari Core Team
 tags: [email, imap, inbox, universal-capture, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/plugins/email-inbox
+homepage: https://github.com/dr1320/Prahari/tree/main/plugins/email-inbox
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

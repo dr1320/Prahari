@@ -296,7 +296,7 @@
   `Fork the agent, fork the rules, fork the harness. We measure ourselves
   on the same metrics we publish, and we ship the dataset that produced
   them. There is no private fork.`
-- **Repo card label:** `github.com/dramitsinghindia/Prahari`
+- **Repo card label:** `github.com/dr1320/Prahari`
 - **Repo card body:** `★ {star count} · AGPL-3.0 · TypeScript / Python / Go`
 - **Primary CTA:** `Star on GitHub`
 - **Secondary CTA:** `Read CONTRIBUTING.md`
@@ -304,7 +304,7 @@
   three commands:`
 - **Code snippet:**
   ```bash
-  git clone https://github.com/dramitsinghindia/Prahari.git
+  git clone https://github.com/dr1320/Prahari.git
   cd Prahari
   pnpm prahari:demo
   ```

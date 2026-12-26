@@ -177,7 +177,7 @@ services:
   # ─── Application Services (prebuilt from GHCR) ──────────────────────────────
 
   api:
-    image: ghcr.io/dramitsinghindia/prahari-core-api:${PRAHARI_TAG:-latest}
+    image: ghcr.io/dr1320/prahari-core-api:${PRAHARI_TAG:-latest}
     # Local build context for `pnpm prahari:demo --rebuild`. Without this the
     # `--build` flag is a no-op because compose has nothing to build from.
     # When pulling prebuilt images this block is ignored. Paths are relative
@@ -239,7 +239,7 @@ services:
       start_period: 30s
 
   agents:
-    image: ghcr.io/dramitsinghindia/prahari-agents:${PRAHARI_TAG:-latest}
+    image: ghcr.io/dr1320/prahari-agents:${PRAHARI_TAG:-latest}
     build:
       context: ../../services/agents
     container_name: prahari-demo-agents
@@ -275,7 +275,7 @@ services:
     restart: unless-stopped
 
   realtime:
-    image: ghcr.io/dramitsinghindia/prahari-realtime:${PRAHARI_TAG:-latest}
+    image: ghcr.io/dr1320/prahari-realtime:${PRAHARI_TAG:-latest}
     build:
       context: ../../services/realtime
     container_name: prahari-demo-realtime
@@ -306,7 +306,7 @@ services:
   # reading /v1/cases — that's how we get a deterministic INC-RT-001 in the
   # API on first browser load.
   seed:
-    image: ghcr.io/dramitsinghindia/prahari-core-api:${PRAHARI_TAG:-latest}
+    image: ghcr.io/dr1320/prahari-core-api:${PRAHARI_TAG:-latest}
     build:
       context: ../../services/api
     container_name: prahari-demo-seed
@@ -332,7 +332,7 @@ services:
     # pulling it here would give a demo stack with no banner, no auto-login and
     # a visitor bounced to /login on first navigation. The two tags are built
     # from the same commit by publish-images.yml.
-    image: ghcr.io/dramitsinghindia/prahari-web:${PRAHARI_TAG:-demo}
+    image: ghcr.io/dr1320/prahari-web:${PRAHARI_TAG:-demo}
     # Build context for `pnpm prahari:demo --rebuild`. The Dockerfile bakes the
     # frontend bundle with empty NEXT_PUBLIC_* defaults so every fetch is a
     # same-origin relative path (`/api/v1/...`, `/ws/...`). Next.js then
@@ -356,7 +356,7 @@ services:
         # false → no banner, no auto-login, visitor gets bounced to /login on
         # first navigation. Mirrors the prod hosted defaults in
         # apps/web/Dockerfile so `pnpm prahari:demo --rebuild` produces an image
-        # behaviourally identical to the published ghcr.io/dramitsinghindia/prahari-web
+        # behaviourally identical to the published ghcr.io/dr1320/prahari-web
         # image used by the no-flag default flow.
         NEXT_PUBLIC_DEMO_MODE: "true"
         NEXT_PUBLIC_DEMO_DEEPLINK: "/cases/INC-RT-001?tab=ledger"
@@ -418,7 +418,7 @@ services:
 
   threatintel:
     profiles: ["visuals"]
-    image: ghcr.io/dramitsinghindia/prahari-threatintel:${PRAHARI_TAG:-latest}
+    image: ghcr.io/dr1320/prahari-threatintel:${PRAHARI_TAG:-latest}
     build:
       context: ../../services/threatintel
     container_name: prahari-demo-threatintel

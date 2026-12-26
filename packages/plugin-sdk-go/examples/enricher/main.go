@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go/prahari"
+	"github.com/dr1320/Prahari/packages/plugin-sdk-go/prahari"
 )
 
 // IPReputationEnricher checks a fictional reputation API.

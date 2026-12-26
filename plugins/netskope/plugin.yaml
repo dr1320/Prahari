@@ -9,7 +9,7 @@ description: >
   floored at high so they can't be under-rated. Auth is a Netskope API v2 token.
 author: Prahari Core Team
 tags: [network, sase, swg, netskope, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/netskope.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/netskope.py
 license: AGPL-3.0-only
 min_prahari_version: "7.0.0"
 config_schema:

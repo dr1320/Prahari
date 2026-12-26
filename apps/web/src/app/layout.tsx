@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   description:
     'Prahari is a self-hosted AI-powered Security Operations Center (SOC). Real-time threat detection, alert fusion, purple-team exercises, MITRE ATT&CK-aware autonomous investigation, and detection-as-code — AGPL-3.0-licensed and community-driven.',
   keywords: [...DISCOVERY_KEYWORDS],
-  authors: [{ name: 'Prahari', url: 'https://github.com/dramitsinghindia/Prahari' }],
+  authors: [{ name: 'Prahari', url: 'https://github.com/dr1320/Prahari' }],
   creator: 'Prahari',
   publisher: 'Prahari',
   category: 'cybersecurity',
@@ -88,11 +88,11 @@ const jsonLd = {
       logo: `${siteUrl}/favicon.svg`,
       description:
         'Community-driven, AGPL-3.0-licensed AI security operations platform with a public demo and self-host path.',
-      sameAs: ['https://github.com/dramitsinghindia/Prahari'],
+      sameAs: ['https://github.com/dr1320/Prahari'],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'technical support',
-        url: 'https://github.com/dramitsinghindia/Prahari/issues',
+        url: 'https://github.com/dr1320/Prahari/issues',
       },
     },
     {
@@ -110,9 +110,9 @@ const jsonLd = {
         description: 'Self-hosted',
       },
       url: siteUrl,
-      downloadUrl: 'https://github.com/dramitsinghindia/Prahari',
+      downloadUrl: 'https://github.com/dr1320/Prahari',
       installUrl: docs('quickstart'),
-      releaseNotes: 'https://github.com/dramitsinghindia/Prahari/releases',
+      releaseNotes: 'https://github.com/dr1320/Prahari/releases',
       featureList: [
         `Click-and-connect ${CONNECTOR_COUNT} security sources (EDR, SIEM, cloud, IAM, SaaS) with encrypted credential vault`,
         'Real-time threat detection and alert fusion',

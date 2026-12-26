@@ -41,7 +41,7 @@ pnpm prahari:demo
 ```
 
 Behind the scenes this runs `docker compose -f infra/compose/docker-compose.demo.yml up -d`
-against `ghcr.io/dramitsinghindia/prahari-*` images (with `pull_policy: missing`, so
+against `ghcr.io/dr1320/prahari-*` images (with `pull_policy: missing`, so
 re-runs don't re-pull). Stop it with:
 
 ```bash
@@ -189,7 +189,7 @@ Put a TLS-terminating reverse proxy in front: the console and ingest bind to
 loopback unless you set `PRAHARI_BIND_ADDR` deliberately.
 
 Before going live, walk through the
-[Hardening Runbook](https://github.com/dramitsinghindia/Prahari/blob/main/docs/runbooks/HARDENING.md)
+[Hardening Runbook](https://github.com/dr1320/Prahari/blob/main/docs/runbooks/HARDENING.md)
 — TLS termination, secret rotation, network policies, audit log forwarding,
 and tenant-scoped backups are not things a compose file can do for you.
 See [Environment Variables](./env-vars) for the full reference.
@@ -207,21 +207,21 @@ docker compose build agents
 For releases, prebuilt and signed images are published to GHCR:
 
 ```
-ghcr.io/dramitsinghindia/prahari-core-api:<version>
-ghcr.io/dramitsinghindia/prahari-agents:<version>
-ghcr.io/dramitsinghindia/prahari-actions:<version>
-ghcr.io/dramitsinghindia/prahari-fusion:<version>
-ghcr.io/dramitsinghindia/prahari-threatintel:<version>
-ghcr.io/dramitsinghindia/prahari-ueba:<version>
-ghcr.io/dramitsinghindia/prahari-honeytokens:<version>
-ghcr.io/dramitsinghindia/prahari-purple-team:<version>
-ghcr.io/dramitsinghindia/prahari-connectors:<version>
-ghcr.io/dramitsinghindia/prahari-osquery-tls:<version>
-ghcr.io/dramitsinghindia/prahari-slack-bot:<version>
-ghcr.io/dramitsinghindia/prahari-realtime:<version>
-ghcr.io/dramitsinghindia/prahari-ingest:<version>
-ghcr.io/dramitsinghindia/prahari-enrichment:<version>
-ghcr.io/dramitsinghindia/prahari-web:<version>
+ghcr.io/dr1320/prahari-core-api:<version>
+ghcr.io/dr1320/prahari-agents:<version>
+ghcr.io/dr1320/prahari-actions:<version>
+ghcr.io/dr1320/prahari-fusion:<version>
+ghcr.io/dr1320/prahari-threatintel:<version>
+ghcr.io/dr1320/prahari-ueba:<version>
+ghcr.io/dr1320/prahari-honeytokens:<version>
+ghcr.io/dr1320/prahari-purple-team:<version>
+ghcr.io/dr1320/prahari-connectors:<version>
+ghcr.io/dr1320/prahari-osquery-tls:<version>
+ghcr.io/dr1320/prahari-slack-bot:<version>
+ghcr.io/dr1320/prahari-realtime:<version>
+ghcr.io/dr1320/prahari-ingest:<version>
+ghcr.io/dr1320/prahari-enrichment:<version>
+ghcr.io/dr1320/prahari-web:<version>
 ```
 
 ### Image tags
@@ -246,7 +246,7 @@ so once it is local there is nothing to fetch — and wrong for `latest`, which
 moves each time images are published. Until this was wired, `git pull && make up` ran
 brand-new compose configuration against whatever images the machine already
 had, and nothing in the output said so: a stack whose images were pulled at
-08:14 UTC stayed on them while `ghcr.io/dramitsinghindia/prahari-web:latest` had been
+08:14 UTC stayed on them while `ghcr.io/dr1320/prahari-web:latest` had been
 republished at 15:29 UTC, seven commits later.
 
 What that means in practice:
@@ -265,7 +265,7 @@ What that means in practice:
 To see what is actually running:
 
 ```bash
-docker image inspect ghcr.io/dramitsinghindia/prahari-web:latest \
+docker image inspect ghcr.io/dr1320/prahari-web:latest \
   --format '{{index .Config.Labels "org.opencontainers.image.revision"}}'
 ```
 
@@ -291,10 +291,14 @@ release artifact before deploying it into a sensitive environment:
 
 ```bash
 cosign verify \
-  --certificate-identity-regexp '^https://github.com/dramitsinghindia/Prahari' \
+  --certificate-identity-regexp '^https://github.com/dr1320/Prahari' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/dramitsinghindia/prahari-core-api:<version>
+  ghcr.io/dr1320/prahari-core-api:<version>
 ```
+
+Images up to v25.2.0 were signed before this GitHub account was renamed. For
+those, use `github.com/dramitsinghindia/Prahari` as the identity. Do not accept
+that name on anything newer: it no longer belongs to this project.
 
 The certificate identity is bound to this repository's workflow, so a
 successful verification proves the image was produced by the official
@@ -356,8 +360,8 @@ docker compose logs -f ingest-worker
 ## Reference
 
 The canonical service inventory is in
-[`docker-compose.yml`](https://github.com/dramitsinghindia/Prahari/blob/main/docker-compose.yml).
+[`docker-compose.yml`](https://github.com/dr1320/Prahari/blob/main/docker-compose.yml).
 The deeper architectural picture — what each service owns, how the data plane
 fits together, and where ITSM / Slack / osquery bolt in — lives in
 [Architecture](../architecture) and the
-[System Design doc](https://github.com/dramitsinghindia/Prahari/blob/main/docs/architecture/SYSTEM_DESIGN.md).
+[System Design doc](https://github.com/dr1320/Prahari/blob/main/docs/architecture/SYSTEM_DESIGN.md).

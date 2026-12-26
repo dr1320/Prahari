@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/graph"
+	"github.com/dr1320/Prahari/services/ingest/internal/graph"
 )
 
 // fakeSource is a deterministic EnvelopeSource backed by a buffered

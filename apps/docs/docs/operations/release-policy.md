@@ -67,7 +67,7 @@ python3 scripts/check_release_policy.py --tag v12.0.0
 
 ### Container images
 
-Every release publishes `ghcr.io/dramitsinghindia/prahari-<service>:vX.Y.Z`, and moves
+Every release publishes `ghcr.io/dr1320/prahari-<service>:vX.Y.Z`, and moves
 two channel tags.
 
 | Tag | Moves | Use it when |
@@ -102,8 +102,8 @@ the tag they pull by default is the defect this arrangement exists to prevent.
 The chart is published to an OCI registry on every release:
 
 ```bash
-helm show chart oci://ghcr.io/dramitsinghindia/charts/prahari --version '7.x'
-helm install prahari oci://ghcr.io/dramitsinghindia/charts/prahari --version <chart-version> -n prahari --create-namespace
+helm show chart oci://ghcr.io/dr1320/charts/prahari --version '7.x'
+helm install prahari oci://ghcr.io/dr1320/charts/prahari --version <chart-version> -n prahari --create-namespace
 ```
 
 :::caution `--version stable` does not work, and never did
@@ -227,9 +227,9 @@ carries the version its tag names.
 |---|---|
 | 16 service images, `linux/amd64` + `linux/arm64` | Every release |
 | Cosign signatures and SBOM attestations | Every release |
-| Helm chart, to `oci://ghcr.io/dramitsinghindia/charts/prahari` | Every release |
+| Helm chart, to `oci://ghcr.io/dr1320/charts/prahari` | Every release |
 | Source tarball and SPDX SBOM on the GitHub Release | Every release |
-| npm and PyPI packages | Built and validated every release; **uploaded only once the registries are configured**. See [`docs/operations/publishing.md`](https://github.com/dramitsinghindia/Prahari/blob/main/docs/operations/publishing.md) |
+| npm and PyPI packages | Built and validated every release; **uploaded only once the registries are configured**. See [`docs/operations/publishing.md`](https://github.com/dr1320/Prahari/blob/main/docs/operations/publishing.md) |
 
 ## Upgrading
 

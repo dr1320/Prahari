@@ -176,7 +176,7 @@ machine's. Docker Desktop → Settings → Resources is where you raise it, and
 ### Install
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari
 make up
 ```
@@ -281,7 +281,7 @@ Event volume drives the lake more than anything else. A deployment taking
 ### Install
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari
 make up-full
 ```
@@ -1252,7 +1252,7 @@ Stated plainly, because a guide that only lists strengths is a brochure.
 
 | You want | Read |
 |---|---|
-| The full documentation portal | `https://dramitsinghindia.github.io/Prahari/` |
+| The full documentation portal | `https://dr1320.github.io/Prahari/` |
 | The API specification | `docs/openapi.yaml` |
 | What changed and when | `CHANGELOG.md` |
 | What is gated and by which job | `docs/audit/CLAIM_TO_GATE_MATRIX.md` |

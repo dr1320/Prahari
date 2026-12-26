@@ -248,7 +248,7 @@ export function Sidebar() {
           </span>
           <span>·</span>
           <a
-            href="https://github.com/dramitsinghindia/Prahari"
+            href="https://github.com/dr1320/Prahari"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-fg-muted transition-colors"

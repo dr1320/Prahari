@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go/prahari"
+	"github.com/dr1320/Prahari/packages/plugin-sdk-go/prahari"
 )
 
 const apiBase = "https://api.notion.com/v1"

@@ -4,7 +4,7 @@ import (
 	"context"
 	"log"
 
-	"github.com/dramitsinghindia/Prahari/osquery-extensions/internal/prahariapi"
+	"github.com/dr1320/Prahari/osquery-extensions/internal/prahariapi"
 	"github.com/osquery/osquery-go/plugin/table"
 )
 

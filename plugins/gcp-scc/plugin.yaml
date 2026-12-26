@@ -11,7 +11,7 @@ description: >
   organization.
 author: Prahari Core Team
 tags: [cloud, gcp, google, scc, posture, vuln, findings]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/gcp_scc.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/gcp_scc.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

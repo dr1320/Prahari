@@ -37,7 +37,7 @@ Date 2026-10-11, `arm64`.
 
 | Measure | Value | How |
 |---|---|---|
-| Image on disk | **145.4 MB** | `docker image inspect ghcr.io/dramitsinghindia/prahari-ueba:latest` |
+| Image on disk | **145.4 MB** | `docker image inspect ghcr.io/dr1320/prahari-ueba:latest` |
 | Resident at import | **63.3 MiB** | container running `import app.main`, then `docker stats --no-stream` |
 
 The resident figure is a **floor, not an idle cost**. It is the footprint of

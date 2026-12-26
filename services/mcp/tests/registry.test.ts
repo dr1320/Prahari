@@ -64,7 +64,7 @@ describe("server.json — registry manifest", () => {
   it("points at this package's subfolder in the monorepo", () => {
     const repository = manifest.repository as Record<string, string>;
     expect(repository.source).toBe("github");
-    expect(repository.url).toBe("https://github.com/dramitsinghindia/Prahari");
+    expect(repository.url).toBe("https://github.com/dr1320/Prahari");
     expect(repository.subfolder).toBe("services/mcp");
   });
 

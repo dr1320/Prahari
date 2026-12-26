@@ -13,7 +13,7 @@ description: >
   nothing here changes a device or a BCD.
 author: Prahari Core Team
 tags: [edr, xdr, endpoint, withsecure, withsecure-elements, broad-context-detections]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/withsecure_elements.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/withsecure_elements.py
 license: AGPL-3.0-only
 # The first release that contains this connector. The next release's PR
 # confirms or corrects this value, the same way it does for eset_protect.

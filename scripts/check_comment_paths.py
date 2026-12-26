@@ -612,7 +612,7 @@ def self_test() -> int:
         ("an MCP method name", ref("services/mcp/src/server.ts", "tools/call")),
         ("a Splunk REST route", ref("services/connectors/x.py", "services/search/jobs")),
         ("a Go import path", ref("services/ingest/main.go", "github.com/segmentio/kafka-go")),
-        ("a container image", ref("infra/x.yaml", "ghcr.io/dramitsinghindia/prahari-devcontainer")),
+        ("a container image", ref("infra/x.yaml", "ghcr.io/dr1320/prahari-devcontainer")),
         ("a glob", ref("scripts/x.py", "services/**/*.py")),
         ("a templated path", ref("scripts/x.py", "services/${SERVICE}/app.py")),
         ("an attribute reference wearing a slash", ref("x.py", "services/api/app/core/config.is_dev_env")),
@@ -669,7 +669,7 @@ def self_test() -> int:
     checks.append(
         (
             "a URL is recognised by its prefix, not by the token",
-            bool(URL_PREFIX_RE.search("see https://github.com/dramitsinghindia/Prahari/blob/main/")) and not URL_PREFIX_RE.search("see "),
+            bool(URL_PREFIX_RE.search("see https://github.com/dr1320/Prahari/blob/main/")) and not URL_PREFIX_RE.search("see "),
         )
     )
 

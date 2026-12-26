@@ -76,7 +76,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gate_toolkit import repo_root
 
 API_ROOT = "https://api.github.com"
-DEFAULT_REPO = "dramitsinghindia/Prahari"
+DEFAULT_REPO = "dr1320/Prahari"
 DEFAULT_REF = "refs/heads/main"
 WORKFLOW_REL = Path(".github/workflows/codeql.yml")
 

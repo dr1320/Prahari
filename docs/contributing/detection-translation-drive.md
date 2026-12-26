@@ -113,4 +113,4 @@ fine for that to be your whole contribution.
 
 - Add a negative fixture to an existing native rule that has only a positive one.
 - Fix a false positive someone has already reported against a firing rule.
-- Pick up an issue labelled [good first issue](https://github.com/dramitsinghindia/Prahari/issues?q=is%3Aopen+label%3A%22good+first+issue%22).
+- Pick up an issue labelled [good first issue](https://github.com/dr1320/Prahari/issues?q=is%3Aopen+label%3A%22good+first+issue%22).

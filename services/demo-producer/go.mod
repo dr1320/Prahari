@@ -1,3 +1,3 @@
-module github.com/dramitsinghindia/Prahari/services/demo-producer
+module github.com/dr1320/Prahari/services/demo-producer
 
 go 1.26.0

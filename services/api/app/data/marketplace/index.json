@@ -1,7 +1,7 @@
 {
   "$schema": "https://example.com/schemas/marketplace/v1.json",
   "version": "1.0.0",
-  "generated": "2026-12-26T12:28:31Z",
+  "generated": "2026-12-26T18:12:12Z",
   "categories": [
     {
       "id": "playbooks",
@@ -253688,7 +253688,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/abnormal_security.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/abnormal_security.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -253696,7 +253696,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/abnormal_security/plugin.yaml",
-      "sha256": "87952f3b969bb5ca8b3d54711447990f90a28178d510fb6175b26796b004a4b5"
+      "sha256": "56e1abae4f857f854554f0f5f8d5e494f3a4bbcf78baac8774e4b10882c56aad"
     },
     {
       "id": "ai-gateway",
@@ -253717,7 +253717,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/ai_gateway.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/ai_gateway.py",
       "min_prahari_version": "8.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -253725,7 +253725,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/ai-gateway/plugin.yaml",
-      "sha256": "0fac90e8b827eb4dda5515a760d723f2bc177e358285834538bc1510efe44dc1"
+      "sha256": "6c8a77ea94ca1835af59d2af344a37d76261ab2d129d88d8d817f9080660d377"
     },
     {
       "id": "auditd",
@@ -253762,7 +253762,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/auth0.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/auth0.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -253770,7 +253770,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/auth0/plugin.yaml",
-      "sha256": "dd79f27ec128ed22de0c13cfa29e7fb36e8c722bcaf553976cf959d901d5db7e"
+      "sha256": "d355fafdbf283c231664e13af05438cac1a5a243f37fd01c050d431ef8adc01e"
     },
     {
       "id": "aws-cloudtrail",
@@ -253810,7 +253810,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/aws_cloudtrail_s3.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/aws_cloudtrail_s3.py",
       "min_prahari_version": "17.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -253818,7 +253818,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/aws-cloudtrail-s3/plugin.yaml",
-      "sha256": "57b779a7f1b7afb74e7f5e3d00925bb6e0032e29dc2784db952884e9e926a48a"
+      "sha256": "420eb6af39d7f67e1e7352e5fd64c11e80f184defa2216e39ca73e0e2ed40235"
     },
     {
       "id": "aws-guardduty",
@@ -253836,7 +253836,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/aws_guardduty.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/aws_guardduty.py",
       "min_prahari_version": "7.1.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -253844,7 +253844,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/aws-guardduty/plugin.yaml",
-      "sha256": "3663c12a1779d7568df30da74039d6effc3c9a0bb5ea0b76d9544719dd0b8caa"
+      "sha256": "6361d2bbabfa9abf802ebf9fb33859ef0dae6b9b19a6b80ed4aa4c603dfea12f"
     },
     {
       "id": "aws-vpc-flow",
@@ -253883,7 +253883,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/azure_activity.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/azure_activity.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -253891,7 +253891,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/azure-activity/plugin.yaml",
-      "sha256": "7dedc52ac1110161266e495d539c372ffeb6bbac1bb240540bc49cdc5dab4b30"
+      "sha256": "1b16255811f0202f8a39a0985d8a6d6e8b118a31d88e67aa4482c2600e913ec7"
     },
     {
       "id": "azure-defender",
@@ -253910,7 +253910,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/azure_defender.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/azure_defender.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -253918,7 +253918,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/azure-defender/plugin.yaml",
-      "sha256": "503cdff3aed84d3bac25ebd82b32ba4af9d25ffd1e152dbeb7fbae4c8e4b4244"
+      "sha256": "2fe8b689e8348feb5c4fce49c2dd25535381114a1abd6ff8ac3b358a07da4631"
     },
     {
       "id": "azure-entra",
@@ -253937,7 +253937,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/azure_entra.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/azure_entra.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -253945,7 +253945,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/azure-entra/plugin.yaml",
-      "sha256": "78b9aad090acbbdc752331eb9645e396493f98c2ec10992eca3fba582183e3af"
+      "sha256": "228f8046c1ea7493b58d42ab42fa5ef2991d7baca9e6d8ff671d2e6af5ab196c"
     },
     {
       "id": "azure-event-hubs",
@@ -253964,7 +253964,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/azure_event_hubs.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/azure_event_hubs.py",
       "min_prahari_version": "17.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -253972,7 +253972,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/azure-event-hubs/plugin.yaml",
-      "sha256": "118a29483a1dcb413df41fd81532a489e73d7701c88c94b6154b4ffad6fe09f5"
+      "sha256": "3da2adf3aa1bae384fd2ebdc43e63b2be901128308e5806a5d2835ebf2519e4d"
     },
     {
       "id": "bamboohr",
@@ -253990,7 +253990,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/bamboohr.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/bamboohr.py",
       "min_prahari_version": "21.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -253998,7 +253998,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/bamboohr/plugin.yaml",
-      "sha256": "9135033f4e73aa08c1a06776d2c4c18889b35f745004c70cff9c81d175176b8f"
+      "sha256": "748c20b15be3ab16e1ea1e8c852bd862daeac0945d96b1c04fac59039dad1dbc"
     },
     {
       "id": "box",
@@ -254015,7 +254015,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/box.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/box.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254023,7 +254023,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/box/plugin.yaml",
-      "sha256": "2fd089f6011aa8dbf921034586387f9c4df7469fff396b5450bc5d2ff3f4123a"
+      "sha256": "3a7a06a0d5559db2ebcf2b23f919bcea27266dc32250bf8cf9b81e593cdead89"
     },
     {
       "id": "carbon-black",
@@ -254040,7 +254040,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/carbon_black.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/carbon_black.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254048,7 +254048,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/carbon-black/plugin.yaml",
-      "sha256": "e643c881911af1ac5fec016f361d3b1202aa6881ac52245b92b8848cca6575eb"
+      "sha256": "a475a765d3555320196a2b5e91b1db902a219d1011422c11f4b8be9dfc187724"
     },
     {
       "id": "chronicle",
@@ -254065,7 +254065,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/chronicle.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/chronicle.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254073,7 +254073,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/chronicle/plugin.yaml",
-      "sha256": "6692424d0bd81086aa8021e7caa94a3396c2154b0dd83de5c56b0756fdc4040a"
+      "sha256": "1200295393dc887f075e099766ab9b93d85fddfd153a36a491185e68102a88b7"
     },
     {
       "id": "cisco-secure-endpoint",
@@ -254092,7 +254092,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/cisco_secure_endpoint.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/cisco_secure_endpoint.py",
       "min_prahari_version": "23.3.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254100,7 +254100,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/cisco-secure-endpoint/plugin.yaml",
-      "sha256": "076cc3dfa857a9476d0500401fcd01e68a12a99f476d00adde5f00de53fdf820"
+      "sha256": "3850ae4835dbd51a731b758f882514dbf1f8acd26d277a1144817bdf45f9b982"
     },
     {
       "id": "cisco-umbrella",
@@ -254117,7 +254117,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/cisco_umbrella.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/cisco_umbrella.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254125,7 +254125,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/cisco-umbrella/plugin.yaml",
-      "sha256": "0b4d938fac09355909edf19c19a46f79ccb840649f72cc41c9f9706d87ea6dce"
+      "sha256": "a6cc1a3a4dbfc9f0f93bfe1890334552440dba78f8ce96edabcdc01451d4d894"
     },
     {
       "id": "cisco_meraki",
@@ -254146,7 +254146,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/cisco_meraki.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/cisco_meraki.py",
       "min_prahari_version": "23.8.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254154,7 +254154,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/cisco-meraki/plugin.yaml",
-      "sha256": "ce554fd3e4c548b50db540427651a7951320b0bbaf703e6ae77b5cc03af30e60"
+      "sha256": "e445ab417a21e4ec100d23b1efef31fdf927445a0655f95c3eb5ec707eff752d"
     },
     {
       "id": "cloudflare",
@@ -254173,7 +254173,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/cloudflare.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/cloudflare.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254181,7 +254181,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/cloudflare/plugin.yaml",
-      "sha256": "960a9a152891911fc92bf9d1c9d1c2a0c4795cf8e44d492a9206c4fd654a5c16"
+      "sha256": "5da70ddeb694e77150ac6d13decb6d2be3a8987d3da28b91576e4bba4e1ab4df"
     },
     {
       "id": "cloudflare-waf",
@@ -254199,7 +254199,7 @@
       ],
       "plugin_type": "action",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/cloudflare-waf",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/cloudflare-waf",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -254210,7 +254210,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/cloudflare-waf/plugin.yaml",
-      "sha256": "63d240d898fd0f878b49baa4a6688c138f528b2d591ca44971a58a96defd57dc"
+      "sha256": "e6a23a67fe3695ee6629671900386eb6525de090b031a41048966ab50a88ff6a"
     },
     {
       "id": "cloudflare-zt",
@@ -254229,7 +254229,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/cloudflare_zt.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/cloudflare_zt.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254237,7 +254237,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/cloudflare-zt/plugin.yaml",
-      "sha256": "4bcc6f40a2db346f57e8f20c505085a2739865fb7a20316efd87bea400c10f24"
+      "sha256": "4732e42497c7d19b26d16219d6bce37d657fccb9f8892f78f96dfc0b92d19c62"
     },
     {
       "id": "confluence_audit",
@@ -254256,7 +254256,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/confluence_audit.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/confluence_audit.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254264,7 +254264,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/confluence-audit/plugin.yaml",
-      "sha256": "db0add99e50491d32e1ff4b74f7650b5c7868ef72acd24b67e956d892c7985ba"
+      "sha256": "826f421dd1a7c26d323f75ad9b1561169a34549b3164b1eb6773a2fdb896b331"
     },
     {
       "id": "cortex-xsiam",
@@ -254281,7 +254281,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/cortex_xsiam.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/cortex_xsiam.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254289,7 +254289,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/cortex-xsiam/plugin.yaml",
-      "sha256": "a74009a240cec96149003ce862132eb62939b5ea4d413d22b724a6b109816123"
+      "sha256": "f11756b152b5620f4892f8b9598637b6acde41f66b0759df5755d4607c35bf0f"
     },
     {
       "id": "crowdsec",
@@ -254306,7 +254306,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/crowdsec.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/crowdsec.py",
       "min_prahari_version": "25.1.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254314,7 +254314,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/crowdsec/plugin.yaml",
-      "sha256": "f3823271876f2253fbdd13e11b5494120c6a35d78001686177282c032ba06618"
+      "sha256": "a8cf61a1644de0704634a6e2573e1bbbcfbf6273a91c597f22c6658c0df14f51"
     },
     {
       "id": "datadog",
@@ -254332,7 +254332,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/datadog.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/datadog.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254340,7 +254340,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/datadog/plugin.yaml",
-      "sha256": "e707ac12e0300d3c09421cbf0beb75790b83fe2871759356b69a617f0e57b1cb"
+      "sha256": "eaaf28f604d0473f193f73639255f899c8b54e76bc594d7dd68d84d3988a4205"
     },
     {
       "id": "datadog-cloud-siem",
@@ -254356,7 +254356,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/datadog_cloud_siem.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/datadog_cloud_siem.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254364,7 +254364,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/datadog-cloud-siem/plugin.yaml",
-      "sha256": "d13fe630ccec6a0530b2a7f82af2279e10da8652b411c3aa575801bb7eb76861"
+      "sha256": "b749bc22a73dd160c5181dbc9032bac77eeea0f2b415af98baf951bea2b7164e"
     },
     {
       "id": "datadog-incidents",
@@ -254382,7 +254382,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/datadog-incidents",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/datadog-incidents",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -254393,7 +254393,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/datadog-incidents/plugin.yaml",
-      "sha256": "a87da5aefd84f2aa6415d3c484c7b0c0db0ae7d249566a440776233c2d14f640"
+      "sha256": "d4eead6f930da01f3766f3f7762271bfc6753df862a4a391f77bd992e081c5bf"
     },
     {
       "id": "defsiem",
@@ -254411,7 +254411,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/defsiem.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/defsiem.py",
       "min_prahari_version": "25.1.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254419,7 +254419,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/defsiem/plugin.yaml",
-      "sha256": "d93a6b1e6d157fb64a8b16e9392c9cdabe48e32355ce6959fc1486a8fe932328"
+      "sha256": "b2a9eb0e332a147a028a5894b398ba8ee8f2b632f1ccdbbd492753b08850c934"
     },
     {
       "id": "devo",
@@ -254435,7 +254435,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/devo.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/devo.py",
       "min_prahari_version": "7.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254443,7 +254443,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/devo/plugin.yaml",
-      "sha256": "8c2f2842775c23ebfe96b37588021b5c4f84f9c58f639afd51876b13d55a872e"
+      "sha256": "d64822b3e3bc7435d7242c1bd866ce1dd0fee63b1b575bffa5141c25961c63ce"
     },
     {
       "id": "dropbox",
@@ -254460,7 +254460,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/dropbox.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/dropbox.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254468,7 +254468,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/dropbox/plugin.yaml",
-      "sha256": "2e5d11fceee2488d5fbeea393b151458ecde0f89f3fe067651e10293eb916ef9"
+      "sha256": "b7501981dc021fe2409d72b5e01c12ea75fad00413691e58ce42f20fef63e676"
     },
     {
       "id": "email-inbox",
@@ -254486,7 +254486,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/email-inbox",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/email-inbox",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254494,7 +254494,7 @@
       "source": "core",
       "tier": "beta",
       "path": "plugins/email-inbox/plugin.yaml",
-      "sha256": "9926a4ec6a1a73797075ea75109bf10d718076b71fca8f52a36d7c633c421225"
+      "sha256": "d4f80f72edb9bbc2c38e06b1384900ef4e05b81280bde5fde004f87fd0a4c0c5"
     },
     {
       "id": "eset_protect",
@@ -254512,7 +254512,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/eset_protect.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/eset_protect.py",
       "min_prahari_version": "23.5.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254520,7 +254520,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/eset-protect/plugin.yaml",
-      "sha256": "767cd3c43de15f701bd34f2bb9c993be7ef376e919fc9570ee76badbe3b93dbc"
+      "sha256": "8b7324bfd3312f95deb46f8ea689fea2ecc92a3225256f1f970af4f7f4b60602"
     },
     {
       "id": "exabeam",
@@ -254537,7 +254537,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/exabeam.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/exabeam.py",
       "min_prahari_version": "7.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254545,7 +254545,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/exabeam/plugin.yaml",
-      "sha256": "aad5e1cf02f6a8b13a035028fbf4c4a467222e7055a8e9657976a10c791776df"
+      "sha256": "6e72f855b6bc8fc67a23d6d61265e466ce922133c7d49a19ed012b16581afb90"
     },
     {
       "id": "extrahop",
@@ -254563,7 +254563,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/extrahop.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/extrahop.py",
       "min_prahari_version": "21.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254571,7 +254571,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/extrahop/plugin.yaml",
-      "sha256": "12542e13accbcf962317902fd930af76b56e662cf3d546dfe146d972152f8a14"
+      "sha256": "50794f2e2ce4710b29fcd1a55ac56b25ad1d0f4f3342bc7c6b06f2f910a7f1f4"
     },
     {
       "id": "falco",
@@ -254590,7 +254590,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/falco.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/falco.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254598,7 +254598,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/falco/plugin.yaml",
-      "sha256": "250dcf3fcd78e30a1dc26a16b70eb1e3bc0dbb1015e2b88697cce5f20ab39969"
+      "sha256": "eafae980bd3f404f48b8467970cd0002a4c73bbeae65d1d474cfca1d726eedea"
     },
     {
       "id": "fleetdm",
@@ -254616,7 +254616,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/fleetdm.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/fleetdm.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254624,7 +254624,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/fleetdm/plugin.yaml",
-      "sha256": "7f8dcda86e18f0ac7b57c83fd2de4577596ab2a64a985f5fd93832d861c226f6"
+      "sha256": "d1066336a02c23e8b0076856227c6276dbc42fb677200fe450237a578dc923db"
     },
     {
       "id": "gcp-cloud-audit",
@@ -254643,7 +254643,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/gcp_cloud_audit.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/gcp_cloud_audit.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254651,7 +254651,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/gcp-cloud-audit/plugin.yaml",
-      "sha256": "bf06f870ceb6c80055dc714af97939fb4b32663959beeb77e5078891b2679f26"
+      "sha256": "432c026e6837a0d5c2124148cc01c26f05ec7dba074614986ee69bc37ab1c44b"
     },
     {
       "id": "gcp-pubsub",
@@ -254670,7 +254670,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/gcp_pubsub.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/gcp_pubsub.py",
       "min_prahari_version": "17.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254678,7 +254678,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/gcp-pubsub/plugin.yaml",
-      "sha256": "43e288e7359b1e76ff44663bab6fa2a48e8d019894c9b89ef40a4580203e788b"
+      "sha256": "1fe8f59048ddb0ca70fbd97890eca989be3fc2c2df0e5eb57ab5805dcc72780f"
     },
     {
       "id": "gcp-scc",
@@ -254698,7 +254698,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/gcp_scc.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/gcp_scc.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254706,7 +254706,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/gcp-scc/plugin.yaml",
-      "sha256": "dec6b82ecb373b40dcfccd5e8aa642cb980eb27489a1b298a7a3aed582e0fea4"
+      "sha256": "e8ae01b243458eb0a2ac860aa0ceb91405ef0c147b734251be464ce029232c57"
     },
     {
       "id": "github",
@@ -254725,7 +254725,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/github.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/github.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254733,7 +254733,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/github/plugin.yaml",
-      "sha256": "c3836b7fe6e3c33cf3e68a14b7222225e88f5918ab20168bff5c156a8c083677"
+      "sha256": "aeeacce1a2de1593c0bab29f60647210dfb9b2be2c1a3707c214de3c4893363f"
     },
     {
       "id": "github-audit",
@@ -254751,7 +254751,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/github-audit",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/github-audit",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -254762,7 +254762,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/github-audit/plugin.yaml",
-      "sha256": "0cc5e0128015632faa80b65ca89d42d3fc341cc7404fcee86943a3f78beaefbf"
+      "sha256": "723004bd67d8c639c221c14740d8cc6e3ff9cffdff634b6ed95390b890ce8783"
     },
     {
       "id": "gitlab-audit",
@@ -254780,7 +254780,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/gitlab-audit",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/gitlab-audit",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -254791,7 +254791,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/gitlab-audit/plugin.yaml",
-      "sha256": "958824401296d2d28b7ed4dcbc10d0db648e507e58394001dcd552a65f5052ff"
+      "sha256": "2a495524a4c320ca60a47adce52524d5b4da8e57347f642771ee41e1ea04e7f7"
     },
     {
       "id": "google-workspace",
@@ -254810,7 +254810,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/google_workspace.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/google_workspace.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254818,7 +254818,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/google-workspace/plugin.yaml",
-      "sha256": "70b32a7ca345e6f592e61982efcc749e7cbfe4d23157baee848438395280e09d"
+      "sha256": "89812b43e6fdecab19a4bc624b88a1f73bfc068d395c23b276b969e86239b7cd"
     },
     {
       "id": "huntress",
@@ -254836,7 +254836,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/huntress.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/huntress.py",
       "min_prahari_version": "23.4.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254844,7 +254844,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/huntress/plugin.yaml",
-      "sha256": "2b6e1fd98cc89324d3d655395f96f3bdf4deff76f8f8c3544b2bf86d79bcee23"
+      "sha256": "a2a03671d24b3c11d30c75e17ea61071c69344b5317982da35776acf9449d350"
     },
     {
       "id": "jamf-mdm",
@@ -254862,7 +254862,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/jamf-mdm",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/jamf-mdm",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -254873,7 +254873,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/jamf-mdm/plugin.yaml",
-      "sha256": "20639dc282d60aa35964e3edb3037800d18fa6f3ad782328050c017bf9eab64c"
+      "sha256": "e13520fe2a23106cbf49472ed0f4a52545faed7eb69817f630e46a9cc4b29343"
     },
     {
       "id": "keycloak",
@@ -254891,7 +254891,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/keycloak.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/keycloak.py",
       "min_prahari_version": "25.1.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254899,7 +254899,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/keycloak/plugin.yaml",
-      "sha256": "db359a60262e16ff1bc76d76c6f2a236b7c9f325ad84c89162591565a207a80f"
+      "sha256": "8ddf83e0a6b6ed552e1ad893ff44d28860ee650c8cfc7aba04f6079911e4cf34"
     },
     {
       "id": "kubernetes-audit",
@@ -254936,7 +254936,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/lacework.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/lacework.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254944,7 +254944,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/lacework/plugin.yaml",
-      "sha256": "9166e00e1f33fff117a56bd2ae6c77bd59a71f7a8a913e63095d6ec343603f07"
+      "sha256": "4b300c0c4188079a43a6aac20941c5234aa06a6597e5fd1c41f8fb00e7635e80"
     },
     {
       "id": "llm-usage",
@@ -254964,7 +254964,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/llm_usage.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/llm_usage.py",
       "min_prahari_version": "7.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -254972,7 +254972,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/llm-usage/plugin.yaml",
-      "sha256": "abaa0af32766ed9d31b1ae9e6116dc7fcb0529cf2b0bfd4501b228e3b3d3b35e"
+      "sha256": "f65b1f720e08df23d3773512bc3cdde28b90130568feb8ccaa34b9f5728bc0db"
     },
     {
       "id": "m365-audit",
@@ -254993,7 +254993,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/m365_audit.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/m365_audit.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255001,7 +255001,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/m365-audit/plugin.yaml",
-      "sha256": "2ded14c27641db460e1108d65dbf2b5afb033ed16e91069056a20e4779cdb7fb"
+      "sha256": "28ce02d48fa885857f776814194aad33f9aa8d1f590820dbd21cebce54ddcb09"
     },
     {
       "id": "microsoft_intune",
@@ -255020,7 +255020,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/microsoft_intune.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/microsoft_intune.py",
       "min_prahari_version": "21.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255028,7 +255028,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/microsoft_intune/plugin.yaml",
-      "sha256": "b642de38a80842e446de7fb551b574e809086a0b04e5ac13fdf4241c48fbcfc7"
+      "sha256": "e5ad20746748208dfd1201165a0912038261116db74ffa33d21830e49a78de0e"
     },
     {
       "id": "mimecast",
@@ -255045,7 +255045,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/mimecast.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/mimecast.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255053,7 +255053,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/mimecast/plugin.yaml",
-      "sha256": "abf59bbc31091ac2ff4fefe11e40cc351cc294277fe67fad955e6ef0f7221e7e"
+      "sha256": "66375ae8664f2ad99738802d2709555cf78962ddb63f005c95d5964d9c81c352"
     },
     {
       "id": "mttr-widget",
@@ -255071,7 +255071,7 @@
       ],
       "plugin_type": "widget",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/mttr-widget",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/mttr-widget",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -255082,7 +255082,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/mttr-widget/plugin.yaml",
-      "sha256": "e10c260221f16203a7285aabc26e899c457718b12c47679f79fc0ba94296f619"
+      "sha256": "10c648cddb888ec1772fe788795b478712edabdfb416a6794d47fd56fc9b3e17"
     },
     {
       "id": "netskope",
@@ -255100,7 +255100,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/netskope.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/netskope.py",
       "min_prahari_version": "7.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255108,7 +255108,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/netskope/plugin.yaml",
-      "sha256": "fc5a53cb751eb4640eba4ca3833b0d12f1d2361bd6d4c77e84b68d2f6be3d4ef"
+      "sha256": "bc98502b6e7b590cb65a35312094b8fc8e975964b5a2c7c090b73653b9a1eeca"
     },
     {
       "id": "notion-incidents",
@@ -255126,7 +255126,7 @@
       ],
       "plugin_type": "action",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/notion-incidents",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/notion-incidents",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -255137,7 +255137,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/notion-incidents/plugin.yaml",
-      "sha256": "24001888362240c753e6b705badde0da4568c036db71b2e149fb3308d7d7b9d3"
+      "sha256": "166beb83e9a29552e57d38166c7f8c5d2649ba475c417133f1b3d7f1979ab298"
     },
     {
       "id": "oci",
@@ -255154,7 +255154,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/oci.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/oci.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255162,7 +255162,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/oci/plugin.yaml",
-      "sha256": "f69940764bf676856d625f777a500c34ebabf318d9109d0b5269ead5252f2803"
+      "sha256": "d7b2dd8deda9bf935a9f524482ea1270fd6b3440e3ff7f988231387339022eb2"
     },
     {
       "id": "okta-connector",
@@ -255179,7 +255179,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/okta-connector",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/okta-connector",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -255190,7 +255190,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/okta-connector/plugin.yaml",
-      "sha256": "2d05a53604a346d66ebbbda5a3d006230fde4f11e6793abbb100953c3a8f6fa6"
+      "sha256": "3b668888216045be5558081c5875f05155986245739245d78743c70b8c6ed34f"
     },
     {
       "id": "onepassword-events",
@@ -255208,7 +255208,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/onepassword-events",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/onepassword-events",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -255219,7 +255219,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/onepassword-events/plugin.yaml",
-      "sha256": "8c647f869563e5ad946f3448f7bbd4575294595e4df4f8b158ecdbdb5f3956ea"
+      "sha256": "eb8f99d29a29c698684ea76ca6285e843343ae6959d83d45c3392d6f95bfa10d"
     },
     {
       "id": "opensearch",
@@ -255236,7 +255236,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/opensearch.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/opensearch.py",
       "min_prahari_version": "25.1.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255244,7 +255244,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/opensearch/plugin.yaml",
-      "sha256": "0eb66d7ce7b5360fbc44126d5d5dfa53968e6d051ba387a7fd0b54d0f9f20a1b"
+      "sha256": "6c1c16e53771af898ef1173b3fe43fda1e8f7e5d2cc9276d23b1835140f3e0e7"
     },
     {
       "id": "opsgenie",
@@ -255263,7 +255263,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/opsgenie.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/opsgenie.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255271,7 +255271,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/opsgenie/plugin.yaml",
-      "sha256": "eddf056e4acfd4ff8325ea778fa8465a069fb607f319201a88f0504e3923cfa8"
+      "sha256": "fedb9f4b88b104facb5ee16cc6fa3a7cd44bf218860c0cb7f5ec9d5443cc9cc0"
     },
     {
       "id": "orca",
@@ -255291,7 +255291,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/orca.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/orca.py",
       "min_prahari_version": "7.1.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255299,7 +255299,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/orca/plugin.yaml",
-      "sha256": "f25c29e25f31b8f1a7c31a90ae80d7e051c23a3650840669be2304a2baa57c55"
+      "sha256": "e26071b677326df4e588fcf2a84e1876d04fdd995c7f72c1c063f1d3fd5b4c66"
     },
     {
       "id": "osctrl",
@@ -255317,7 +255317,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/osctrl.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/osctrl.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255325,7 +255325,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/osctrl/plugin.yaml",
-      "sha256": "26d64b2800bac7c0e2512e3ddfb1cf0e1969146a869667ebe3fbe767bd73e8af"
+      "sha256": "3a3a7a300e9b51c1b9d8e325e9ab36e81e002438580e83832fdcfdd2380865e5"
     },
     {
       "id": "pagerduty",
@@ -255344,7 +255344,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/pagerduty.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/pagerduty.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255352,7 +255352,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/pagerduty/plugin.yaml",
-      "sha256": "649a46e4051bd628dceb701c821058861352f1dcad9bce2b98f52e102724c9fe"
+      "sha256": "ffd34b543116794c55c54b6ff7042491ddcc16992820884b15228e41a180dbf5"
     },
     {
       "id": "pagerduty-paging",
@@ -255370,7 +255370,7 @@
       ],
       "plugin_type": "action",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/pagerduty-paging",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/pagerduty-paging",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -255381,7 +255381,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/pagerduty-paging/plugin.yaml",
-      "sha256": "d395ee6bccd4a7eb2109826d07036601e5a44784f969368d51759a843b1ff378"
+      "sha256": "2a098d65faae5ae863c925c71aec5587b17ebc7e2f97ca810c29617ff6449ea3"
     },
     {
       "id": "prahari-direct",
@@ -255422,7 +255422,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/prisma_cloud.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/prisma_cloud.py",
       "min_prahari_version": "7.1.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255430,7 +255430,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/prisma-cloud/plugin.yaml",
-      "sha256": "6c3cd9f0382c3aa6062d721069ea4a1faa8abb941b694acf43a02824f6f71cac"
+      "sha256": "1f123e978a1b40d05538bb71788bf0c4b18cdf4da111f78d254943f65bf8ba2f"
     },
     {
       "id": "qradar",
@@ -255447,7 +255447,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/qradar.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/qradar.py",
       "min_prahari_version": "7.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255455,7 +255455,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/qradar/plugin.yaml",
-      "sha256": "dbba78483ad83aef5b9e87da94c80fe6acebd4ebc48ac938671a3aa0de92f864"
+      "sha256": "e6b09e1e635135089d09cc6f425a4eae50a96474bc977d44c779f254a7fecd8e"
     },
     {
       "id": "rapid7-insightidr",
@@ -255472,7 +255472,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/rapid7_insightidr.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/rapid7_insightidr.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255480,7 +255480,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/rapid7-insightidr/plugin.yaml",
-      "sha256": "8e17e866bb5d7bebb46c283e02d57d941184c9fd5d3f52ac4a0d0fcc5a661eec"
+      "sha256": "ed22332109fa1ddf8f7b9b67c31b8b9458d372f440c78dcc6604a8931b389f70"
     },
     {
       "id": "rippling",
@@ -255498,7 +255498,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/rippling.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/rippling.py",
       "min_prahari_version": "21.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255506,7 +255506,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/rippling/plugin.yaml",
-      "sha256": "99bb86fe3bef9e0fb654aca18f7f6a92330d7306fe7bd45943f084580f0dedcd"
+      "sha256": "474a1f0e3c9d5fb076b3d863165a1bb4a3d2c5cbea6eaa7fb74fa0f81dd48a20"
     },
     {
       "id": "salesforce",
@@ -255523,7 +255523,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/salesforce.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/salesforce.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255531,7 +255531,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/salesforce/plugin.yaml",
-      "sha256": "2eb3630b1257d460d1f63b049b43689823e874c061fa6ec817c7e1624a7a065d"
+      "sha256": "75782ca50a0d91c31d8e89f08551540f50a4213c45b58f2627d9f1ebb96e3711"
     },
     {
       "id": "securonix",
@@ -255548,7 +255548,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/securonix.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/securonix.py",
       "min_prahari_version": "7.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255556,7 +255556,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/securonix/plugin.yaml",
-      "sha256": "dbf54181aa1094c7f30bb42ee793d2a049295b7eefcbeb6c79288ec2db6c4bc4"
+      "sha256": "f43eafae8400ede665475ae0ca580ceea1ee8e1e6280a2de476b0bbc74bc43dc"
     },
     {
       "id": "slack-audit",
@@ -255573,7 +255573,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/slack_audit.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/slack_audit.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255581,7 +255581,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/slack-audit/plugin.yaml",
-      "sha256": "9a140e4b55088defd340bb4ae175acc600a62936bf4f0bf52a39c96f363ee761"
+      "sha256": "fdd49735cd481022e1990fc746b5d609db978b66c6dc39fe585c59e9a1c2bed6"
     },
     {
       "id": "slack-quarantine",
@@ -255598,7 +255598,7 @@
       ],
       "plugin_type": "responder",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/slack-quarantine",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/slack-quarantine",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -255609,7 +255609,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/slack-quarantine/plugin.yaml",
-      "sha256": "30aa62cadb2f469865570df8406d582a580d815af7e962fb06653b4dda54acf2"
+      "sha256": "80972c0dd9fecde10b002880ecce75aecd8e171ca05335ce4a4caee954937d67"
     },
     {
       "id": "snowflake",
@@ -255628,7 +255628,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/snowflake.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/snowflake.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255636,7 +255636,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/snowflake/plugin.yaml",
-      "sha256": "05b97487f68974b8e4ee0180b2b7b0b7c7a70b58421d0cac561ca2902baa7792"
+      "sha256": "26d267c807e45c671f6603e00ef2a3becf98c5b2a91c8bc11b4ebd9be91cc53e"
     },
     {
       "id": "snowflake-events",
@@ -255655,7 +255655,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/snowflake-events",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/snowflake-events",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -255666,7 +255666,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/snowflake-events/plugin.yaml",
-      "sha256": "0f278eae8437d907fa90236fb70d3b27da2a3fa950b57fff870e613ab326b86f"
+      "sha256": "aad9c9bc123bc95961d3c6f22cea2f0f7beda66cb64b7a1140e95b6e83f8e88f"
     },
     {
       "id": "sophos-central",
@@ -255684,7 +255684,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/sophos_central.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/sophos_central.py",
       "min_prahari_version": "23.2.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255692,7 +255692,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/sophos-central/plugin.yaml",
-      "sha256": "a56ab942beaded35c8046c523f1ee18cf04574642e1a970c8f643c3f696612c7"
+      "sha256": "095b1fd1c5b7a096d91bf3d29267bbc2bc1ee6862d244eddd56e8935dd72e41a"
     },
     {
       "id": "sublime_security",
@@ -255709,7 +255709,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/sublime_security.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/sublime_security.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255717,7 +255717,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/sublime_security/plugin.yaml",
-      "sha256": "981b20c446552c040c102ddfc7e69ae91fd408b6530ab3c40050c083633ba254"
+      "sha256": "787e27f8fcfa5ae0db5a34086da1b4e88c0602cb5cc3ed8690b19a42b3c1c670"
     },
     {
       "id": "sumo-logic",
@@ -255733,7 +255733,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/sumo_logic.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/sumo_logic.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255741,7 +255741,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/sumo-logic/plugin.yaml",
-      "sha256": "8e47749b42c8ce1994e95b604e7798190fc2338d9065fb75eb723a2204acbbbb"
+      "sha256": "2fc49159617433b64fb5418d9302374a2eb8d30efb3c0022970f1de34a608aa2"
     },
     {
       "id": "sysdig",
@@ -255761,7 +255761,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/sysdig.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/sysdig.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255769,7 +255769,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/sysdig/plugin.yaml",
-      "sha256": "eddad4dec18f29fbb205e608490c5d1cbbd82c82079bccde429533bd768abe3e"
+      "sha256": "424a3cc43ed2eb4094cb024f642ec840113feca0f195b06a051a4f8ae731c880"
     },
     {
       "id": "syslog-cef",
@@ -255787,7 +255787,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/syslog_cef.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/syslog_cef.py",
       "min_prahari_version": "7.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255795,7 +255795,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/syslog-cef/plugin.yaml",
-      "sha256": "390aa86dd11dcab335087f230413d62fb464f2070722f7c468ea8dfc3ba984bb"
+      "sha256": "a4e664234f0719292f3339a5676f0ef8201ec0645e948a6e4d05c79df513e4e6"
     },
     {
       "id": "tailscale-acl",
@@ -255813,7 +255813,7 @@
       ],
       "plugin_type": "action",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/tailscale-acl",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/tailscale-acl",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -255824,7 +255824,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/tailscale-acl/plugin.yaml",
-      "sha256": "37f5c2fda4c2fd8ab7017296efad6a1a6e3997f915f4ef670d5a4003e2933a76"
+      "sha256": "6f620482696d6914baf6b0bf91ef590e6d349614337020fa2ceacc06d17359f5"
     },
     {
       "id": "tailscale-connector",
@@ -255843,7 +255843,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/tailscale-connector",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/tailscale-connector",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255851,7 +255851,7 @@
       "source": "core",
       "tier": "beta",
       "path": "plugins/tailscale-connector/plugin.yaml",
-      "sha256": "3bbc6305745154acc3a6ef2fe3c8356b9babb01d4422975b5c6ae11f33fc4a7d"
+      "sha256": "f9773ffc3b1cb98b9c4019f4fcd136531ddcb3ee4d69ed4147219132f40d4f8c"
     },
     {
       "id": "tenable-io",
@@ -255867,7 +255867,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/tenable.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/tenable.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255875,7 +255875,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/tenable-io/plugin.yaml",
-      "sha256": "313d81d118797d575eeb6936197fb33ac50bbedc1f41e72e1585402218c98e2a"
+      "sha256": "54936b34b935bcaa0fdb2be0d9a0b98a635ee5a22ef2df4b6ffc6981ce2e2cca"
     },
     {
       "id": "tines",
@@ -255893,7 +255893,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/tines.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/tines.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255901,7 +255901,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/tines/plugin.yaml",
-      "sha256": "305c71ddc936b8344f31d728c7cac569854a7c19a127da184dae42ca4740ccd5"
+      "sha256": "b8e15cb150b475e224acb94a40881a55cc49ba05f17576e63c6d03e057593e8e"
     },
     {
       "id": "torq",
@@ -255919,7 +255919,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/torq.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/torq.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255927,7 +255927,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/torq/plugin.yaml",
-      "sha256": "b0c68adfcdd196ef49cdd32c22f9c5a1430f6516a5113682bc7c9e10906ef941"
+      "sha256": "5d6f7537919e09683e7dbba18018424d274dbac7b08d5d5b983b6585ab63489c"
     },
     {
       "id": "trend-vision-one",
@@ -255944,7 +255944,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/trend_vision_one.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/trend_vision_one.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -255952,7 +255952,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/trend-vision-one/plugin.yaml",
-      "sha256": "ef2d7f10c25c6e9db9df490abf71b90b6c7e02344e021bc775fdc9003ad58c23"
+      "sha256": "839478a40ab15c5580e3c6d5692cacf264e0d437711be1df7803a3794a420ea0"
     },
     {
       "id": "twilio-sms",
@@ -255970,7 +255970,7 @@
       ],
       "plugin_type": "action",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/twilio-sms",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/twilio-sms",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -255981,7 +255981,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/twilio-sms/plugin.yaml",
-      "sha256": "188a707c5e142f1702440bee3cee9d123fc255af090e691ca456fbe8c4c94b80"
+      "sha256": "acb6405a98775c60a3ec2190f64b1a7378f7962e8a8e9fb0cf1e26f9f08974a1"
     },
     {
       "id": "vault",
@@ -256001,7 +256001,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/vault.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/vault.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -256009,7 +256009,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/vault/plugin.yaml",
-      "sha256": "972dba3d36ac9f320d97974a993ff07281f806e50e984ecfcee6977e5add488b"
+      "sha256": "41c4c991adc42b9a10539ac34842bec0b5e69d6d1920f7cacf76d59521ee6d40"
     },
     {
       "id": "vectra_ai",
@@ -256027,7 +256027,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/vectra_ai.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/vectra_ai.py",
       "min_prahari_version": "23.5.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -256035,7 +256035,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/vectra-ai/plugin.yaml",
-      "sha256": "45cddee4a3f9b5dc79048846b2359c92cdd2c04638776041f05e0c0b4f06ef8e"
+      "sha256": "aeba102ca9a64bf17e5109fa965df36b4c4a92c9d460a7a8594f670401fea376"
     },
     {
       "id": "wazuh",
@@ -256056,7 +256056,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/wazuh.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/wazuh.py",
       "min_prahari_version": "4.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -256064,7 +256064,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/wazuh/plugin.yaml",
-      "sha256": "65ab6fb4903825208b9e2afd3df67298d3ef004aaf09e5cbd51f1ea225aa44f2"
+      "sha256": "895558411862ef1ba8675657c1b658a6367e7d9f201ce4e782786f10415fa1ae"
     },
     {
       "id": "windows-event",
@@ -256082,7 +256082,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/windows_event.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/windows_event.py",
       "min_prahari_version": "7.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -256090,7 +256090,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/windows-event/plugin.yaml",
-      "sha256": "328b6f85097c4600de855e52ead2f812e1d93a1eb902c8404f3c08204b3728f4"
+      "sha256": "ea9273871361177730d7061d2d502e60d2c715e3ed7985506d361d0733184825"
     },
     {
       "id": "withsecure_elements",
@@ -256109,7 +256109,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/withsecure_elements.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/withsecure_elements.py",
       "min_prahari_version": "23.5.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -256117,7 +256117,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/withsecure-elements/plugin.yaml",
-      "sha256": "176f10ccc5ede29cc7150da90e505702d83dd4c9aa50b34108a70635a4c093d5"
+      "sha256": "9d3ada36617bfd218f41a20b2e99d2038213f99a5ad3bf5c5d7920fa37c4798f"
     },
     {
       "id": "wiz",
@@ -256138,7 +256138,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/wiz.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/wiz.py",
       "min_prahari_version": "7.1.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -256146,7 +256146,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/wiz/plugin.yaml",
-      "sha256": "074956fafde07077d89d1365d665f4b39c88114444c0d7dd638f3281aba2da98"
+      "sha256": "ca24d01be43dce2ae12bb63279f4dc94e45bbee00db85ebb4da199d09349da76"
     },
     {
       "id": "yara-enricher",
@@ -256163,7 +256163,7 @@
       ],
       "plugin_type": "enricher",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/plugins/yara-enricher",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/plugins/yara-enricher",
       "min_prahari_version": "4.0.0",
       "sdks": [
         "python",
@@ -256174,7 +256174,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/yara-enricher/plugin.yaml",
-      "sha256": "0d79645d9de5177aadfaaa84842102be108fd95e527898ba1eb3707dab76d9ce"
+      "sha256": "fb0cf37ddcd2d03e5f979433da897f1d774a735bfb380bb33166df013149ab1a"
     },
     {
       "id": "zeek-suricata",
@@ -256192,7 +256192,7 @@
       ],
       "plugin_type": "connector",
       "license": "AGPL-3.0-only",
-      "homepage": "https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/zeek_suricata.py",
+      "homepage": "https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/zeek_suricata.py",
       "min_prahari_version": "7.0.0",
       "sdks": [],
       "mitre_techniques": [],
@@ -256200,7 +256200,7 @@
       "source": "core",
       "tier": "stable",
       "path": "plugins/zeek-suricata/plugin.yaml",
-      "sha256": "7805b69c3e92551a61d3f17ed66baf522a40b1f80b761a21e68777b00a839ac7"
+      "sha256": "8d393111d8a9a0547f22eed3f075d623808dd5d6d76ceb6d55cce7079c93dbf5"
     }
   ]
 }

@@ -376,19 +376,19 @@ jobs:
           - service: api
             context: services/api
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-core-api
+            image: ghcr.io/dr1320/prahari-core-api
           - service: agents
             context: services/agents
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-agents
+            image: ghcr.io/dr1320/prahari-agents
           - service: realtime
             context: services/realtime
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-realtime
+            image: ghcr.io/dr1320/prahari-realtime
           - service: web
             context: .
             dockerfile: apps/web/Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-web
+            image: ghcr.io/dr1320/prahari-web
 
           # The demo build of the console. Kept off `vX.Y.Z` and `latest` — see
           # the matching entry in publish-images.yml for why: Next inlines
@@ -398,7 +398,7 @@ jobs:
           - service: web-demo
             context: .
             dockerfile: apps/web/Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-web
+            image: ghcr.io/dr1320/prahari-web
             demo: 'true'
 
           # Full-stack backend images (pulled by `docker compose up -d` with
@@ -406,35 +406,35 @@ jobs:
           - service: ingest
             context: services/ingest
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-ingest
+            image: ghcr.io/dr1320/prahari-ingest
           - service: enrichment
             context: services/enrichment
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-enrichment
+            image: ghcr.io/dr1320/prahari-enrichment
           - service: fusion
             context: services/fusion
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-fusion
+            image: ghcr.io/dr1320/prahari-fusion
           - service: actions
             context: services/actions
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-actions
+            image: ghcr.io/dr1320/prahari-actions
           - service: connectors
             context: services/connectors
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-connectors
+            image: ghcr.io/dr1320/prahari-connectors
           - service: threatintel
             context: services/threatintel
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-threatintel
+            image: ghcr.io/dr1320/prahari-threatintel
           - service: ueba
             context: services/ueba
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-ueba
+            image: ghcr.io/dr1320/prahari-ueba
           - service: slack-bot
             context: services/slack-bot
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-slack-bot
+            image: ghcr.io/dr1320/prahari-slack-bot
           # teams-bot shipped in the matrix with no include block, so it had
           # no image to be tagged with and `docker/build-push-action` refused
           # with "tag is needed when pushing to registry" on both
@@ -442,7 +442,7 @@ jobs:
           - service: teams-bot
             context: services/teams-bot
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-teams-bot
+            image: ghcr.io/dr1320/prahari-teams-bot
 
           # Named by docker-compose.yml and the Helm chart since they were
           # written, and published by nothing until now. The chart has no
@@ -451,30 +451,30 @@ jobs:
           - service: honeytokens
             context: services/honeytokens
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-honeytokens
+            image: ghcr.io/dr1320/prahari-honeytokens
           - service: purple-team
             context: services/purple-team
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-purple-team
+            image: ghcr.io/dr1320/prahari-purple-team
           - service: osquery-tls
             context: services/osquery-tls
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-osquery-tls
+            image: ghcr.io/dr1320/prahari-osquery-tls
 
           # Added to publish-images.yml when their packages first published
           # (escalations is named by the chart's optionalServices with the
           # release tag, which is exactly what the released-images gate
           # verifies) — and missed here, so v24.5.0's gate failed on a chart
-          # pointing at ghcr.io/dramitsinghindia/prahari-escalations:v24.5.0 that no job
+          # pointing at ghcr.io/dr1320/prahari-escalations:v24.5.0 that no job
           # had built. Keep this matrix and publish-images.yml's in lockstep.
           - service: escalations
             context: services/escalations
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-escalations
+            image: ghcr.io/dr1320/prahari-escalations
           - service: mcp
             context: .
             dockerfile: services/mcp/Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-mcp
+            image: ghcr.io/dr1320/prahari-mcp
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -601,44 +601,44 @@ jobs:
           - mcp
         include:
           - service: api
-            image: ghcr.io/dramitsinghindia/prahari-core-api
+            image: ghcr.io/dr1320/prahari-core-api
           - service: agents
-            image: ghcr.io/dramitsinghindia/prahari-agents
+            image: ghcr.io/dr1320/prahari-agents
           - service: realtime
-            image: ghcr.io/dramitsinghindia/prahari-realtime
+            image: ghcr.io/dr1320/prahari-realtime
           - service: web
-            image: ghcr.io/dramitsinghindia/prahari-web
+            image: ghcr.io/dr1320/prahari-web
           - service: web-demo
-            image: ghcr.io/dramitsinghindia/prahari-web
+            image: ghcr.io/dr1320/prahari-web
             demo: 'true'
           - service: ingest
-            image: ghcr.io/dramitsinghindia/prahari-ingest
+            image: ghcr.io/dr1320/prahari-ingest
           - service: enrichment
-            image: ghcr.io/dramitsinghindia/prahari-enrichment
+            image: ghcr.io/dr1320/prahari-enrichment
           - service: fusion
-            image: ghcr.io/dramitsinghindia/prahari-fusion
+            image: ghcr.io/dr1320/prahari-fusion
           - service: actions
-            image: ghcr.io/dramitsinghindia/prahari-actions
+            image: ghcr.io/dr1320/prahari-actions
           - service: connectors
-            image: ghcr.io/dramitsinghindia/prahari-connectors
+            image: ghcr.io/dr1320/prahari-connectors
           - service: threatintel
-            image: ghcr.io/dramitsinghindia/prahari-threatintel
+            image: ghcr.io/dr1320/prahari-threatintel
           - service: ueba
-            image: ghcr.io/dramitsinghindia/prahari-ueba
+            image: ghcr.io/dr1320/prahari-ueba
           - service: slack-bot
-            image: ghcr.io/dramitsinghindia/prahari-slack-bot
+            image: ghcr.io/dr1320/prahari-slack-bot
           - service: teams-bot
-            image: ghcr.io/dramitsinghindia/prahari-teams-bot
+            image: ghcr.io/dr1320/prahari-teams-bot
           - service: honeytokens
-            image: ghcr.io/dramitsinghindia/prahari-honeytokens
+            image: ghcr.io/dr1320/prahari-honeytokens
           - service: purple-team
-            image: ghcr.io/dramitsinghindia/prahari-purple-team
+            image: ghcr.io/dr1320/prahari-purple-team
           - service: osquery-tls
-            image: ghcr.io/dramitsinghindia/prahari-osquery-tls
+            image: ghcr.io/dr1320/prahari-osquery-tls
           - service: escalations
-            image: ghcr.io/dramitsinghindia/prahari-escalations
+            image: ghcr.io/dr1320/prahari-escalations
           - service: mcp
-            image: ghcr.io/dramitsinghindia/prahari-mcp
+            image: ghcr.io/dr1320/prahari-mcp
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
@@ -1241,7 +1241,7 @@ jobs:
   # ── Publish the Helm chart ────────────────────────────────────────────────
   #
   # `apps/docs/docs/deployment/kubernetes.md` told operators to run
-  # `helm show chart oci://ghcr.io/dramitsinghindia/prahari` to find out what a default
+  # `helm show chart oci://ghcr.io/dr1320/prahari` to find out what a default
   # install resolves to, and no chart has ever been pushed there: the command
   # answers `not found`. A published command is a claim, and this is the job
   # that makes it true rather than the sentence that deletes it.
@@ -1345,14 +1345,14 @@ jobs:
         if: github.event_name == 'push'
         run: |
           set -euo pipefail
-          helm push "${{ steps.package.outputs.package }}" oci://ghcr.io/dramitsinghindia/charts
-          echo "::notice title=Helm::Published oci://ghcr.io/dramitsinghindia/charts/prahari:${{ steps.package.outputs.version }}"
+          helm push "${{ steps.package.outputs.package }}" oci://ghcr.io/dr1320/charts
+          echo "::notice title=Helm::Published oci://ghcr.io/dr1320/charts/prahari:${{ steps.package.outputs.version }}"
 
       - name: Prove it resolves
         if: github.event_name == 'push'
         run: |
           set -euo pipefail
-          helm show chart "oci://ghcr.io/dramitsinghindia/charts/prahari" --version "${{ steps.package.outputs.version }}"
+          helm show chart "oci://ghcr.io/dr1320/charts/prahari" --version "${{ steps.package.outputs.version }}"
 
       # The chart channel the release policy promised alongside the image one.
       # It was scoped as "a `stable` image tag and chart channel" and only the
@@ -1391,7 +1391,7 @@ jobs:
           set -uo pipefail
           MEDIA="application/vnd.oci.image.manifest.v1+json"
           reg_token=$(curl -fsS -u "x:${GH_TOKEN}" \
-            "https://ghcr.io/token?scope=repository:dramitsinghindia/charts/prahari:pull,push&service=ghcr.io" \
+            "https://ghcr.io/token?scope=repository:dr1320/charts/prahari:pull,push&service=ghcr.io" \
             | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 
           # Where the channel is now, read from the tag's OCI manifest.
@@ -1409,7 +1409,7 @@ jobs:
           # the chart version helm packaged. `|| true` because a missing tag
           # is the ordinary state before the first promotion, not an error.
           current=$(curl -fsS -H "Authorization: Bearer ${reg_token}" -H "Accept: ${MEDIA}" \
-                      "https://ghcr.io/v2/dramitsinghindia/charts/prahari/manifests/stable" 2>/dev/null \
+                      "https://ghcr.io/v2/dr1320/charts/prahari/manifests/stable" 2>/dev/null \
                       | python3 -c 'import json,sys; print((json.load(sys.stdin).get("annotations") or {}).get("org.opencontainers.image.version",""))' \
                       2>/dev/null || true)
 
@@ -1420,11 +1420,11 @@ jobs:
           app_major_of() {
             local tag="$1" digest
             digest=$(curl -fsS -H "Authorization: Bearer ${reg_token}" -H "Accept: ${MEDIA}" \
-                       "https://ghcr.io/v2/dramitsinghindia/charts/prahari/manifests/${tag}" 2>/dev/null \
+                       "https://ghcr.io/v2/dr1320/charts/prahari/manifests/${tag}" 2>/dev/null \
                        | python3 -c 'import json,sys; print(json.load(sys.stdin)["config"]["digest"])' 2>/dev/null || true)
             if [ -n "$digest" ]; then
               curl -fsSL -H "Authorization: Bearer ${reg_token}" \
-                   "https://ghcr.io/v2/dramitsinghindia/charts/prahari/blobs/${digest}" 2>/dev/null \
+                   "https://ghcr.io/v2/dr1320/charts/prahari/blobs/${digest}" 2>/dev/null \
                 | python3 -c 'import json,sys; v=(json.load(sys.stdin).get("appVersion") or "").lstrip("v"); print(v.split(".")[0] if v and v.split(".")[0].isdigit() else "")' \
                   2>/dev/null || true
             fi
@@ -1507,14 +1507,14 @@ jobs:
           set -uo pipefail
           MEDIA="application/vnd.oci.image.manifest.v1+json"
           reg_token=$(curl -fsS -u "x:${GH_TOKEN}" \
-            "https://ghcr.io/token?scope=repository:dramitsinghindia/charts/prahari:pull,push&service=ghcr.io" \
+            "https://ghcr.io/token?scope=repository:dr1320/charts/prahari:pull,push&service=ghcr.io" \
             | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 
           # GET the version tag's manifest and refuse to promote anything
           # whose own annotation does not name CHART_VERSION — then PUT the
           # identical bytes under `stable`.
           curl -fsS -H "Authorization: Bearer ${reg_token}" -H "Accept: ${MEDIA}" \
-            "https://ghcr.io/v2/dramitsinghindia/charts/prahari/manifests/${CHART_VERSION}" -o /tmp/chart-manifest.json
+            "https://ghcr.io/v2/dr1320/charts/prahari/manifests/${CHART_VERSION}" -o /tmp/chart-manifest.json
           source_version=$(python3 -c 'import json; print((json.load(open("/tmp/chart-manifest.json")).get("annotations") or {}).get("org.opencontainers.image.version",""))')
           if [ "$source_version" != "$CHART_VERSION" ]; then
             echo "::error title=Helm::the ${CHART_VERSION} tag's manifest names '${source_version:-<nothing>}'; refusing to promote it"
@@ -1522,13 +1522,13 @@ jobs:
           fi
           curl -fsS -X PUT -H "Authorization: Bearer ${reg_token}" -H "Content-Type: ${MEDIA}" \
             --data-binary @/tmp/chart-manifest.json \
-            "https://ghcr.io/v2/dramitsinghindia/charts/prahari/manifests/stable" > /dev/null
+            "https://ghcr.io/v2/dr1320/charts/prahari/manifests/stable" > /dev/null
           # Read the tag back and require it to name the version we just
           # pushed. `helm show chart --version stable` cannot do this for
           # the reason above, and a promotion nobody verified is how a
           # channel silently points at the wrong chart.
           moved_to=$(curl -fsS -H "Authorization: Bearer ${reg_token}" -H "Accept: ${MEDIA}" \
-                       "https://ghcr.io/v2/dramitsinghindia/charts/prahari/manifests/stable" 2>/dev/null \
+                       "https://ghcr.io/v2/dr1320/charts/prahari/manifests/stable" 2>/dev/null \
                        | python3 -c 'import json,sys; print((json.load(sys.stdin).get("annotations") or {}).get("org.opencontainers.image.version",""))' \
                        2>/dev/null || true)
           if [ "$moved_to" != "$CHART_VERSION" ]; then

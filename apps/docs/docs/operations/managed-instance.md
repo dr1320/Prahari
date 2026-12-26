@@ -14,8 +14,8 @@ Each customer is a tenant. Isolation is enforced in the application, where every
 query is scoped by `tenant_id`, and again in the database by row-level security.
 
 The repository includes configuration for hosting on Fly.io behind Cloudflare
-([`infra/terraform/environments/managed/`](https://github.com/dramitsinghindia/Prahari/tree/main/infra/terraform/environments/managed),
-[`infra/fly/`](https://github.com/dramitsinghindia/Prahari/tree/main/infra/fly)).
+([`infra/terraform/environments/managed/`](https://github.com/dr1320/Prahari/tree/main/infra/terraform/environments/managed),
+[`infra/fly/`](https://github.com/dr1320/Prahari/tree/main/infra/fly)).
 It uses `prahari.example.com` throughout. Replace that with a domain you own.
 Nothing in it has been deployed for Prahari, so treat it as a starting point and
 try it on a test domain first.
@@ -71,7 +71,7 @@ Storage cost is **projected**. There is no per-tenant storage invoice to
 read, so the console measures the one thing it can — the uncompressed bytes
 your events occupied in the event lake over the window — and runs the
 committed storage cost model over it
-([ADR-0005](https://github.com/dramitsinghindia/Prahari/blob/main/docs/decisions/0005-storage-consolidation.md),
+([ADR-0005](https://github.com/dr1320/Prahari/blob/main/docs/decisions/0005-storage-consolidation.md),
 worked example in `docs/decisions/storage-cost-model.json`,
 drift-gated by `.github/workflows/perf.yml`). At the model's reference
 scenario of 1 TB/day that comes out at about **$902/month**, or **$30 per
@@ -93,7 +93,7 @@ Three things follow, and the panel states each of them:
 ## Runbooks
 
 - **New infrastructure**:
-  [`infra/terraform/environments/managed/README.md`](https://github.com/dramitsinghindia/Prahari/blob/main/infra/terraform/environments/managed/README.md).
+  [`infra/terraform/environments/managed/README.md`](https://github.com/dr1320/Prahari/blob/main/infra/terraform/environments/managed/README.md).
 - **Rotating the credential vault key**: [credentials](/docs/operations/credentials).
   Always do this before an operator who had the key leaves.
 - **Running without internet access**: [air-gapped](/docs/operations/air-gapped).

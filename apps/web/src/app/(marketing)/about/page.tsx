@@ -27,28 +27,28 @@ export const metadata: Metadata = {
 };
 
 const FACTS: Array<{ label: string; value: string; href?: string }> = [
-  { label: 'Licence', value: 'AGPL-3.0', href: 'https://github.com/dramitsinghindia/Prahari/blob/main/LICENSE' },
+  { label: 'Licence', value: 'AGPL-3.0', href: 'https://github.com/dr1320/Prahari/blob/main/LICENSE' },
   {
     label: 'Source',
-    value: 'github.com/dramitsinghindia/Prahari',
-    href: 'https://github.com/dramitsinghindia/Prahari',
+    value: 'github.com/dr1320/Prahari',
+    href: 'https://github.com/dr1320/Prahari',
   },
   {
     label: 'Maintainers',
     value: 'Prahari contributors',
-    href: 'https://github.com/dramitsinghindia/Prahari/graphs/contributors',
+    href: 'https://github.com/dr1320/Prahari/graphs/contributors',
   },
   {
     label: 'Security disclosures',
     // Was an inbox at a domain with no MX record; SECURITY.md's actual
     // channel is GitHub private vulnerability reporting.
     value: 'Private vulnerability reporting',
-    href: 'https://github.com/dramitsinghindia/Prahari/blob/main/SECURITY.md',
+    href: 'https://github.com/dr1320/Prahari/blob/main/SECURITY.md',
   },
   {
     label: 'Connector catalog',
     value: `${CONNECTOR_COUNT} first-party connectors`,
-    href: 'https://github.com/dramitsinghindia/Prahari/blob/main/services/connectors/app/connectors/__init__.py',
+    href: 'https://github.com/dr1320/Prahari/blob/main/services/connectors/app/connectors/__init__.py',
   },
 ];
 
@@ -86,7 +86,7 @@ export default function AboutPage() {
             Sovereign and air-gapped deployments are quoted
             individually —{' '}
             <a
-              href="https://github.com/dramitsinghindia/Prahari/discussions"
+              href="https://github.com/dr1320/Prahari/discussions"
               target="_blank"
               rel="noreferrer"
               className="text-brand-300 underline decoration-brand-500/40 underline-offset-2"

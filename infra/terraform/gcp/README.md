@@ -94,7 +94,7 @@ For anything shared across operators, use GCS:
 ## Container images
 
 The defaults point at the public GHCR demo images
-(`ghcr.io/dramitsinghindia/prahari-{api,web,ingest}:latest`) so the skeleton runs with
+(`ghcr.io/dr1320/prahari-{api,web,ingest}:latest`) so the skeleton runs with
 zero CI work. For a real deployment, push your own images to the Artifact
 Registry repo this stack provisions:
 
@@ -168,7 +168,7 @@ This is the **skeleton**, not the full migration. Known gaps:
   Artifact Registry are a one-line addition (`encryption_key_name = ...`)
   and intentionally left out of the skeleton to keep the trust boundary
   small.
-- **Demo image source.** `ghcr.io/dramitsinghindia/prahari-*` is the default for the
+- **Demo image source.** `ghcr.io/dr1320/prahari-*` is the default for the
   zero-config experience; don't ship that to production. See *Container
   images* above.
 

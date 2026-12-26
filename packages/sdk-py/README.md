@@ -1,9 +1,9 @@
 # prahari-sdk
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-yellow.svg)](../../LICENSE)
-[![PyPI release](https://img.shields.io/badge/pypi-not%20yet%20published-f59e0b)](https://github.com/dramitsinghindia/Prahari/blob/main/CHANGELOG.md)
+[![PyPI release](https://img.shields.io/badge/pypi-not%20yet%20published-f59e0b)](https://github.com/dr1320/Prahari/blob/main/CHANGELOG.md)
 
-Async Python client SDK for [Prahari](https://github.com/dramitsinghindia/Prahari).
+Async Python client SDK for [Prahari](https://github.com/dr1320/Prahari).
 
 > **Status — monorepo today, not yet on PyPI.** `pip install prahari-sdk` does not resolve; install from the monorepo source path below. The import path (`prahari_sdk`) and API surface stay identical once it ships.
 
@@ -11,7 +11,7 @@ Async Python client SDK for [Prahari](https://github.com/dramitsinghindia/Prahar
 
 ```bash
 # Today (from this monorepo):
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari && pip install -e packages/sdk-py
 
 # Not yet on PyPI — the upload is blocked on registry credentials,

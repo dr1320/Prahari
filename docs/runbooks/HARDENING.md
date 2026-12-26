@@ -45,11 +45,11 @@ If you only need a quick local demo, use [`make up && make demo`](../../README.m
 
 ## 4. Container and supply chain
 
-- [ ] Pull only signed images from `ghcr.io/dramitsinghindia/prahari-*` and verify Cosign signatures in your admission controller.
+- [ ] Pull only signed images from `ghcr.io/dr1320/prahari-*` and verify Cosign signatures in your admission controller.
 - [ ] Keep `securityContext.runAsNonRoot: true` and `readOnlyRootFilesystem: true` for every workload — these are the chart defaults; do not override unless you genuinely need to.
 - [ ] Run images with a read-only root filesystem and the minimum capability set (`drop: ["ALL"]`).
 - [ ] Enable `PodSecurityAdmission` in `restricted` mode on the namespace Prahari runs in.
-- [ ] Subscribe to GitHub Security Advisories for [`dramitsinghindia/Prahari`](https://github.com/dramitsinghindia/Prahari/security/advisories) and for upstream [`beenuar/AiSOC`](https://github.com/beenuar/AiSOC/security/advisories), whose images this stack runs, and patch within the SLA window in [`SECURITY.md`](../../SECURITY.md).
+- [ ] Subscribe to GitHub Security Advisories for [`dr1320/Prahari`](https://github.com/dr1320/Prahari/security/advisories) and for upstream [`beenuar/AiSOC`](https://github.com/beenuar/AiSOC/security/advisories), whose images this stack runs, and patch within the SLA window in [`SECURITY.md`](../../SECURITY.md).
 
 ## 5. Observability and audit
 

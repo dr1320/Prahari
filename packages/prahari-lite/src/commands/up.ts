@@ -16,7 +16,7 @@ import pc from "picocolors";
 // Pinned to a released ref so the bundle is reproducible. The compose file is
 // fetched from the tagged raw URL (no clone). Bump on each release.
 const PINNED_REF = process.env.PRAHARI_UP_REF || "main";
-const COMPOSE_URL = `https://raw.githubusercontent.com/dramitsinghindia/Prahari/${PINNED_REF}/infra/compose/docker-compose.demo.yml`;
+const COMPOSE_URL = `https://raw.githubusercontent.com/dr1320/Prahari/${PINNED_REF}/infra/compose/docker-compose.demo.yml`;
 
 export interface UpFlags {
   ref?: string;
@@ -70,7 +70,7 @@ export async function runUp(flags: UpFlags, log: (s: string) => void = console.l
     composeText = await resp.text();
   } catch (err) {
     log(pc.red(`Could not fetch the compose bundle: ${(err as Error).message}`));
-    log(pc.dim("Falling back to the clone path: git clone https://github.com/dramitsinghindia/Prahari && cd Prahari && pnpm prahari:demo"));
+    log(pc.dim("Falling back to the clone path: git clone https://github.com/dr1320/Prahari && cd Prahari && pnpm prahari:demo"));
     return 1;
   }
 

@@ -89,7 +89,7 @@ ${pc.bold("EXAMPLES")}
   cat rule.yml | npx @prahari/lite translate --from sigma --to spl,kql
   npx @prahari/lite up
 
-Open source · AGPL-3.0 · https://github.com/dramitsinghindia/Prahari
+Open source · AGPL-3.0 · https://github.com/dr1320/Prahari
 `;
 
 async function main(): Promise<number> {

@@ -283,7 +283,7 @@ chat unfurl shows; the wordmark and the value proposition stay readable.
 
 ### The instruction for the owner
 
-> Go to <https://github.com/dramitsinghindia/AI-SOC/settings> → General → Social preview →
+> Go to <https://github.com/dr1320/AI-SOC/settings> → General → Social preview →
 > Edit → Upload an image, and upload
 > `apps/docs/static/img/aisoc-github-social-preview.png` from a checkout of this
 > branch.

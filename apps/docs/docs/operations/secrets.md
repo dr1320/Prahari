@@ -116,7 +116,7 @@ machine account keeps the contributor graph honest:
    the credentials in 1Password).
 2. Generate a fine-grained PAT under
    `Settings → Developer settings → Personal access tokens → Fine-grained`.
-3. Resource owner: the `dramitsinghindia` account (or your fork's owner).
+3. Resource owner: the `dr1320` account (or your fork's owner).
 4. Repository access: `Only select repositories` → Prahari.
 5. Repository permissions:
    - Contents: **Read and write**.

@@ -33,7 +33,7 @@ import { docs } from '@/lib/docs';
 import { CONNECTOR_COUNT } from '@/data/connectorCount';
 import { EXECUTABLE_DETECTION_COUNT } from '@/data/corpusStats';
 
-const REPO_URL = 'https://github.com/dramitsinghindia/Prahari';
+const REPO_URL = 'https://github.com/dr1320/Prahari';
 
 /**
  * Core-profile service count. Sourced from the deployment-profile table in
@@ -141,7 +141,7 @@ export function Hero() {
                   <span className="select-none text-velvet-content-tertiary">$ </span>
                   <span className="text-velvet-emerald-mint">git clone</span>{' '}
                   <span className="text-velvet-content-primary">
-                    https://github.com/dramitsinghindia/Prahari
+                    https://github.com/dr1320/Prahari
                   </span>
                   {'\n'}
                   <span className="select-none text-velvet-content-tertiary">$ </span>

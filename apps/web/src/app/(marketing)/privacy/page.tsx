@@ -50,7 +50,7 @@ const SECTIONS: Array<{ heading: string; body: string[] }> = [
       // The three addresses this named lived at a domain that publishes no
       // MX record, so every request bounced — and SECURITY.md's actual
       // channel is GitHub private vulnerability reporting, not an inbox.
-      'Privacy questions and deletion requests: open a thread in GitHub Discussions (github.com/dramitsinghindia/Prahari/discussions); for a self-hosted deployment, your operator is the data controller. Security disclosures: use GitHub private vulnerability reporting as described in SECURITY.md — please do not file a public issue.',
+      'Privacy questions and deletion requests: open a thread in GitHub Discussions (github.com/dr1320/Prahari/discussions); for a self-hosted deployment, your operator is the data controller. Security disclosures: use GitHub private vulnerability reporting as described in SECURITY.md — please do not file a public issue.',
     ],
   },
 ];

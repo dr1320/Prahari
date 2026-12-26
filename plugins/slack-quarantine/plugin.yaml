@@ -9,7 +9,7 @@ description: >
   thread-based updates as the incident evolves.
 author: Prahari Core Team
 tags: [slack, notification, quarantine, response]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/plugins/slack-quarantine
+homepage: https://github.com/dr1320/Prahari/tree/main/plugins/slack-quarantine
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

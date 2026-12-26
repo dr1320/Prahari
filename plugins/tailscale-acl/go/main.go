@@ -13,7 +13,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go/prahari"
+	"github.com/dr1320/Prahari/packages/plugin-sdk-go/prahari"
 )
 
 const tsAPIBase = "https://api.tailscale.com/api/v2"

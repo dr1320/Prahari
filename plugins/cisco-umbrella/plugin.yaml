@@ -8,7 +8,7 @@ description: >
   malware verdicts, and proxy events.
 author: Prahari Core Team
 tags: [network, cisco, umbrella, dns]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/cisco_umbrella.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/cisco_umbrella.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

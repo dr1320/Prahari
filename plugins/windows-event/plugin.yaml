@@ -10,7 +10,7 @@ description: >
   appropriately rather than defaulting to noise.
 author: Prahari Core Team
 tags: [edr, windows, sysmon, wef, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/windows_event.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/windows_event.py
 license: AGPL-3.0-only
 min_prahari_version: "7.0.0"
 config_schema:

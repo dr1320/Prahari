@@ -17,7 +17,7 @@ tags:
   - tailscale
   - audit
   - iam
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/plugins/tailscale-connector
+homepage: https://github.com/dr1320/Prahari/tree/main/plugins/tailscale-connector
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

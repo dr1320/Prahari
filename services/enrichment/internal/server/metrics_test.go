@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/handler"
+	"github.com/dr1320/Prahari/enrichment/internal/handler"
 )
 
 func get(t *testing.T, router http.Handler, path, authorization string) *httptest.ResponseRecorder {

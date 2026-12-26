@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/enricher"
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/tenantauth"
+	"github.com/dr1320/Prahari/enrichment/internal/enricher"
+	"github.com/dr1320/Prahari/enrichment/internal/tenantauth"
 )
 
 // Depth plan wave 2, item 8.3 — revised for GHSA-qf6m-hgwv-65f9.

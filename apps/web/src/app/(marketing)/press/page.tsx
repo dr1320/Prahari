@@ -28,14 +28,14 @@ const QUOTE_LINES = [
 ];
 
 const QUOTABLE_ARTEFACTS: Array<{ label: string; href: string }> = [
-  { label: 'README + architecture', href: 'https://github.com/dramitsinghindia/Prahari' },
+  { label: 'README + architecture', href: 'https://github.com/dr1320/Prahari' },
   {
     label: 'CHANGELOG (release-by-release diffs)',
-    href: 'https://github.com/dramitsinghindia/Prahari/blob/main/CHANGELOG.md',
+    href: 'https://github.com/dr1320/Prahari/blob/main/CHANGELOG.md',
   },
   {
     label: 'ROADMAP',
-    href: 'https://github.com/dramitsinghindia/Prahari/blob/main/ROADMAP.md',
+    href: 'https://github.com/dr1320/Prahari/blob/main/ROADMAP.md',
   },
   {
     label: 'Public benchmark methodology',
@@ -43,7 +43,7 @@ const QUOTABLE_ARTEFACTS: Array<{ label: string; href: string }> = [
   },
   {
     label: 'Security policy',
-    href: 'https://github.com/dramitsinghindia/Prahari/blob/main/SECURITY.md',
+    href: 'https://github.com/dr1320/Prahari/blob/main/SECURITY.md',
   },
 ];
 
@@ -70,7 +70,7 @@ export default function PressPage() {
                 address bounced. Discussions is the contact channel
                 SUPPORT.md names. */}
             <a
-              href="https://github.com/dramitsinghindia/Prahari/discussions"
+              href="https://github.com/dr1320/Prahari/discussions"
               target="_blank"
               rel="noreferrer"
               className="text-brand-300 underline decoration-brand-500/40 underline-offset-2"

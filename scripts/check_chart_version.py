@@ -11,7 +11,7 @@ carries. ``version`` — the chart's own — was read by nothing at all.
 v13.0.0 is what that cost. The release bumped ``appVersion`` from ``v12.3.2``
 to ``v13.0.0`` and left ``version`` at ``5.9.2``, which v12.3.2 had already
 published. ``helm push`` does not refuse an existing version, so
-``oci://ghcr.io/dramitsinghindia/charts/prahari:5.9.2`` was republished pointing at a
+``oci://ghcr.io/dr1320/charts/prahari:5.9.2`` was republished pointing at a
 different application. The registry still shows it: ``5.9.2`` reads
 ``appVersion: v13.0.0`` today, and the bytes v12.3.2 published are gone. An
 operator who pinned ``--version 5.9.2`` got one application in September and
@@ -137,7 +137,7 @@ except ImportError:  # pragma: no cover - the message matters more than the path
 
 CHART_REL = "infra/helm/prahari"
 REGISTRY = "ghcr.io"
-CHART_REPOSITORY = "dramitsinghindia/charts/prahari"
+CHART_REPOSITORY = "dr1320/charts/prahari"
 _TIMEOUT = 30
 _MANIFEST_TYPES = (
     "application/vnd.oci.image.manifest.v1+json",

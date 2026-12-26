@@ -6,7 +6,7 @@ sidebar_position: 2
 
 Playbooks are reusable, declarative workflows that orchestrate investigation and
 response. They run inside the `services/agents` service via the
-[`PlaybookEngine`](https://github.com/dramitsinghindia/Prahari/tree/main/services/agents/app/playbook/engine.py),
+[`PlaybookEngine`](https://github.com/dr1320/Prahari/tree/main/services/agents/app/playbook/engine.py),
 emit realtime events, and can be authored as JSON or via the visual React Flow
 editor in the web app.
 
@@ -14,7 +14,7 @@ editor in the web app.
 
 A playbook is a Pydantic model with metadata, a trigger, and an ordered list of
 steps. The wire format is JSON; the runtime model is in
-[`services/agents/app/playbook/models.py`](https://github.com/dramitsinghindia/Prahari/tree/main/services/agents/app/playbook/models.py).
+[`services/agents/app/playbook/models.py`](https://github.com/dr1320/Prahari/tree/main/services/agents/app/playbook/models.py).
 
 ```json
 {
@@ -84,9 +84,9 @@ collapsed into this set in each connector's `normalize()`.
 ## Steps
 
 Each step has a `type`. The authoring contract is
-[`schemas/playbook.schema.json`](https://github.com/dramitsinghindia/Prahari/tree/main/schemas/playbook.schema.json),
+[`schemas/playbook.schema.json`](https://github.com/dr1320/Prahari/tree/main/schemas/playbook.schema.json),
 and its `x-prahari-execution` map records what
-[`engine.py`](https://github.com/dramitsinghindia/Prahari/tree/main/services/agents/app/playbook/engine.py)
+[`engine.py`](https://github.com/dr1320/Prahari/tree/main/services/agents/app/playbook/engine.py)
 actually does with each one. `scripts/check_playbook_schema_parity.py` holds
 the two together in both directions, so the table below cannot quietly stop
 being true.
@@ -344,7 +344,7 @@ Channel format: `playbook:<run_id>`. Subscribe via WebSocket
 ## Starter templates
 
 Prahari ships with starter playbooks under
-[`services/agents/data/playbooks/`](https://github.com/dramitsinghindia/Prahari/tree/main/services/agents/data/playbooks):
+[`services/agents/data/playbooks/`](https://github.com/dr1320/Prahari/tree/main/services/agents/data/playbooks):
 
 | Template | Trigger | Description |
 |----------|---------|-------------|

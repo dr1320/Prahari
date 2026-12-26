@@ -13,9 +13,9 @@ import (
 	"log"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/osquery-extensions/internal/config"
-	"github.com/dramitsinghindia/Prahari/osquery-extensions/internal/prahariapi"
-	"github.com/dramitsinghindia/Prahari/osquery-extensions/tables"
+	"github.com/dr1320/Prahari/osquery-extensions/internal/config"
+	"github.com/dr1320/Prahari/osquery-extensions/internal/prahariapi"
+	"github.com/dr1320/Prahari/osquery-extensions/tables"
 	osquery "github.com/osquery/osquery-go"
 	"github.com/osquery/osquery-go/plugin/table"
 )

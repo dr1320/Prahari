@@ -22,7 +22,7 @@ published evaluation semantics needed that space.
 **Production never silently falls back to synthetic data.** An unreachable
 backend makes the console name the failure rather than invent an
 investigation, and an unmeasured figure reads *not measured*, never `0`. It
-was not always so: [the reality audit](https://github.com/dramitsinghindia/Prahari/blob/main/docs/audit/REPOSITORY_REALITY.md)
+was not always so: [the reality audit](https://github.com/dr1320/Prahari/blob/main/docs/audit/REPOSITORY_REALITY.md)
 has each case.
 
 The same discipline governs the published numbers themselves — which model

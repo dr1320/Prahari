@@ -14,8 +14,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/enricher"
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/tenantauth"
+	"github.com/dr1320/Prahari/enrichment/internal/enricher"
+	"github.com/dr1320/Prahari/enrichment/internal/tenantauth"
 )
 
 func TestAHandlerWithoutAPrincipalRefuses(t *testing.T) {

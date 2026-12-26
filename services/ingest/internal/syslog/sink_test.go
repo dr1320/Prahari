@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/inbox"
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/inbox"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
 	"github.com/google/uuid"
 )
 

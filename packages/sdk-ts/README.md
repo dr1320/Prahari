@@ -1,9 +1,9 @@
 # @prahari/sdk
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-yellow.svg)](../../LICENSE)
-[![npm release](https://img.shields.io/badge/npm-not%20yet%20published-f59e0b)](https://github.com/dramitsinghindia/Prahari/blob/main/CHANGELOG.md)
+[![npm release](https://img.shields.io/badge/npm-not%20yet%20published-f59e0b)](https://github.com/dr1320/Prahari/blob/main/CHANGELOG.md)
 
-TypeScript client SDK for [Prahari](https://github.com/dramitsinghindia/Prahari) — auto-generated types from `docs/openapi.yaml`, hand-crafted ergonomic API.
+TypeScript client SDK for [Prahari](https://github.com/dr1320/Prahari) — auto-generated types from `docs/openapi.yaml`, hand-crafted ergonomic API.
 
 > **Status — monorepo today, not yet on npm.** `npm install @prahari/sdk` does not resolve; use the monorepo source path below. The import path (`@prahari/sdk`) and API surface stay identical once it ships.
 
@@ -11,7 +11,7 @@ TypeScript client SDK for [Prahari](https://github.com/dramitsinghindia/Prahari)
 
 ```bash
 # Today (from this monorepo):
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari && pnpm --filter @prahari/sdk install
 
 # Not yet on npm — the upload is blocked on registry credentials,

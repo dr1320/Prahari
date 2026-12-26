@@ -13,7 +13,7 @@ indexer. The Wazuh connector polls the **indexer** directly for alerts that
 exceed a configurable rule-level threshold and normalizes them into Prahari's
 canonical event shape.
 
-**[Kavach EDR](https://github.com/dramitsinghindia/edr-airgap-stack) is built on
+**[Kavach EDR](https://github.com/dr1320/edr-airgap-stack) is built on
 Wazuh and connects here too.** With Kavach, Prahari can also respond: see
 [Respond through Kavach EDR](#respond-through-kavach-edr).
 

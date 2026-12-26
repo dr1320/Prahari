@@ -26,7 +26,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "release.yml"
-IMAGE = "ghcr.io/dramitsinghindia/prahari-core-api"
+IMAGE = "ghcr.io/dr1320/prahari-core-api"
 
 
 def _tag_script() -> str:

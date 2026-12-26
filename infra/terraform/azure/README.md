@@ -101,7 +101,7 @@ For anything shared across operators, use an Azure Storage backend:
 ## Container images
 
 The defaults point at the public GHCR demo images
-(`ghcr.io/dramitsinghindia/prahari-{api,web,ingest}:latest`) so the skeleton runs with
+(`ghcr.io/dr1320/prahari-{api,web,ingest}:latest`) so the skeleton runs with
 zero CI work. For a real deployment, push your own images to the ACR this stack
 provisions:
 
@@ -173,7 +173,7 @@ This is the **skeleton**, not the full migration. Known gaps:
 - **Key Vault public access stays on** to keep first-run secret population
   simple (it mirrors GCP Secret Manager's API-plane reachability). Lock it down
   with a private endpoint + `network_acls` for a hardened install.
-- **Demo image source.** `ghcr.io/dramitsinghindia/prahari-*` is the zero-config default;
+- **Demo image source.** `ghcr.io/dr1320/prahari-*` is the zero-config default;
   don't ship that to production. See *Container images* above.
 
 ## Tear-down

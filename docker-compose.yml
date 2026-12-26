@@ -407,7 +407,7 @@ services:
         # source-built images; make up fills it from the VERSION file, the
         # same value publish-images.yml passes at release build time.
         PRAHARI_VERSION: ${PRAHARI_BUILD_VERSION:-}
-    image: ghcr.io/dramitsinghindia/prahari-core-api:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-core-api:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-api
     depends_on:
@@ -679,7 +679,7 @@ services:
     build:
       context: ./services/ingest
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-ingest:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-ingest:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-ingest
     depends_on:
@@ -785,7 +785,7 @@ services:
     build:
       context: ./services/enrichment
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-enrichment:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-enrichment:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-enrichment
     depends_on:
@@ -835,7 +835,7 @@ services:
     build:
       context: ./services/fusion
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-fusion:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-fusion:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-fusion
     depends_on:
@@ -911,7 +911,7 @@ services:
         # source-built images; make up fills it from the VERSION file, the
         # same value publish-images.yml passes at release build time.
         PRAHARI_VERSION: ${PRAHARI_BUILD_VERSION:-}
-    image: ghcr.io/dramitsinghindia/prahari-agents:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-agents:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-agents
     depends_on:
@@ -1396,7 +1396,7 @@ services:
     build:
       context: ./services/osquery-tls
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-osquery-tls:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-osquery-tls:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-osquery-tls
     depends_on:
@@ -1486,7 +1486,7 @@ services:
     build:
       context: ./services/actions
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-actions:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-actions:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-actions
     depends_on:
@@ -1552,7 +1552,7 @@ services:
     build:
       context: ./services/connectors
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-connectors:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-connectors:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-connectors
     depends_on:
@@ -1666,7 +1666,7 @@ services:
     build:
       context: ./services/threatintel
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-threatintel:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-threatintel:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-threatintel
     depends_on:
@@ -1750,7 +1750,7 @@ services:
     build:
       context: ./services/ueba
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-ueba:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-ueba:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-ueba
     depends_on:
@@ -1851,7 +1851,7 @@ services:
     build:
       context: ./services/honeytokens
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-honeytokens:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-honeytokens:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-honeytokens
     depends_on:
@@ -1918,7 +1918,7 @@ services:
     build:
       context: ./services/purple-team
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-purple-team:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-purple-team:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-purple-team
     depends_on:
@@ -1977,7 +1977,7 @@ services:
     build:
       context: ./services/realtime
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-realtime:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-realtime:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-realtime
     depends_on:
@@ -2013,7 +2013,7 @@ services:
     build:
       context: ./services/slack-bot
       dockerfile: Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-slack-bot:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-slack-bot:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-slack-bot
     depends_on:
@@ -2061,7 +2061,7 @@ services:
     # Built locally and deliberately not given an `image:` tag yet. The
     # publish matrix now carries teams-bot, so the package exists from the
     # next release — and until that release has actually run, naming a
-    # `ghcr.io/dramitsinghindia/prahari-teams-bot` tag here would tell an operator to
+    # `ghcr.io/dr1320/prahari-teams-bot` tag here would tell an operator to
     # pull something that has never been published.
     # `scripts/check_published_images.py` is what catches that, and it
     # caught exactly this.
@@ -2108,7 +2108,7 @@ services:
   # tells people to start with.
   #
   # Built locally with no `image:` tag, the way teams-bot is. The
-  # `ghcr.io/dramitsinghindia/prahari-mcp` package publishes now (publish-images.yml and
+  # `ghcr.io/dr1320/prahari-mcp` package publishes now (publish-images.yml and
   # release.yml both carry it), so this could name it — kept building from
   # source so the opt-in profile matches the checkout it runs beside, the
   # same reasoning as teams-bot. `scripts/check_published_images.py` verifies
@@ -2178,7 +2178,7 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-    image: ghcr.io/dramitsinghindia/prahari-web:${PRAHARI_VERSION:-latest}
+    image: ghcr.io/dr1320/prahari-web:${PRAHARI_VERSION:-latest}
     pull_policy: ${PRAHARI_PULL_POLICY:-missing}
     container_name: prahari-web
     depends_on:

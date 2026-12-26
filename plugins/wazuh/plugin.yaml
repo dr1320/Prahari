@@ -12,7 +12,7 @@ description: >
   file on endpoints that run Kavach EDR.
 author: Prahari Core Team
 tags: [siem, xdr, edr, wazuh, kavach, opensource, hids, fim]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/wazuh.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/wazuh.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

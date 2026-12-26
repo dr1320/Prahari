@@ -35,11 +35,11 @@ as coverage and is not.
 The executable set is 1,197 native rules, authored as Python specs and backed by
 positive and negative fixtures, plus 2,171 imported Sigma rules translated
 into the matcher's own language by
-[`scripts/compile_sigma_ruleset.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/compile_sigma_ruleset.py).
-[`docs/detections/truth-table.md`](https://github.com/dramitsinghindia/Prahari/blob/main/docs/detections/truth-table.md)
+[`scripts/compile_sigma_ruleset.py`](https://github.com/dr1320/Prahari/blob/main/scripts/compile_sigma_ruleset.py).
+[`docs/detections/truth-table.md`](https://github.com/dr1320/Prahari/blob/main/docs/detections/truth-table.md)
 cross-checks these counts against the loaded ruleset. Imported tiers are
 normalized into the Prahari schema by
-the source-specific importers under [`tools/detection_import/`](https://github.com/dramitsinghindia/Prahari/blob/main/tools/detection_import/README.md)
+the source-specific importers under [`tools/detection_import/`](https://github.com/dr1320/Prahari/blob/main/tools/detection_import/README.md)
 and remain empty in a fresh checkout until you run them.
 
 ## What "executable" means here
@@ -101,7 +101,7 @@ field-scoped matcher, and Sigma modifiers with no matcher operator (`|base64`,
 
 The full taxonomy, with an example rule for every reason and the per-connector
 breakdown of what does ship, is in
-[the compilation report](https://github.com/dramitsinghindia/Prahari/blob/main/docs/detections/sigma-compilation.md).
+[the compilation report](https://github.com/dr1320/Prahari/blob/main/docs/detections/sigma-compilation.md).
 That report also records a known attribution gap: the importer never captured
 the upstream `author:` field, so DRL-1.1 attribution travels as repository,
 rule id, upstream path and licence, but not as the person who wrote it.
@@ -189,7 +189,7 @@ provenance:
 ```
 
 The full attribution table for every redistributed corpus lives in the repo's
-[`.github/LICENSES.md`](https://github.com/dramitsinghindia/Prahari/blob/main/.github/LICENSES.md).
+[`.github/LICENSES.md`](https://github.com/dr1320/Prahari/blob/main/.github/LICENSES.md).
 
 ### Quarantine
 
@@ -208,7 +208,7 @@ corpus reads the latter.
 
 ## CI validation
 
-The validator at [`scripts/validate_detections.py`](https://github.com/dramitsinghindia/Prahari/blob/main/scripts/validate_detections.py)
+The validator at [`scripts/validate_detections.py`](https://github.com/dr1320/Prahari/blob/main/scripts/validate_detections.py)
 classifies every rule by tier from its on-disk path and applies the right
 checks:
 
@@ -235,7 +235,7 @@ directory layout and said 5,937 quarantined where the truth table said 4,213.
 Counts move as importers refresh upstream sources; the line above is a
 sample, not a hard target.
 
-CI integration is wired into the [`Validate Detection Rules`](https://github.com/dramitsinghindia/Prahari/actions/workflows/validate-detections.yml)
+CI integration is wired into the [`Validate Detection Rules`](https://github.com/dr1320/Prahari/actions/workflows/validate-detections.yml)
 workflow.
 
 ## MITRE coverage
@@ -272,7 +272,7 @@ curl -X POST http://localhost:8000/api/v1/marketplace/install \
 
 ## Importing third-party rules
 
-The importers under [`tools/detection_import/`](https://github.com/dramitsinghindia/Prahari/blob/main/tools/detection_import/README.md)
+The importers under [`tools/detection_import/`](https://github.com/dr1320/Prahari/blob/main/tools/detection_import/README.md)
 clone pinned upstream commits, normalize each rule into the Prahari schema, and
 emit them into the matching `detections/<source>-imports/` tree with
 provenance attached.

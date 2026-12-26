@@ -117,7 +117,7 @@ export default function BlogIndexPage() {
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-300">
               Share a one-paragraph pitch in{' '}
               <a
-                href="https://github.com/dramitsinghindia/Prahari/discussions"
+                href="https://github.com/dr1320/Prahari/discussions"
                 target="_blank"
                 rel="noreferrer"
                 className="text-brand-300 underline underline-offset-2 hover:text-brand-200"
@@ -126,7 +126,7 @@ export default function BlogIndexPage() {
               </a>{' '}
               or open an issue on{' '}
               <a
-                href="https://github.com/dramitsinghindia/Prahari/issues"
+                href="https://github.com/dr1320/Prahari/issues"
                 target="_blank"
                 rel="noreferrer"
                 className="text-brand-300 underline underline-offset-2 hover:text-brand-200"

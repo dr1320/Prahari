@@ -12,7 +12,7 @@ description: >
   if a high-signal subset needs to be faster.
 author: Prahari Core Team
 tags: [cloud, azure, entra, event-hubs, activity-log, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/azure_event_hubs.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/azure_event_hubs.py
 license: AGPL-3.0-only
 min_prahari_version: "17.0.0"
 config_schema:

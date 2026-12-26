@@ -47,7 +47,7 @@ import { cn } from '@/lib/utils';
  * is a clone, and an open-source landing page should not hand a self-hoster
  * another deployment's hostname as the product's front door.
  */
-const REPO_URL = 'https://github.com/dramitsinghindia/Prahari';
+const REPO_URL = 'https://github.com/dr1320/Prahari';
 
 const NAV_LINKS: ReadonlyArray<{ label: string; href: string }> = [
   { label: 'Product', href: '/#product' },

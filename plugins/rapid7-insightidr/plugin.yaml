@@ -8,7 +8,7 @@ description: >
   search across collected sources.
 author: Prahari Core Team
 tags: [siem, rapid7, insightidr, udba]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/rapid7_insightidr.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/rapid7_insightidr.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

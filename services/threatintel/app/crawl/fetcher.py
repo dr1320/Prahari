@@ -87,7 +87,7 @@ MAX_ROBOTS_BYTES = 512 * 1024
 
 #: Identifies the crawler and says who to contact. A site owner who wants this
 #: traffic to stop must be able to find out what it is without packet capture.
-USER_AGENT = "Prahari-IntelCrawler/1.0 (+https://github.com/dramitsinghindia/Prahari)"
+USER_AGENT = "Prahari-IntelCrawler/1.0 (+https://github.com/dr1320/Prahari)"
 
 _ALLOWED_SCHEMES = ("http", "https")
 

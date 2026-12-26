@@ -8,7 +8,7 @@ Developer CLI for building, validating, and publishing Prahari plugins and detec
 
 ```bash
 # Today (from this monorepo):
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari && pip install -e packages/prahari-cli
 
 # Not yet on PyPI — the upload is blocked on registry credentials,

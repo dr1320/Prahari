@@ -60,7 +60,7 @@ jobs:
 
       - name: Build docs
         env:
-          DOCS_URL: https://dramitsinghindia.github.io
+          DOCS_URL: https://dr1320.github.io
           DOCS_BASE_URL: /Prahari/
         run: pnpm --filter @prahari/docs build
 

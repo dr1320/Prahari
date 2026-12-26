@@ -45,7 +45,7 @@ const OPTIONS: ReadonlyArray<DeployOption> = [
     residency: 'Operator-defined',
     body:
       'Render one-click, Docker Compose, Fly.io, Helm, AWS Terraform — pick any. The slim demo stack ships pre-seeded with a LockBit case mid-investigation.',
-    cta: { label: 'Self-host on GitHub', href: 'https://github.com/dramitsinghindia/Prahari' },
+    cta: { label: 'Self-host on GitHub', href: 'https://github.com/dr1320/Prahari' },
   },
   {
     id: 'sovereign',

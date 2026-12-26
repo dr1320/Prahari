@@ -10,7 +10,7 @@ description: >
   a read-only REST API key.
 author: Prahari Core Team
 tags: [saas, oncall, paging, incidents, audit, pagerduty]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/pagerduty.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/pagerduty.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

@@ -42,7 +42,7 @@ The first poll is the honest signal that the credential works. A connector that 
 
 <!-- BEGIN HUMAN NOTES -->
 
-[DefSIEM](https://github.com/dramitsinghindia/defsiem) is a SIEM for closed and
+[DefSIEM](https://github.com/dr1320/defsiem) is a SIEM for closed and
 air-gapped networks. Prahari reads its alerts, with the detail of each one, and
 leaves its raw events there. It changes nothing in DefSIEM.
 

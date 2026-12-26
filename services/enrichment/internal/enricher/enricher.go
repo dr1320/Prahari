@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/cache"
+	"github.com/dr1320/Prahari/enrichment/internal/cache"
 	"github.com/rs/zerolog/log"
 )
 

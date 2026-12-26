@@ -40,7 +40,7 @@ import pathlib
 import urllib.error
 import urllib.request
 
-REPO = os.environ.get("PRAHARI_SNAPSHOT_REPO", "dramitsinghindia/Prahari")
+REPO = os.environ.get("PRAHARI_SNAPSHOT_REPO", "dr1320/Prahari")
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_JSON = REPO_ROOT / "docs" / "adoption" / "snapshot.json"
 OUT_MD = REPO_ROOT / "docs" / "adoption" / "README.md"

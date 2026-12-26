@@ -20,10 +20,10 @@ deploying to production, see [Deployment options](./deployment/docker).
 
 ```bash
 # Linux + macOS (one-liner):
-curl -fsSL https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/dr1320/Prahari/main/install.sh | bash
 
 # Windows (PowerShell, as your normal user — winget elevates per package):
-iwr -useb https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.ps1 | iex
+iwr -useb https://raw.githubusercontent.com/dr1320/Prahari/main/install.ps1 | iex
 ```
 
 When the installer finishes, the CORE stack is running at
@@ -146,13 +146,13 @@ CORE stack that has demonstrably processed an event.
 
 ```bash
 # Linux/macOS — clone to ~/work/prahari instead of ~/prahari:
-curl -fsSL https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/dr1320/Prahari/main/install.sh -o install.sh
 bash install.sh --clone-dir "$HOME/work/prahari"
 ```
 
 ```powershell
 # Windows — clone to D:\src\prahari instead of $HOME\prahari:
-iwr -useb https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.ps1 -OutFile $env:TEMP\prahari-install.ps1
+iwr -useb https://raw.githubusercontent.com/dr1320/Prahari/main/install.ps1 -OutFile $env:TEMP\prahari-install.ps1
 & $env:TEMP\prahari-install.ps1 -CloneDir 'D:\src\prahari'
 ```
 
@@ -161,18 +161,18 @@ iwr -useb https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/instal
 Recommended for production-adjacent machines. Both scripts live at the
 repo root and are short enough to read in one sitting:
 
-- [`install.sh`](https://github.com/dramitsinghindia/Prahari/blob/main/install.sh) — Linux + macOS (~620 lines, pure POSIX-friendly bash)
-- [`install.ps1`](https://github.com/dramitsinghindia/Prahari/blob/main/install.ps1) — Windows PowerShell
+- [`install.sh`](https://github.com/dr1320/Prahari/blob/main/install.sh) — Linux + macOS (~620 lines, pure POSIX-friendly bash)
+- [`install.ps1`](https://github.com/dr1320/Prahari/blob/main/install.ps1) — Windows PowerShell
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.sh
+curl -fsSLO https://raw.githubusercontent.com/dr1320/Prahari/main/install.sh
 less install.sh         # read it
 shellcheck install.sh   # optional: confirm it's lint-clean
 bash install.sh
 ```
 
 ```powershell
-iwr -useb https://raw.githubusercontent.com/dramitsinghindia/Prahari/main/install.ps1 -OutFile install.ps1
+iwr -useb https://raw.githubusercontent.com/dr1320/Prahari/main/install.ps1 -OutFile install.ps1
 notepad install.ps1     # read it
 .\install.ps1
 ```
@@ -282,7 +282,7 @@ The [troubleshooting page](./operations/troubleshooting) has runbooks
 for the most common stack-level failure modes (healthchecks red,
 Postgres OOM, Kafka cluster-id drift, …). For installer-specific bugs,
 file an issue with the installer's full output —
-[github.com/dramitsinghindia/Prahari/issues](https://github.com/dramitsinghindia/Prahari/issues).
+[github.com/dr1320/Prahari/issues](https://github.com/dr1320/Prahari/issues).
 
 ## Security notes
 
@@ -296,12 +296,12 @@ file an issue with the installer's full output —
   **not** join AD, change Defender settings, or reconfigure Windows
   Update.
 - The Docker images pulled by the demo
-  (`ghcr.io/dramitsinghindia/prahari-*`) are signed with [Cosign](https://docs.sigstore.dev/cosign/signing/overview/);
+  (`ghcr.io/dr1320/prahari-*`) are signed with [Cosign](https://docs.sigstore.dev/cosign/signing/overview/);
   the [Docker deployment page](./deployment/docker#image-provenance)
   documents the signature verification workflow.
 - The demo seeds **synthetic data only**. No real customer data, IOCs,
   or telemetry is shipped with the installer.
-- The repo is cloned over HTTPS from `github.com/dramitsinghindia/Prahari` —
+- The repo is cloned over HTTPS from `github.com/dr1320/Prahari` —
   there is no opaque "phone home" URL involved.
 
 ## What's next

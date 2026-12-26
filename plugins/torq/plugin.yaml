@@ -10,7 +10,7 @@ description: >
   Requires an API key pair (key_id + secret) issued under Settings → API Keys.
 author: Prahari Core Team
 tags: [saas, soar, automation, audit, torq]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/torq.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/torq.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

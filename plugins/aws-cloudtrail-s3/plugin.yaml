@@ -12,7 +12,7 @@ description: >
   LookupEvents connector for anything larger than a single account.
 author: Prahari Core Team
 tags: [cloud, aws, cloudtrail, s3, sqs, vpc-flow-logs, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/aws_cloudtrail_s3.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/aws_cloudtrail_s3.py
 license: AGPL-3.0-only
 min_prahari_version: "17.0.0"
 config_schema:

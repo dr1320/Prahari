@@ -35,11 +35,11 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/dramitsinghindia/Prahari"
-Documentation = "https://dramitsinghindia.github.io/Prahari/"
-Source = "https://github.com/dramitsinghindia/Prahari/tree/main/packages/prahari-sandbox"
-Issues = "https://github.com/dramitsinghindia/Prahari/issues"
-Changelog = "https://github.com/dramitsinghindia/Prahari/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/dr1320/Prahari"
+Documentation = "https://dr1320.github.io/Prahari/"
+Source = "https://github.com/dr1320/Prahari/tree/main/packages/prahari-sandbox"
+Issues = "https://github.com/dr1320/Prahari/issues"
+Changelog = "https://github.com/dr1320/Prahari/blob/main/CHANGELOG.md"
 
 [project.scripts]
 prahari-sandbox = "prahari_sandbox.cli:main"

@@ -610,6 +610,6 @@ always on. The operator owns the trust posture; Prahari owns the gate.
 ---
 
 _The Prahari project is AGPL-3.0-licensed and community-maintained. The code
-underlying this paper is at <https://github.com/dramitsinghindia/Prahari>;
+underlying this paper is at <https://github.com/dr1320/Prahari>;
 contributions to the maturity model — new action types, tier-aware
 playbook syntax, marketplace metadata — are welcome._

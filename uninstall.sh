@@ -7,7 +7,7 @@
 #
 #   default          Stop the demo stack and delete its named volumes.
 #                    (Equivalent to: pnpm prahari:demo:down)
-#   --images         Also remove the ghcr.io/dramitsinghindia/prahari-* container images
+#   --images         Also remove the ghcr.io/dr1320/prahari-* container images
 #                    pulled by the demo (saves ~ 2-3 GB of disk).
 #   --node-modules   Also delete node_modules trees inside the repo (~ 1 GB).
 #   --repo           Also delete the Prahari repo clone itself.
@@ -160,7 +160,7 @@ stop_demo_stack() {
 }
 
 # ─── Step 2: remove pulled images ────────────────────────────────────────────
-# We only target images we know belong to Prahari, namely ghcr.io/dramitsinghindia/prahari-*.
+# We only target images we know belong to Prahari, namely ghcr.io/dr1320/prahari-*.
 # We deliberately leave alpine/postgres/redis/kafka/zookeeper images alone —
 # they're widely shared with other projects and re-pulling them is cheap.
 
@@ -172,9 +172,9 @@ remove_prahari_images() {
   fi
   section "Removing Prahari container images"
   local images
-  images=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^ghcr.io/dramitsinghindia/prahari-' || true)
+  images=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^ghcr.io/dr1320/prahari-' || true)
   if [ -z "$images" ]; then
-    info "No ghcr.io/dramitsinghindia/prahari-* images found."
+    info "No ghcr.io/dr1320/prahari-* images found."
     return 0
   fi
   printf '%s\n' "$images" | sed 's/^/  /'

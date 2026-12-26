@@ -154,7 +154,7 @@ import (
 \t"os"
 \t"strings"
 
-\t"github.com/dramitsinghindia/Prahari/services/ingest/internal/activity/ipclass"
+\t"github.com/dr1320/Prahari/services/ingest/internal/activity/ipclass"
 )
 
 func main() {

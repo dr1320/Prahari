@@ -39,7 +39,7 @@ export default function ToolsIndex() {
       <h1 style={{ fontSize: 34, fontWeight: 800, margin: 0 }}>Free tools for security analysts</h1>
       <p style={{ color: "#8b93b7", fontSize: 17, marginTop: 12, maxWidth: 640 }}>
         No login, no upload, no catch. Everything runs in your browser. Part of{" "}
-        <a href="https://github.com/dramitsinghindia/Prahari" style={{ color: "#c4cae0" }}>
+        <a href="https://github.com/dr1320/Prahari" style={{ color: "#c4cae0" }}>
           Prahari
         </a>
         .

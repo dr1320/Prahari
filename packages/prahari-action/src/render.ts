@@ -76,7 +76,7 @@ export function renderComment(result: TriageResult, notes: string[]): string {
     // No remote badge image here on purpose: this line promises "no data
     // leaves your CI", and a hotlinked badge makes every reader's browser
     // call a third-party deployment to render the comment.
-    "<sub>Triaged by the deterministic [Prahari](https://github.com/dramitsinghindia/Prahari) verdict engine — no LLM, no data leaves your CI.</sub>",
+    "<sub>Triaged by the deterministic [Prahari](https://github.com/dr1320/Prahari) verdict engine — no LLM, no data leaves your CI.</sub>",
   );
   return lines.join("\n");
 }
@@ -157,7 +157,7 @@ export function renderDigest(
 
   lines.push(
     "",
-    "<sub>Generated weekly by [Prahari](https://github.com/dramitsinghindia/Prahari). Deterministic; nothing leaves your CI.</sub>",
+    "<sub>Generated weekly by [Prahari](https://github.com/dr1320/Prahari). Deterministic; nothing leaves your CI.</sub>",
   );
   return lines.join("\n");
 }

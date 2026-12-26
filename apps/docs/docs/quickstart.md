@@ -8,7 +8,7 @@ Three commands take a fresh clone to a running Prahari that has demonstrably
 processed an event:
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git && cd Prahari
+git clone https://github.com/dr1320/Prahari.git && cd Prahari
 make up
 make smoke
 ```
@@ -83,7 +83,7 @@ Windows has no `make`. `install.ps1` runs the same steps natively — see
 ### 1. Clone and configure
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari
 ```
 
@@ -268,7 +268,7 @@ the model once and exits, and `full` is 22. `connectors` and `actions` moved
 into CORE because the API service in CORE already pointed at both and
 federated search defaults on, so the capability was enabled and aimed at a
 hostname that does not resolve; the measured cost of moving them is 124.8 MiB
-([ADR-0007](https://github.com/dramitsinghindia/Prahari/blob/main/docs/decisions/0007-connectors-and-actions-in-core.md)).
+([ADR-0007](https://github.com/dr1320/Prahari/blob/main/docs/decisions/0007-connectors-and-actions-in-core.md)).
 They are now in no profile, which means every profile run includes them, so
 `chatops` still gets `actions` for both chat bots. Named profiles compose, so
 `docker compose --profile full --profile extras up -d` is valid; it just does
@@ -280,7 +280,7 @@ gateway, which is the only thing that resolves Prahari's task aliases
 `gemma4:e4b-it-q4_K_M` behind it. Neither was there to begin with,
 and moving only the first was only half the fix: a gateway with no model still
 left the default install routing a key nobody had
-([ADR-0006](https://github.com/dramitsinghindia/Prahari/blob/main/docs/decisions/0006-llm-gateway-in-core.md)).
+([ADR-0006](https://github.com/dr1320/Prahari/blob/main/docs/decisions/0006-llm-gateway-in-core.md)).
 
 - **Out of the box, no key**: alerts are triaged by a real model. Real
   generated text, real token counts in the Investigation Ledger. A small
@@ -321,13 +321,13 @@ step, and there is nothing to remember to run in the right order.
 
 - **api** applies its raw-SQL chain
   (`services/api/migrations/*.sql`) from
-  [`app.scripts.run_migrations`](https://github.com/dramitsinghindia/Prahari/blob/main/services/api/app/scripts/run_migrations.py)
+  [`app.scripts.run_migrations`](https://github.com/dr1320/Prahari/blob/main/services/api/app/scripts/run_migrations.py)
   during startup. It has no `alembic.ini` and never did, so
   `docker compose exec api alembic upgrade head` — which earlier revisions of
   this page told you to run — fails with `No 'script_location' key found`.
 - **ueba**, **honeytokens**, **purple-team** and **osquery-tls** own their
   schemas through alembic. Each container runs
-  [`app/_migrate.py`](https://github.com/dramitsinghindia/Prahari/blob/main/services/ueba/app/_migrate.py)
+  [`app/_migrate.py`](https://github.com/dr1320/Prahari/blob/main/services/ueba/app/_migrate.py)
   before its server: it applies the chain, reads the applied revision back,
   and refuses to start the service unless it matches head. Re-running is
   free — a database already at head applies nothing.
@@ -373,7 +373,7 @@ pytest services/agents/tests/test_mitre_accuracy.py
 The harness writes `eval_report.json` and `eval_mitre_accuracy_report.json`,
 which the [eval harness page](./benchmark) renders. The same harness runs in
 CI on every PR — see
-[`.github/workflows/ci.yml`](https://github.com/dramitsinghindia/Prahari/blob/main/.github/workflows/ci.yml).
+[`.github/workflows/ci.yml`](https://github.com/dr1320/Prahari/blob/main/.github/workflows/ci.yml).
 
 > **Important**: the harness runs deterministic substrate code (extractors,
 > fusion, templates, judges) against synthetic data — it does **not** call
@@ -445,7 +445,7 @@ The same services as Path A and B, driven through `prahari <verb>` instead of
 ### 1. Install the CLI
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari
 make env      # creates .env and generates its fifteen secrets
 
@@ -493,7 +493,7 @@ script against Postgres. It is idempotent — safe to re-run after each
 ### 4. Submit your first alert
 
 The repo ships a canonical OCSF / Okta System Log fixture under
-[`examples/alerts/lateral-movement.json`](https://github.com/dramitsinghindia/Prahari/blob/main/examples/alerts/lateral-movement.json):
+[`examples/alerts/lateral-movement.json`](https://github.com/dr1320/Prahari/blob/main/examples/alerts/lateral-movement.json):
 two `user.session.start` events for the same user — first from a New York
 corporate IP, then from Saint Petersburg eight minutes later — designed to
 trip the impossible-travel detector.

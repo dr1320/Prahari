@@ -1,4 +1,4 @@
-module github.com/dramitsinghindia/Prahari/services/ingest
+module github.com/dr1320/Prahari/services/ingest
 
 go 1.26.0
 

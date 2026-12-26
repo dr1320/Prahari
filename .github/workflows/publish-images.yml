@@ -117,19 +117,19 @@ jobs:
           - service: api
             context: services/api
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-core-api
+            image: ghcr.io/dr1320/prahari-core-api
           - service: agents
             context: services/agents
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-agents
+            image: ghcr.io/dr1320/prahari-agents
           - service: realtime
             context: services/realtime
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-realtime
+            image: ghcr.io/dr1320/prahari-realtime
           - service: web
             context: .
             dockerfile: apps/web/Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-web
+            image: ghcr.io/dr1320/prahari-web
 
           # The demo build of the console, published under its own `demo` tag.
           #
@@ -147,7 +147,7 @@ jobs:
           - service: web-demo
             context: .
             dockerfile: apps/web/Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-web
+            image: ghcr.io/dr1320/prahari-web
             demo: 'true'
 
           # Full-stack backend images. Published so `docker compose up -d` can
@@ -156,53 +156,53 @@ jobs:
           - service: ingest
             context: services/ingest
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-ingest
+            image: ghcr.io/dr1320/prahari-ingest
           - service: enrichment
             context: services/enrichment
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-enrichment
+            image: ghcr.io/dr1320/prahari-enrichment
           - service: fusion
             context: services/fusion
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-fusion
+            image: ghcr.io/dr1320/prahari-fusion
           - service: actions
             context: services/actions
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-actions
+            image: ghcr.io/dr1320/prahari-actions
           - service: connectors
             context: services/connectors
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-connectors
+            image: ghcr.io/dr1320/prahari-connectors
           - service: threatintel
             context: services/threatintel
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-threatintel
+            image: ghcr.io/dr1320/prahari-threatintel
           - service: ueba
             context: services/ueba
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-ueba
+            image: ghcr.io/dr1320/prahari-ueba
           - service: slack-bot
             context: services/slack-bot
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-slack-bot
+            image: ghcr.io/dr1320/prahari-slack-bot
           # Depth 5.2. The Teams bot held the card builder and the signed
           # callback handler and shipped in no image and no compose file, so
           # nothing could post a card and nothing could receive a decision.
           - service: teams-bot
             context: services/teams-bot
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-teams-bot
+            image: ghcr.io/dr1320/prahari-teams-bot
           # Both are named by docker-compose.yml profiles (escalations, mcp)
           # and were published by nothing, so those profiles built from
           # source on every machine and the chart could not deploy them.
           - service: escalations
             context: services/escalations
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-escalations
+            image: ghcr.io/dr1320/prahari-escalations
           - service: mcp
             context: .
             dockerfile: services/mcp/Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-mcp
+            image: ghcr.io/dr1320/prahari-mcp
 
           # Named by docker-compose.yml and the Helm chart since they were
           # written, and published by nothing until now — so `docker compose
@@ -212,15 +212,15 @@ jobs:
           - service: honeytokens
             context: services/honeytokens
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-honeytokens
+            image: ghcr.io/dr1320/prahari-honeytokens
           - service: purple-team
             context: services/purple-team
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-purple-team
+            image: ghcr.io/dr1320/prahari-purple-team
           - service: osquery-tls
             context: services/osquery-tls
             dockerfile: Dockerfile
-            image: ghcr.io/dramitsinghindia/prahari-osquery-tls
+            image: ghcr.io/dr1320/prahari-osquery-tls
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -356,44 +356,44 @@ jobs:
           - mcp
         include:
           - service: api
-            image: ghcr.io/dramitsinghindia/prahari-core-api
+            image: ghcr.io/dr1320/prahari-core-api
           - service: agents
-            image: ghcr.io/dramitsinghindia/prahari-agents
+            image: ghcr.io/dr1320/prahari-agents
           - service: realtime
-            image: ghcr.io/dramitsinghindia/prahari-realtime
+            image: ghcr.io/dr1320/prahari-realtime
           - service: web
-            image: ghcr.io/dramitsinghindia/prahari-web
+            image: ghcr.io/dr1320/prahari-web
           - service: web-demo
-            image: ghcr.io/dramitsinghindia/prahari-web
+            image: ghcr.io/dr1320/prahari-web
             demo: 'true'
           - service: ingest
-            image: ghcr.io/dramitsinghindia/prahari-ingest
+            image: ghcr.io/dr1320/prahari-ingest
           - service: enrichment
-            image: ghcr.io/dramitsinghindia/prahari-enrichment
+            image: ghcr.io/dr1320/prahari-enrichment
           - service: fusion
-            image: ghcr.io/dramitsinghindia/prahari-fusion
+            image: ghcr.io/dr1320/prahari-fusion
           - service: actions
-            image: ghcr.io/dramitsinghindia/prahari-actions
+            image: ghcr.io/dr1320/prahari-actions
           - service: connectors
-            image: ghcr.io/dramitsinghindia/prahari-connectors
+            image: ghcr.io/dr1320/prahari-connectors
           - service: threatintel
-            image: ghcr.io/dramitsinghindia/prahari-threatintel
+            image: ghcr.io/dr1320/prahari-threatintel
           - service: ueba
-            image: ghcr.io/dramitsinghindia/prahari-ueba
+            image: ghcr.io/dr1320/prahari-ueba
           - service: slack-bot
-            image: ghcr.io/dramitsinghindia/prahari-slack-bot
+            image: ghcr.io/dr1320/prahari-slack-bot
           - service: teams-bot
-            image: ghcr.io/dramitsinghindia/prahari-teams-bot
+            image: ghcr.io/dr1320/prahari-teams-bot
           - service: escalations
-            image: ghcr.io/dramitsinghindia/prahari-escalations
+            image: ghcr.io/dr1320/prahari-escalations
           - service: mcp
-            image: ghcr.io/dramitsinghindia/prahari-mcp
+            image: ghcr.io/dr1320/prahari-mcp
           - service: honeytokens
-            image: ghcr.io/dramitsinghindia/prahari-honeytokens
+            image: ghcr.io/dr1320/prahari-honeytokens
           - service: purple-team
-            image: ghcr.io/dramitsinghindia/prahari-purple-team
+            image: ghcr.io/dr1320/prahari-purple-team
           - service: osquery-tls
-            image: ghcr.io/dramitsinghindia/prahari-osquery-tls
+            image: ghcr.io/dr1320/prahari-osquery-tls
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:

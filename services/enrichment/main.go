@@ -8,11 +8,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/cache"
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/config"
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/enricher"
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/handler"
-	"github.com/dramitsinghindia/Prahari/enrichment/internal/server"
+	"github.com/dr1320/Prahari/enrichment/internal/cache"
+	"github.com/dr1320/Prahari/enrichment/internal/config"
+	"github.com/dr1320/Prahari/enrichment/internal/enricher"
+	"github.com/dr1320/Prahari/enrichment/internal/handler"
+	"github.com/dr1320/Prahari/enrichment/internal/server"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 )

@@ -9,7 +9,7 @@ description: >
   state. Read-only; the app registration needs only the Read.All permission.
 author: Prahari Core Team
 tags: [mdm, device, compliance, endpoint, intune, microsoft]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/microsoft_intune.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/microsoft_intune.py
 license: AGPL-3.0-only
 min_prahari_version: "21.0.0"
 config_schema:

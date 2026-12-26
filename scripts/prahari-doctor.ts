@@ -503,7 +503,7 @@ async function main() {
     console.log(
       c.red("\n  Prahari is not healthy. ") +
         "See the failing checks above. " +
-        c.dim("Quickstart: https://github.com/dramitsinghindia/Prahari#quickstart")
+        c.dim("Quickstart: https://github.com/dr1320/Prahari#quickstart")
     );
     process.exit(1);
   }

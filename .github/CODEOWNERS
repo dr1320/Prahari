@@ -1,38 +1,38 @@
 # CODEOWNERS — GitHub auto-requests reviews from these users/teams
 
 # Global fallback
-*                                   @dramitsinghindia
+*                                   @dr1320
 
 # Governance & docs
-/SECURITY.md                        @dramitsinghindia
-/CODE_OF_CONDUCT.md                 @dramitsinghindia
-/CHANGELOG.md                       @dramitsinghindia
-/ROADMAP.md                         @dramitsinghindia
-/CONTRIBUTING.md                    @dramitsinghindia
-/README.md                          @dramitsinghindia
-/docs/                              @dramitsinghindia
+/SECURITY.md                        @dr1320
+/CODE_OF_CONDUCT.md                 @dr1320
+/CHANGELOG.md                       @dr1320
+/ROADMAP.md                         @dr1320
+/CONTRIBUTING.md                    @dr1320
+/README.md                          @dr1320
+/docs/                              @dr1320
 
 # Web application
-/apps/web/                          @dramitsinghindia
+/apps/web/                          @dr1320
 
 # Python backend services
-/services/api/                      @dramitsinghindia
-/services/actions/                  @dramitsinghindia
-/services/fusion/                   @dramitsinghindia
-/services/agents/                   @dramitsinghindia
-/services/realtime/                 @dramitsinghindia
+/services/api/                      @dr1320
+/services/actions/                  @dr1320
+/services/fusion/                   @dr1320
+/services/agents/                   @dr1320
+/services/realtime/                 @dr1320
 
 # Go services
-/services/enrichment/               @dramitsinghindia
-/services/ingest/                   @dramitsinghindia
-/services/demo-producer/            @dramitsinghindia
+/services/enrichment/               @dr1320
+/services/ingest/                   @dr1320
+/services/demo-producer/            @dr1320
 
 # Infra / DevOps
-/infra/                             @dramitsinghindia
-/.github/                           @dramitsinghindia
+/infra/                             @dr1320
+/.github/                           @dr1320
 
 # Plugin SDKs
-/packages/                          @dramitsinghindia
+/packages/                          @dr1320
 
 # Detections (requires extra review)
-/detections/                        @dramitsinghindia
+/detections/                        @dr1320

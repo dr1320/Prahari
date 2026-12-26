@@ -9,7 +9,7 @@ description: >
   GitHub and GitLab from a single SOC.
 author: Prahari Core Team
 tags: [identity, gitlab, audit, devsecops, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/plugins/gitlab-audit
+homepage: https://github.com/dr1320/Prahari/tree/main/plugins/gitlab-audit
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

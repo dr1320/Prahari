@@ -189,7 +189,7 @@ COVER_HTML = """
       Prahari project · {version} · Released {date}
     </div>
     <div style="margin-top: 4mm; font-size: 10pt; color: #94a3b8;">
-      AGPL-3.0 licensed · github.com/dramitsinghindia/Prahari
+      AGPL-3.0 licensed · github.com/dr1320/Prahari
     </div>
   </div>
 </div>

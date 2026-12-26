@@ -3,7 +3,7 @@ package publisher
 import (
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
 )
 
 func event(tenant, id string, ocsf map[string]interface{}) *normalizer.NormalizedEvent {

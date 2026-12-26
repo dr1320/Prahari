@@ -12,7 +12,7 @@ description: >
   Signals use the separate datadog_cloud_siem connector.
 author: Prahari Core Team
 tags: [siem, logs, datadog, apm, observability]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/datadog.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/datadog.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

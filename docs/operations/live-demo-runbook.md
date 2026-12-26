@@ -7,7 +7,7 @@ as best-effort.
 ## If `prahari.example.com` is down right now
 
 **Always-on fallback:** open the repo in
-[GitHub Codespaces](https://codespaces.new/dramitsinghindia/Prahari?quickstart=1).
+[GitHub Codespaces](https://codespaces.new/dr1320/Prahari?quickstart=1).
 The devcontainer at [`.devcontainer/devcontainer.json`](../../.devcontainer/devcontainer.json)
 will bring up Node 22, Python 3.11, Go 1.26, Docker-in-Docker, and the
 GitHub CLI for you. Then:
@@ -22,7 +22,7 @@ that's the Prahari console.
 If you have Docker locally, the same one-liner works on your machine:
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari && cd Prahari && pnpm prahari:demo
+git clone https://github.com/dr1320/Prahari && cd Prahari && pnpm prahari:demo
 ```
 
 ## What "down" usually means

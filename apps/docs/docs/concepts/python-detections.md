@@ -82,4 +82,4 @@ audit, and the detection corpus is content other people are trusted to read.
 
 - [Detection content](./detections.md)
 - [Windowed detections](./windowed-detections.md)
-- [Truth table](https://github.com/dramitsinghindia/Prahari/blob/main/docs/detections/truth-table.md)
+- [Truth table](https://github.com/dr1320/Prahari/blob/main/docs/detections/truth-table.md)

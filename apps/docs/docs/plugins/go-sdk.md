@@ -7,7 +7,7 @@ sidebar_position: 3
 ## Installation
 
 ```bash
-go get github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go
+go get github.com/dr1320/Prahari/packages/plugin-sdk-go
 ```
 
 ## Quick Start: Enricher
@@ -17,7 +17,7 @@ package main
 
 import (
     "context"
-    "github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go/prahari"
+    "github.com/dr1320/Prahari/packages/plugin-sdk-go/prahari"
 )
 
 type IPReputationEnricher struct {

@@ -10,7 +10,7 @@ description: >
   event_type. Auth is an admin/audit-scoped API key.
 author: Prahari Core Team
 tags: [saas, ai, llm, openai, anthropic, audit, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/llm_usage.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/llm_usage.py
 license: AGPL-3.0-only
 min_prahari_version: "7.0.0"
 config_schema:

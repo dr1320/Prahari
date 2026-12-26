@@ -30,7 +30,7 @@ use the targeted commands in §4.
 ## 2. Clone & Configure
 
 ```bash
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari
 cp .env.example .env
 ```

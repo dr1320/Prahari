@@ -361,7 +361,7 @@ async def test_the_user_agent_identifies_the_crawler_and_says_where_to_complain(
     await fetcher.fetch("https://93.184.216.34/a")
 
     assert "Prahari" in seen[0]
-    assert "github.com/dramitsinghindia/Prahari" in seen[0], "a site owner must be able to find out what this traffic is"
+    assert "github.com/dr1320/Prahari" in seen[0], "a site owner must be able to find out what this traffic is"
 
 
 # ── failure shapes ──────────────────────────────────────────────────────────

@@ -9,7 +9,7 @@ description: >
   Auth is a tenant API token.
 author: Prahari Core Team
 tags: [siem, ueba, securonix, connector]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/securonix.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/securonix.py
 license: AGPL-3.0-only
 min_prahari_version: "7.0.0"
 config_schema:

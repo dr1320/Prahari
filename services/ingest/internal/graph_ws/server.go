@@ -52,7 +52,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/ingestauth"
+	"github.com/dr1320/Prahari/services/ingest/internal/ingestauth"
 	"github.com/rs/zerolog/log"
 )
 

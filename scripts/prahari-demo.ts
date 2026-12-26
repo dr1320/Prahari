@@ -4,7 +4,7 @@
  *
  * Steps:
  *   1. Verify Docker + docker compose are present
- *   2. Pull prebuilt images from ghcr.io/dramitsinghindia/* (no local builds)
+ *   2. Pull prebuilt images from ghcr.io/dr1320/* (no local builds)
  *   3. docker compose up -d using infra/compose/docker-compose.demo.yml (slim profile)
  *      — the `seed` service runs `python -m app.scripts.seed_demo` once
  *      automatically when the api is healthy, then exits cleanly.

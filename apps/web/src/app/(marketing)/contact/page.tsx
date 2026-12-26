@@ -38,7 +38,7 @@ const CHANNELS: ContactChannel[] = [
       // Was a mailto at a domain that publishes no MX record, so every
       // enquiry bounced. Discussions is the contact channel SUPPORT.md names.
       label: 'Start a Discussions thread',
-      href: 'https://github.com/dramitsinghindia/Prahari/discussions',
+      href: 'https://github.com/dr1320/Prahari/discussions',
     },
   },
   {
@@ -47,7 +47,7 @@ const CHANNELS: ContactChannel[] = [
       'You found a vulnerability. SECURITY.md spells out the private reporting flow and the disclosure window we commit to. Please do not file a public issue first.',
     cta: {
       label: 'Read SECURITY.md',
-      href: 'https://github.com/dramitsinghindia/Prahari/blob/main/SECURITY.md',
+      href: 'https://github.com/dr1320/Prahari/blob/main/SECURITY.md',
     },
   },
   {
@@ -55,8 +55,8 @@ const CHANNELS: ContactChannel[] = [
     body:
       'You hit something while self-hosting and want a second pair of eyes. GitHub Issues is the fastest route; the Discord works for general chat.',
     cta: {
-      label: 'github.com/dramitsinghindia/Prahari/issues',
-      href: 'https://github.com/dramitsinghindia/Prahari/issues',
+      label: 'github.com/dr1320/Prahari/issues',
+      href: 'https://github.com/dr1320/Prahari/issues',
     },
   },
   {
@@ -67,7 +67,7 @@ const CHANNELS: ContactChannel[] = [
     // bounced. Discussions is the contact channel SUPPORT.md names.
     cta: {
       label: 'Start a Discussions thread',
-      href: 'https://github.com/dramitsinghindia/Prahari/discussions',
+      href: 'https://github.com/dr1320/Prahari/discussions',
     },
   },
 ];

@@ -12,7 +12,7 @@ sidebar_position: 2
 
 ```bash
 # Today (monorepo source install):
-git clone https://github.com/dramitsinghindia/Prahari.git
+git clone https://github.com/dr1320/Prahari.git
 cd Prahari && pip install -e packages/plugin-sdk-py
 
 # v8.0+ (once prahari-plugin-sdk is on PyPI):

@@ -11,7 +11,7 @@ name: Devcontainer · cold-start KPI
 #
 # Strategy: probe the image Codespaces would resolve and verify it is
 # immediately useful as a dev environment. On `main` that is the published
-# `ghcr.io/dramitsinghindia/prahari-devcontainer:latest`; on a pull request touching
+# `ghcr.io/dr1320/prahari-devcontainer:latest`; on a pull request touching
 # `.devcontainer/**` it is built from the PR's own source, because probing
 # `:latest` from a PR can only ever validate the *previous* image. We measure
 # two budgets independently:
@@ -78,7 +78,7 @@ jobs:
       PROBE_IMAGE: >-
         ${{ github.event_name == 'pull_request'
             && 'prahari-devcontainer:pr'
-            || 'ghcr.io/dramitsinghindia/prahari-devcontainer:latest' }}
+            || 'ghcr.io/dr1320/prahari-devcontainer:latest' }}
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

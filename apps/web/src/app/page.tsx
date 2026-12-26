@@ -134,9 +134,9 @@ const productJsonLd = {
   operatingSystem: 'Linux, macOS, Docker',
   license: 'https://www.gnu.org/licenses/agpl-3.0.html',
   url: siteUrl,
-  downloadUrl: 'https://github.com/dramitsinghindia/Prahari',
+  downloadUrl: 'https://github.com/dr1320/Prahari',
   installUrl: docs('quickstart'),
-  releaseNotes: 'https://github.com/dramitsinghindia/Prahari/releases',
+  releaseNotes: 'https://github.com/dr1320/Prahari/releases',
   description: `Prahari is an AGPL-3.0-licensed agentic Security Operations Center: four specialised agents (Detect, Triage, Hunt, Respond), ${CONNECTOR_COUNT} first-party connectors, ${EXECUTABLE_DETECTION_COUNT} executable detection rules, and a core profile that brings the whole pipeline up with no credentials of any kind.`,
   featureList: [
     'Four specialised agents: Detect, Triage, Hunt, Respond',

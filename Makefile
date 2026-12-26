@@ -331,7 +331,7 @@ _llm_note:
 # machine happened to have. Nothing anywhere told an operator to pull.
 #
 # Measured: a stack whose images were pulled at 08:14 UTC stayed on them
-# across `make up` while `ghcr.io/dramitsinghindia/prahari-web:latest` had been
+# across `make up` while `ghcr.io/dr1320/prahari-web:latest` had been
 # republished at 15:29 UTC, seven commits later. The revision label says so,
 # and nothing in the output did.
 #

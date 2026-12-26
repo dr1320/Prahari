@@ -52,9 +52,7 @@ def _services(path: pathlib.Path) -> dict:
 
 
 def _first_party(services: dict) -> dict[str, dict]:
-    return {
-        name: service for name, service in services.items() if "ghcr.io/dramitsinghindia/prahari-" in str((service or {}).get("image", ""))
-    }
+    return {name: service for name, service in services.items() if "ghcr.io/dr1320/prahari-" in str((service or {}).get("image", ""))}
 
 
 @pytest.mark.parametrize("path", COMPOSE_FILES, ids=lambda p: p.name)
@@ -62,7 +60,7 @@ class TestEveryFirstPartyImageCanBeRefreshed:
     def test_the_file_declares_some(self, path: pathlib.Path) -> None:
         """A compose file that stopped naming first-party images would pass
         every assertion below by having nothing to check."""
-        assert _first_party(_services(path)), f"{path.name} names no ghcr.io/dramitsinghindia/prahari-* image"
+        assert _first_party(_services(path)), f"{path.name} names no ghcr.io/dr1320/prahari-* image"
 
     def test_pull_policy_is_overridable(self, path: pathlib.Path) -> None:
         hardcoded = {

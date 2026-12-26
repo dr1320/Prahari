@@ -8,7 +8,7 @@ description: >
   back to the Prahari case. Useful for runbook archives and post-mortems.
 author: Prahari Core Team
 tags: [collaboration, notion, incidents, postmortem, action]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/plugins/notion-incidents
+homepage: https://github.com/dr1320/Prahari/tree/main/plugins/notion-incidents
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

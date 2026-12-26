@@ -49,7 +49,7 @@ jobs:
             local repo="$1" tag="$2" tok="$3" code digest config version
             code=$(curl -s -o /tmp/m.json -w '%{http_code}' \
               -H "Authorization: Bearer ${tok}" -H "Accept: ${MEDIA}" \
-              "https://ghcr.io/v2/dramitsinghindia/${repo}/manifests/${tag}" || echo 000)
+              "https://ghcr.io/v2/dr1320/${repo}/manifests/${tag}" || echo 000)
             [ "$code" = "200" ] || { echo "(absent: HTTP ${code})"; return 0; }
             digest=$(python3 -c '
           import json
@@ -63,11 +63,11 @@ jobs:
               cp /tmp/m.json /tmp/mi.json
             else
               curl -fsS -H "Authorization: Bearer ${tok}" -H "Accept: ${MEDIA}" \
-                "https://ghcr.io/v2/dramitsinghindia/${repo}/manifests/${digest}" > /tmp/mi.json
+                "https://ghcr.io/v2/dr1320/${repo}/manifests/${digest}" > /tmp/mi.json
             fi
             config=$(python3 -c 'import json; print(json.load(open("/tmp/mi.json"))["config"]["digest"])')
             version=$(curl -fsSL -H "Authorization: Bearer ${tok}" \
-              "https://ghcr.io/v2/dramitsinghindia/${repo}/blobs/${config}" \
+              "https://ghcr.io/v2/dr1320/${repo}/blobs/${config}" \
               | python3 -c 'import json,sys; c=json.load(sys.stdin); print((c.get("config",{}).get("Labels") or {}).get("org.opencontainers.image.version","(no label)"))')
             echo "${version}"
           }
@@ -75,7 +75,7 @@ jobs:
           failures=0
           for repo in $IMAGES; do
             tok=$(curl -fsS -u "x:${GH_TOKEN}" \
-              "https://ghcr.io/token?scope=repository:dramitsinghindia/${repo}:pull,push&service=ghcr.io" \
+              "https://ghcr.io/token?scope=repository:dr1320/${repo}:pull,push&service=ghcr.io" \
               | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
 
             before=$(describe "$repo" stable "$tok")
@@ -92,7 +92,7 @@ jobs:
             hdr=$(curl -s -o "$tmp_target" \
               -w '%{http_code} %{content_type}' \
               -H "Authorization: Bearer ${tok}" -H "Accept: ${MEDIA}" \
-              "https://ghcr.io/v2/dramitsinghindia/${repo}/manifests/${VERSION}" || echo "000 none")
+              "https://ghcr.io/v2/dr1320/${repo}/manifests/${VERSION}" || echo "000 none")
             code=${hdr%% *}
             ctype=${hdr#* }
             if [ "$code" != "200" ]; then
@@ -104,7 +104,7 @@ jobs:
             put_code=$(curl -s -o /tmp/put-answer.json -w '%{http_code}' -X PUT \
               -H "Authorization: Bearer ${tok}" -H "Content-Type: ${ctype}" \
               --data-binary @"$tmp_target" \
-              "https://ghcr.io/v2/dramitsinghindia/${repo}/manifests/stable")
+              "https://ghcr.io/v2/dr1320/${repo}/manifests/stable")
             if [ "$put_code" != "201" ]; then
               echo "::error::${repo}: PUT stable answered HTTP ${put_code}; stable left at '${before}'"
               cat /tmp/put-answer.json || true

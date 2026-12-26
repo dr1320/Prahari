@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/attck"
+	"github.com/dr1320/Prahari/services/ingest/internal/attck"
 )
 
 // Apply is the workhorse of the universal-capture path: every webhook

@@ -18,9 +18,9 @@ __all__ = ["BaseExecutor", "ActionRequest", "ActionResult", "_SIM_FUNNEL_CTA"]
 # the Prahari maintainers can co-author and review the new integration.
 _SIM_FUNNEL_CTA: str = (
     " | To wire in a live integration, see the Plugin SDK: "
-    "https://dramitsinghindia.github.io/Prahari/docs/plugins/overview"
+    "https://dr1320.github.io/Prahari/docs/plugins/overview"
     " | Want this integration co-authored? Open a request: "
-    "https://github.com/dramitsinghindia/Prahari/issues/new"
+    "https://github.com/dr1320/Prahari/issues/new"
     "?labels=connector-request&template=connector_request.md"
 )
 

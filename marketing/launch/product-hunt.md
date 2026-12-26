@@ -71,5 +71,5 @@ Security · Developer Tools · Open Source · Artificial Intelligence
 ## Links
 
 - Website: https://prahari.example.com
-- GitHub: https://github.com/dramitsinghindia/Prahari
-- Benchmark: https://github.com/dramitsinghindia/Prahari/blob/main/apps/docs/docs/benchmark.md
+- GitHub: https://github.com/dr1320/Prahari
+- Benchmark: https://github.com/dr1320/Prahari/blob/main/apps/docs/docs/benchmark.md

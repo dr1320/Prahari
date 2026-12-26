@@ -11,7 +11,7 @@ description: >
   token with read:audit_log and security_events scopes.
 author: Prahari Core Team
 tags: [vcs, github, audit, code-scanning, supply-chain, identity]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/github.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/github.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

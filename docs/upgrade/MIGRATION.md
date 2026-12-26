@@ -341,4 +341,4 @@ A: Restore the PostgreSQL backup from Step 1, then `docker compose pull` with
 the v3 image tags pinned in your `docker-compose.yml`.
 
 Q: Where do I get help?
-A: Open an issue at https://github.com/dramitsinghindia/Prahari/issues.
+A: Open an issue at https://github.com/dr1320/Prahari/issues.

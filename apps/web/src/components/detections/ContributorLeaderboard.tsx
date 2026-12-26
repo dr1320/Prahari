@@ -8,9 +8,9 @@ import {
 } from '@/data/corpusStats';
 
 const CONTRIBUTE_URL =
-  'https://github.com/dramitsinghindia/Prahari/blob/main/.github/PULL_REQUEST_TEMPLATE/detection_rule.md';
+  'https://github.com/dr1320/Prahari/blob/main/.github/PULL_REQUEST_TEMPLATE/detection_rule.md';
 const DETECTIONS_URL =
-  'https://github.com/dramitsinghindia/Prahari/tree/main/detections';
+  'https://github.com/dr1320/Prahari/tree/main/detections';
 
 interface Contributor {
   name: string;

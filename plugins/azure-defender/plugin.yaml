@@ -10,7 +10,7 @@ description: >
   an Azure AD app registration with SecurityAlert.Read.All.
 author: Prahari Core Team
 tags: [edr, xdr, azure, microsoft, defender, alerts]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/azure_defender.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/azure_defender.py
 license: AGPL-3.0-only
 min_prahari_version: "4.0.0"
 config_schema:

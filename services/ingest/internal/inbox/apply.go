@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dramitsinghindia/Prahari/services/ingest/internal/normalizer"
+	"github.com/dr1320/Prahari/services/ingest/internal/normalizer"
 )
 
 // Apply projects a vendor JSON payload onto an OCSF event using the

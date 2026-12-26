@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/dramitsinghindia/Prahari/packages/plugin-sdk-go/prahari"
+	"github.com/dr1320/Prahari/packages/plugin-sdk-go/prahari"
 )
 
 // ── mock enricher ──────────────────────────────────────────────────────────

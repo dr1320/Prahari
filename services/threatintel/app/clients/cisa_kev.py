@@ -34,7 +34,7 @@ _KEV_FALLBACK_URL = "https://raw.githubusercontent.com/cisagov/kev-data/develop/
 #: cisa.gov's edge also refuses an absent or obviously-robotic user agent on
 #: some paths. Identifying the client is both politer and more likely to work
 #: than defaulting to `python-httpx/x.y`.
-_USER_AGENT = "Prahari/1.0 (+https://github.com/dramitsinghindia/Prahari)"
+_USER_AGENT = "Prahari/1.0 (+https://github.com/dr1320/Prahari)"
 
 
 class CisaKevClient:

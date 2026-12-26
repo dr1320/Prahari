@@ -113,7 +113,7 @@ jobs:
       # fall back to; the retries are the whole benefit here.
       - name: Pull the released image the upgrade starts from
         env:
-          IMAGE: ghcr.io/dramitsinghindia/prahari-core-api:${{ steps.from.outputs.version }}
+          IMAGE: ghcr.io/dr1320/prahari-core-api:${{ steps.from.outputs.version }}
         run: |
           set -euo pipefail
           "${GITHUB_WORKSPACE}/scripts/ci/pull_image.sh" "$IMAGE" >/dev/null
@@ -128,7 +128,7 @@ jobs:
       # Leg one: the schema an operator on the previous release has.
       - name: Apply the previous release's migration chain
         env:
-          IMAGE: ghcr.io/dramitsinghindia/prahari-core-api:${{ steps.from.outputs.version }}
+          IMAGE: ghcr.io/dr1320/prahari-core-api:${{ steps.from.outputs.version }}
         run: |
           set -euo pipefail
           # prahari-db-role: owner - the migration chain is DDL and the runtime role holds no DDL grant.
@@ -172,7 +172,7 @@ jobs:
       # Leg two: this tree's chain, applied by the release's own runner.
       - name: Apply this tree's migration chain over the populated schema
         env:
-          IMAGE: ghcr.io/dramitsinghindia/prahari-core-api:${{ steps.from.outputs.version }}
+          IMAGE: ghcr.io/dr1320/prahari-core-api:${{ steps.from.outputs.version }}
         run: |
           set -euo pipefail
           # prahari-db-role: owner - the migration chain is DDL and the runtime role holds no DDL grant.
@@ -264,7 +264,7 @@ jobs:
 
       - name: Re-applying the chain is a no-op
         env:
-          IMAGE: ghcr.io/dramitsinghindia/prahari-core-api:${{ steps.from.outputs.version }}
+          IMAGE: ghcr.io/dr1320/prahari-core-api:${{ steps.from.outputs.version }}
         run: |
           set -euo pipefail
           before=$(psql -tA "postgresql://prahari_app:prahari_app_dev_secret@127.0.0.1:5432/prahari" -c "select count(*) from prahari_schema_migrations")
@@ -386,7 +386,7 @@ jobs:
       # by the runner that release shipped, not by a replay of its SQL.
       - name: Build the ${{ matrix.from_version }} schema with that release's own runner
         env:
-          IMAGE: ghcr.io/dramitsinghindia/prahari-core-api:${{ matrix.from_version }}
+          IMAGE: ghcr.io/dr1320/prahari-core-api:${{ matrix.from_version }}
         run: |
           set -euo pipefail
           # GHCR is the only registry carrying this image, so the shared

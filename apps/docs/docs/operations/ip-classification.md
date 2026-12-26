@@ -36,7 +36,7 @@ Why they are not covered: the widely cited community list of VPN and
 datacentre ranges carries no licence file, so an AGPL-3.0-licensed project cannot
 redistribute it. Commercial anonymizer feeds are licensed per deployment.
 The reasoning and the alternatives are recorded in
-[ADR 0018](https://github.com/dramitsinghindia/Prahari/blob/main/docs/decisions/0018-ip-class-dataset-provenance.md).
+[ADR 0018](https://github.com/dr1320/Prahari/blob/main/docs/decisions/0018-ip-class-dataset-provenance.md).
 
 ## Where the class appears
 

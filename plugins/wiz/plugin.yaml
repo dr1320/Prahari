@@ -12,7 +12,7 @@ description: >
   alert touched. Each context read is off until the tenant enables it.
 author: Prahari Core Team
 tags: [cloud, cnapp, cspm, cwpp, ciem, vulnerability, runtime, wiz]
-homepage: https://github.com/dramitsinghindia/Prahari/tree/main/services/connectors/app/connectors/wiz.py
+homepage: https://github.com/dr1320/Prahari/tree/main/services/connectors/app/connectors/wiz.py
 license: AGPL-3.0-only
 min_prahari_version: "7.1.0"
 config_schema:

@@ -128,7 +128,7 @@ export default function CustomersIndexPage() {
                 </Link>{' '}
                 are captures of a real stack, and everything behind them is in{' '}
                 <a
-                  href="https://github.com/dramitsinghindia/Prahari"
+                  href="https://github.com/dr1320/Prahari"
                   target="_blank"
                   rel="noreferrer"
                   className="text-brand-300 underline underline-offset-2 hover:text-brand-200"
@@ -147,7 +147,7 @@ export default function CustomersIndexPage() {
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-gray-300">
               We&apos;d love to publish your numbers. Open an issue on{' '}
               <a
-                href="https://github.com/dramitsinghindia/Prahari/issues"
+                href="https://github.com/dr1320/Prahari/issues"
                 target="_blank"
                 rel="noreferrer"
                 className="text-brand-300 underline underline-offset-2 hover:text-brand-200"
@@ -159,7 +159,7 @@ export default function CustomersIndexPage() {
                   the address bounced. Discussions is the contact channel
                   SUPPORT.md names. */}
               <a
-                href="https://github.com/dramitsinghindia/Prahari/discussions"
+                href="https://github.com/dr1320/Prahari/discussions"
                 target="_blank"
                 rel="noreferrer"
                 className="text-brand-300 underline underline-offset-2 hover:text-brand-200"

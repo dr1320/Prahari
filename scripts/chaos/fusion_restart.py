@@ -664,7 +664,7 @@ def _self_test() -> int:
             "no crash rung is `docker kill` — the daemon treats that as an administrative stop and never restarts",
             all(
                 argv[:2] != ["docker", "kill"]
-                for _label, argv in crash_rungs("4242", "ghcr.io/dramitsinghindia/prahari-fusion:latest", host_pid_is_ours=True)
+                for _label, argv in crash_rungs("4242", "ghcr.io/dr1320/prahari-fusion:latest", host_pid_is_ours=True)
             ),
         ),
         (
@@ -678,8 +678,8 @@ def _self_test() -> int:
         (
             "the --pid=host rung reuses the victim's own image, so nothing is pulled mid-stream",
             any(
-                "ghcr.io/dramitsinghindia/prahari-fusion:latest" in argv
-                for _label, argv in crash_rungs("1", "ghcr.io/dramitsinghindia/prahari-fusion:latest", host_pid_is_ours=False)
+                "ghcr.io/dr1320/prahari-fusion:latest" in argv
+                for _label, argv in crash_rungs("1", "ghcr.io/dr1320/prahari-fusion:latest", host_pid_is_ours=False)
             ),
         ),
         (

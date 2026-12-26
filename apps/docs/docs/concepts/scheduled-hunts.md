@@ -20,7 +20,7 @@ nothing. It does not mean nothing happened.
 Every rendering carries the label `HUNTING OUTPUT`: in the document banner, in
 the page title, and in the subject line of the email. That is a deliberate
 decision recorded in
-[ADR-0015](https://github.com/dramitsinghindia/Prahari/blob/main/docs/decisions/0015-siem-replacement-scope.md) —
+[ADR-0015](https://github.com/dr1320/Prahari/blob/main/docs/decisions/0015-siem-replacement-scope.md) —
 Prahari federates to your SIEM rather than replacing it, and a scheduled search
 that emails a PDF is the surface a reader most easily mistakes for a
 compliance report. If you need an artefact of record, use the
