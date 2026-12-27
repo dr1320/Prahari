@@ -244,7 +244,7 @@ go test ./...
   enrichment methods returning `*EnrichmentResult`, graceful no-op when the
   client is not configured.
 - Commercial clients in `commercial.go` are intentionally compact and share
-  HTTP plumbing; high-traffic providers (Cyble, Recorded Future, Mandiant)
+  HTTP plumbing; high-traffic providers (Recorded Future, Mandiant)
   live in their own files for clarity.
 - All clients honor the request `context.Context` for deadlines and
   cancellation.
