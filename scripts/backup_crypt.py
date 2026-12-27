@@ -13,7 +13,7 @@ available without adding one.
 
 Format (little to gain from inventing more than needed):
 
-    magic    8 bytes   b"PRAHARIBK1"
+    magic    10 bytes  b"PRAHARIBK1"
     version  1 byte    0x01
     prefix   8 bytes   random nonce prefix for this file
     chunks   repeated  4-byte big-endian plaintext length, then GCM output

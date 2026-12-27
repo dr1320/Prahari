@@ -55,8 +55,8 @@ class World:
             return result.all() if result.returns_rows else None
 
 
-@pytest_asyncio.fixture
-async def world(monkeypatch: pytest.MonkeyPatch):
+@pytest_asyncio.fixture(name="world")
+async def world_fixture(monkeypatch: pytest.MonkeyPatch):
     dsn = os.environ.get("DATABASE_MIGRATION_URL") or os.environ.get("DATABASE_URL", "")
     if "postgres" not in dsn:
         if REQUIRED:

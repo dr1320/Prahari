@@ -85,7 +85,8 @@ class _Session(socketserver.BaseRequestHandler):
             stream.flush()
 
         if self.server.down:
-            return say("421 closed for maintenance")
+            say("421 closed for maintenance")
+            return
         say("220 ready")
         while line := stream.readline().decode().rstrip("\r\n"):
             verb = line.split(" ")[0].upper()
@@ -128,6 +129,7 @@ class _Session(socketserver.BaseRequestHandler):
                 self.server.inbox.append((to, email.message_from_bytes(body, policy=email.policy.default)))  # type: ignore[arg-type]
                 say("250 taken")
             elif verb == "QUIT":
-                return say("221 bye")
+                say("221 bye")
+                return
             else:
                 say("250 ok")

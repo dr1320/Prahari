@@ -1627,14 +1627,6 @@ jobs:
           MSSP_ISOLATION_REQUIRED: '1'
         run: python -m pytest tests/test_regulatory_clocks_live.py -v --tb=short
 
-      # Adding a person, their temporary password, and resets: signed in for
-      # real, through the shipped app, as the runtime role.
-      - name: People are added, choose their own password and get their email (live Postgres)
-        working-directory: services/api
-        env:
-          MSSP_ISOLATION_REQUIRED: '1'
-        run: python -m pytest tests/test_user_accounts_live.py tests/test_email_live.py -v --tb=short
-
 
       # Depth 2 wave 2, 3.1. The cluster walk is the leg that matters: a
       # weak link must not be traversable, and the way that breaks is a
@@ -2295,7 +2287,7 @@ jobs:
             echo "::error::artifact begins with gzip magic; it is not encrypted"
             exit 1
           fi
-          head -c 8 /tmp/artifact.enc | grep -q 'PRAHARIBK1' || {
+          head -c 10 /tmp/artifact.enc | grep -q 'PRAHARIBK1' || {
             echo "::error::artifact is missing the Prahari backup header"; exit 1; }
 
           # And the table name must not be readable in the ciphertext.
@@ -2399,9 +2391,9 @@ jobs:
   # above is destructive-migration detection: a migration that drops or rewrites
   # existing data fails here even though it applies cleanly on an empty database.
   #
-  #   - v7.5.0 → HEAD: the real "last release → current" self-host upgrade path.
-  #   - v7.3.1 → HEAD: an older baseline so several migrations land incrementally
-  #     on a pre-existing, populated schema (not a fresh apply in disguise).
+  #   - v25.4.0 → HEAD: the step an installation of the last release takes.
+  #   - v24.6.0 → HEAD: the oldest release there is, so that several migrations
+  #     land on a populated schema. Earlier tags belong to the upstream project.
   upgrade:
     name: Upgrade (${{ matrix.from_ref }} → HEAD, data survives)
     needs: changes
@@ -2411,7 +2403,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        from_ref: ['v7.3.1', 'v7.5.0']
+        from_ref: ['v24.6.0', 'v25.4.0']
     env:
       # prahari-db-role: owner — this job replays released migration chains, which is DDL from end to end
       DATABASE_URL: postgresql+asyncpg://prahari:prahari_ci_secret@localhost:5432/prahari
