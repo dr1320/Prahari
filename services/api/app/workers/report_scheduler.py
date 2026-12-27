@@ -28,20 +28,27 @@ from __future__ import annotations
 import asyncio
 import base64
 import os
-from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+import uuid
+from datetime import UTC, datetime, timedelta, tzinfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import structlog
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.db.cross_tenant import assert_cross_tenant_session
 from app.db.database import AsyncSessionLocal
 from app.models.report import ReportArtefact, ReportTemplate
 from app.services.branding.resolver import Branding, resolve_branding
-from app.services.smtp_delivery import SmtpSettings, send_mail
+from app.services.digest_html import render_digest_html
+from app.services.digest_pdf import WeasyPrintUnavailableError, render_digest_pdf
+from app.services.email_settings import mail_settings_for, note_result
+from app.services.executive_digest import build_weekly_digest
+from app.services.smtp_delivery import send_mail
 
 logger = structlog.get_logger(__name__)
 
-__all__ = ["cron_is_due", "due_since", "run_forever", "run_once"]
+__all__ = ["check_schedule", "cron_is_due", "due_since", "generate", "run_forever", "run_once"]
 
 POLL_INTERVAL_SECONDS = float(os.getenv("REPORT_SCHEDULER_POLL_INTERVAL_SECONDS", "300"))
 
@@ -103,13 +110,27 @@ def _field_matches(raw: str, low: int, high: int, actual: int) -> bool:
     return False
 
 
+def check_schedule(expression: str, zone: str | None) -> None:
+    """Raise ``ValueError`` for a schedule this worker would skip."""
+    clock = _zone(zone)
+    # Every field is read, whichever minute is asked about, only if each one
+    # before it matches. So each is tried alone.
+    fields = expression.split()
+    if len(fields) != 5:
+        raise ValueError(f"expected five cron fields, got {len(fields)}")
+    for index, field in enumerate(fields):
+        alone = ["*"] * 5
+        alone[index] = field
+        cron_is_due(" ".join(alone), datetime.now(clock))
+
+
 #: How far back a catch-up pass will look. A worker that was down for a
 #: week must not send seven daily reports the moment it returns; one, with
 #: the window ending now, is what an operator wants to find.
 _MAX_CATCHUP = timedelta(hours=24)
 
 
-def due_since(expression: str, *, since: datetime | None, now: datetime) -> bool:
+def due_since(expression: str, *, since: datetime | None, now: datetime, zone: str | None = None) -> bool:
     """Whether a cron occurrence fell between ``since`` and ``now``.
 
     Asking "does the current minute match" is the obvious implementation
@@ -123,23 +144,47 @@ def due_since(expression: str, *, since: datetime | None, now: datetime) -> bool
     the last hour rather than all of history, and a worker returning from
     an outage gets at most ``_MAX_CATCHUP`` of backlog collapsed into one
     report, because seven daily emails on restart is its own incident.
+
+    ``zone`` is the time zone the expression is written in. The clock is
+    walked in UTC and read there, so a daylight-saving change neither skips
+    nor repeats more than the hour it moves.
     """
+    clock = _zone(zone)
     floor = now - _MAX_CATCHUP
     start = max(since or (now - timedelta(hours=1)), floor).replace(second=0, microsecond=0)
     cursor = start + timedelta(minutes=1)
     while cursor <= now:
-        if cron_is_due(expression, cursor):
+        if cron_is_due(expression, cursor.astimezone(clock)):
             return True
         cursor += timedelta(minutes=1)
     return False
 
 
-def _window(moment: datetime) -> tuple[datetime, datetime]:
-    """The period a scheduled report covers: the seven days up to now."""
+def _zone(name: str | None) -> tzinfo:
+    try:
+        return ZoneInfo((name or "UTC").strip() or "UTC")
+    except (ZoneInfoNotFoundError, ValueError, OSError) as exc:
+        raise ValueError(f"unknown time zone {name!r}") from exc
+
+
+def _window(moment: datetime, expression: str | None = None) -> tuple[datetime, datetime]:
+    """The period a report covers, up to now: as long as the schedule's own step.
+
+    A daily report covers a day and a monthly one a month. Anything else, and a
+    report without a schedule, covers seven days.
+    """
+    fields = (expression or "").split()
+    if len(fields) == 5:
+        _, hour, day, month, weekday = fields
+        if day.isdigit() and month == "*" and weekday == "*":
+            last_month = (moment.replace(day=1) - timedelta(days=1)).date()
+            return moment.replace(year=last_month.year, month=last_month.month, day=min(moment.day, last_month.day)), moment
+        if hour.isdigit() and day == "*" and month == "*" and weekday == "*":
+            return moment - timedelta(days=1), moment
     return moment - timedelta(days=7), moment
 
 
-async def _deliver(artefact: ReportArtefact, recipients: list[str], body: bytes, branding: Branding) -> None:
+async def _deliver(db: AsyncSession, artefact: ReportArtefact, recipients: list[str], body: bytes, branding: Branding) -> None:
     """Attach and send, recording the outcome on the artefact itself.
 
     The subject and the ``From`` display name come from the tenant's
@@ -159,19 +204,28 @@ async def _deliver(artefact: ReportArtefact, recipients: list[str], body: bytes,
         text_body=(
             f"{artefact.title}\nPeriod: {artefact.period_start:%Y-%m-%d} to {artefact.period_end:%Y-%m-%d}\n\nThe report is attached."
         ),
-        attachment=(f"{artefact.report_type}.{artefact.output_format}", body, "application/octet-stream"),
-        settings=replace(SmtpSettings.from_env(), sender_name=branding.sender_name),
+        attachment=(
+            f"{branding.product_name.lower().replace(' ', '-')}-report-{artefact.period_end:%Y-%m-%d}.{artefact.output_format}",
+            body,
+            "application/pdf" if artefact.output_format == "pdf" else "text/html",
+        ),
+        settings=await mail_settings_for(db, artefact.tenant_id),
     )
     artefact.delivery_status = result.status
     artefact.delivery_detail = result.detail[:500]
+    if result.status == "sent":
+        artefact.delivered_at = datetime.now(UTC)
+    await note_result(db, artefact.tenant_id, result)
 
 
 async def run_once(*, moment: datetime | None = None) -> dict[str, int]:
     """One pass over every template with a schedule. Returns a tally."""
     now = moment or datetime.now(UTC)
     generated = skipped = unparseable = 0
+    due_ids = []
 
     async with AsyncSessionLocal() as db:
+        await assert_cross_tenant_session(db, "report scheduler sweep")
         templates = (await db.execute(select(ReportTemplate).where(ReportTemplate.cron_schedule.isnot(None)))).scalars().all()
         for template in templates:
             expression = (template.cron_schedule or "").strip()
@@ -181,7 +235,7 @@ async def run_once(*, moment: datetime | None = None) -> dict[str, int]:
                 skipped += 1
                 continue
             try:
-                due = due_since(expression, since=template.last_run_at, now=now)
+                due = due_since(expression, since=template.last_run_at, now=now, zone=template.timezone)
             except ValueError as exc:
                 # Named, not guessed at. See the module docstring.
                 unparseable += 1
@@ -195,63 +249,113 @@ async def run_once(*, moment: datetime | None = None) -> dict[str, int]:
             if not due:
                 skipped += 1
                 continue
+            due_ids.append((template.id, template.tenant_id))
 
-            template.last_run_at = now
-            period_start, period_end = _window(now)
-            recipients = list(getattr(template, "recipients", None) or [])
-            artefact = ReportArtefact(
-                tenant_id=template.tenant_id,
-                template_id=template.id,
-                report_type=getattr(template, "report_type", "scheduled"),
-                title=f"{template.name} — {period_end:%Y-%m-%d}",
-                period_start=period_start,
-                period_end=period_end,
-                output_format="html",
-                storage_key=f"reports/{template.tenant_id}/{template.id}/{now:%Y%m%dT%H%M}.html",
-                delivered_to=recipients,
-                # `migrations/019_board_reports.sql` constrains this column to
-                # pending | generating | completed | failed. "generated" is
-                # not a member, so every sweep raised a CheckViolationError on
-                # commit and no scheduled report has ever been stored on a real
-                # deployment. The ORM model declares no CHECK, so a suite that
-                # builds its tables from the model cannot see this.
-                status="completed",
-                generated_by="scheduler",
-            )
-            body = _render(template, artefact)
-            artefact.body_b64 = base64.b64encode(body).decode("ascii")
-            db.add(artefact)
-            if recipients:
-                await _deliver(artefact, recipients, body, await resolve_branding(db, template.tenant_id))
-            else:
-                artefact.delivery_status = "skipped"
-                artefact.delivery_detail = "the template names no recipients"
+    for template_id, tenant_id in due_ids:
+        # Each in its own transaction, so one report that cannot be built does
+        # not take the others with it.
+        try:
+            await generate(template_id, tenant_id, moment=now, by="scheduler")
             generated += 1
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("report_scheduler.report_failed", template_id=str(template_id), error=str(exc)[:300])
 
-        await db.commit()
-
+    await _send_again(now)
     if generated or unparseable:
         logger.info("report_scheduler.swept", generated=generated, skipped=skipped, unparseable=unparseable)
     return {"generated": generated, "skipped": skipped, "unparseable": unparseable}
 
 
-def _render(template: ReportTemplate, artefact: ReportArtefact) -> bytes:
-    """A minimal, honest HTML body.
+async def generate(template_id: uuid.UUID, tenant_id: uuid.UUID, *, moment: datetime | None = None, by: str) -> uuid.UUID:
+    """Build one template's report, store it and email it. Returns the artefact."""
+    now = moment or datetime.now(UTC)
+    async with AsyncSessionLocal() as db:
+        template = (
+            await db.execute(
+                select(ReportTemplate).where(ReportTemplate.id == template_id, ReportTemplate.tenant_id == tenant_id).with_for_update()
+            )
+        ).scalar_one()
+        if by == "scheduler":
+            template.last_run_at = now
+        period_start, period_end = _window(now, template.cron_schedule)
+        recipients = list(template.recipients or [])
+        branding = await resolve_branding(db, template.tenant_id, inline_logo=True)
+        body, output_format = await _render(db, template, period_start, period_end, branding)
+        artefact = ReportArtefact(
+            tenant_id=template.tenant_id,
+            template_id=template.id,
+            report_type=template.report_type,
+            title=f"{template.name} — {period_end.astimezone(_zone(template.timezone)):%Y-%m-%d}",
+            period_start=period_start,
+            period_end=period_end,
+            output_format=output_format,
+            storage_key=f"reports/{template.tenant_id}/{template.id}/{now:%Y%m%dT%H%M}.{output_format}",
+            delivered_to=recipients,
+            # `migrations/019_board_reports.sql` constrains this column to
+            # pending | generating | completed | failed. "generated" is
+            # not a member, so every sweep raised a CheckViolationError on
+            # commit and no scheduled report has ever been stored on a real
+            # deployment. The ORM model declares no CHECK, so a suite that
+            # builds its tables from the model cannot see this.
+            status="completed",
+            generated_by=by[:100],
+            file_size_bytes=len(body),
+            body_b64=base64.b64encode(body).decode("ascii"),
+        )
+        db.add(artefact)
+        if recipients:
+            await _deliver(db, artefact, recipients, body, branding)
+        else:
+            artefact.delivery_status = "skipped"
+            artefact.delivery_detail = "the template names no recipients"
+        await db.commit()
+        return artefact.id
 
-    Deliberately not a claim to be the full report builder, which is
-    `app.services.report_builder` and takes a section spec this worker does
-    not have. What the scheduler owes is that a schedule produces something
-    real on the clock it was set to; enriching the body is a later change
-    that does not need the schedule to be rebuilt.
-    """
-    return (
-        "<html><body>"
-        f"<h1>{artefact.title}</h1>"
-        f"<p>Period {artefact.period_start:%Y-%m-%d} to {artefact.period_end:%Y-%m-%d}.</p>"
-        f"<p>Generated from template <code>{template.name}</code> on its schedule "
-        f"<code>{template.cron_schedule}</code>.</p>"
-        "</body></html>"
-    ).encode()
+
+#: A report whose email failed is sent again for this long.
+_RESEND_FOR = timedelta(hours=24)
+
+
+async def _send_again(now: datetime) -> None:
+    async with AsyncSessionLocal() as db:
+        await assert_cross_tenant_session(db, "report scheduler resend")
+        failed = (
+            await db.execute(
+                select(ReportArtefact.id, ReportArtefact.tenant_id)
+                .where(
+                    ReportArtefact.generated_by == "scheduler",
+                    ReportArtefact.delivery_status == "failed",
+                    ReportArtefact.created_at > now - _RESEND_FOR,
+                    # Not in the pass that has just failed.
+                    ReportArtefact.created_at < now - timedelta(seconds=POLL_INTERVAL_SECONDS / 2),
+                )
+                .limit(50)
+            )
+        ).all()
+        for artefact_id, tenant_id in failed:
+            mine = select(ReportArtefact).where(ReportArtefact.id == artefact_id, ReportArtefact.tenant_id == tenant_id)
+            artefact = (await db.execute(mine)).scalar_one_or_none()
+            if artefact is None or not artefact.body_b64 or not artefact.delivered_to:
+                continue
+            branding = await resolve_branding(db, artefact.tenant_id)
+            await _deliver(db, artefact, list(artefact.delivered_to), base64.b64decode(artefact.body_b64), branding)
+            await db.commit()
+
+
+async def _render(
+    db: AsyncSession, template: ReportTemplate, period_start: datetime, period_end: datetime, branding: Branding
+) -> tuple[bytes, str]:
+    """The security report for the period, as a PDF, or as HTML where that was
+    asked for or this host cannot make a PDF."""
+    digest = await build_weekly_digest(db, template.tenant_id, period_start=period_start, period_end=period_end)
+    if template.output_format != "html":
+        try:
+            return await asyncio.to_thread(render_digest_pdf, digest, branding), "pdf"
+        except WeasyPrintUnavailableError:
+            logger.warning("report_scheduler.pdf_unavailable", template_id=str(template.id))
+    return render_digest_html(digest, branding).encode(), "html"
 
 
 async def run_forever() -> None:

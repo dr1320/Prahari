@@ -251,7 +251,7 @@ def render_digest_html(digest: ExecutiveDigest, branding: Branding | None = None
   <header>
     {logo_block}
     <div style="font-size:11px;color:{primary};text-transform:uppercase;letter-spacing:0.08em;">
-      {product} weekly executive digest
+      {product} security report
     </div>
     <h1>{_esc(period.label)}</h1>
     <div style="color:#334155;font-size:14px;margin-top:6px;">{headline}</div>

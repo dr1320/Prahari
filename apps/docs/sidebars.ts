@@ -262,6 +262,7 @@ const sidebars: SidebarsConfig = {
         "operations/release-policy",
         "operations/upgrades",
         "operations/notifications",
+        "operations/email",
         "operations/action-approvals",
         "operations/agent-vendor-tools",
         "operations/shadow-mode",

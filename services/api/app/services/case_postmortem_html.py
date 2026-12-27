@@ -415,7 +415,7 @@ def render_case_postmortem_html(postmortem: CasePostmortem) -> str:
   {_action_items_block(postmortem.action_items)}
 
   <footer style="margin-top:32px;color:#94a3b8;font-size:11px;text-align:center;">
-    Prahari — open-source AI Security Operations Center.
+    Prahari — AI Security Operations Center.
     Blameless retrospective · system-focused · print this page (Ctrl/Cmd-P → Save as PDF) for the runbook archive.
   </footer>
 </body>

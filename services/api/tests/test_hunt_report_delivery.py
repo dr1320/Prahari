@@ -110,6 +110,11 @@ def _report_service(monkeypatch):
     monkeypatch.setattr(service, "build_from_hunt", _build)
     monkeypatch.setattr(service, "persist", _persist)
     monkeypatch.setattr(service, "render_pdf", lambda row: b"%PDF-1.7 fake")
+
+    async def _mail_server(db, tenant_id):  # noqa: ANN001, ANN202
+        return None
+
+    monkeypatch.setattr("app.services.email_settings.mail_settings_for", _mail_server)
     return service
 
 

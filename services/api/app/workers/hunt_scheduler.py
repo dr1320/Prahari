@@ -330,6 +330,7 @@ async def _email_hunt_report(db: AsyncSession, hunt: SavedHunt, hit_count: int) 
 
     from app.services import hunt_report as hunt_report_service
     from app.services.digest_pdf import WeasyPrintUnavailableError
+    from app.services.email_settings import mail_settings_for
     from app.services.smtp_delivery import send_mail
 
     try:
@@ -371,6 +372,7 @@ async def _email_hunt_report(db: AsyncSession, hunt: SavedHunt, hit_count: int) 
                 f"Original question: {hunt.nl_query}\n"
             ),
             attachment=(filename, body, media_type),
+            settings=await mail_settings_for(db, hunt.tenant_id),
         )
         logger.info(
             "hunt_scheduler.report_mailed hunt_id=%s status=%s detail=%s",

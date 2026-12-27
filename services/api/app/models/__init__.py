@@ -20,6 +20,7 @@ from app.models.connector import Connector
 from app.models.detection_proposal import DetectionEvalBaseline, DetectionRuleProposal
 from app.models.detection_rule import DetectionRule
 from app.models.easm import ExternalAsset, ExternalAssetDrift
+from app.models.email import EmailSent, EmailSettings, EmailSubscription
 from app.models.identity_graph import AlertIdentityLink, IdentityEdge, IdentityNode
 from app.models.inbox import TenantInboxToken
 from app.models.insider_threat import (
@@ -162,6 +163,9 @@ __all__ = [
     "RemediationMaturity",
     "RemediationWhitelist",
     "ReportArtefact",
+    "EmailSent",
+    "EmailSettings",
+    "EmailSubscription",
     "ReportTemplate",
     "SavedHunt",
     "SavedView",

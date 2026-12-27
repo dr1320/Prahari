@@ -42,10 +42,13 @@ from app.api.v1.limits import refuse_if_over_limit
 from app.core import role_grants
 from app.core.permission_cache import bump_version
 from app.core.security import get_password_hash
-from app.db.rls import TenantDBSession
+from app.db.rls import TenantDBSession, set_rls_context
 from app.models.rbac import Permission, Role, RolePermission, UserRole
 from app.models.tenant import User
+from app.services import email_messages
 from app.services.audit import emit_audit
+from app.services.branding.resolver import resolve_branding
+from app.services.email_settings import console_url_for, send_for_tenant
 from app.services.local_passwords import TEMPORARY_PASSWORD_TTL, generate_password, is_local
 
 router = APIRouter(prefix="/admin/users", tags=["admin-users"])
@@ -114,6 +117,9 @@ class TemporaryPasswordOut(BaseModel):
     user: AdminUserOut
     temporary_password: str
     expires_at: datetime
+    #: Whether the person was emailed that the account is waiting: ``sent``,
+    #: ``skipped`` or ``failed``. The password is never in an email.
+    email_status: str = "skipped"
 
 
 class RoleSetIn(BaseModel):
@@ -333,7 +339,10 @@ async def create_member(
     await bump_version(str(current_user.tenant_id))
     response.headers["Cache-Control"] = "no-store"
     return TemporaryPasswordOut(
-        user=await _read_out(db, member, current_user.tenant_id), temporary_password=password, expires_at=expires_at
+        user=await _read_out(db, member, current_user.tenant_id),
+        temporary_password=password,
+        expires_at=expires_at,
+        email_status=await _tell(db, current_user.tenant_id, email, reset=False),
     )
 
 
@@ -386,7 +395,10 @@ async def reset_password(
     await db.commit()
     response.headers["Cache-Control"] = "no-store"
     return TemporaryPasswordOut(
-        user=await _read_out(db, target, current_user.tenant_id), temporary_password=password, expires_at=expires_at
+        user=await _read_out(db, target, current_user.tenant_id),
+        temporary_password=password,
+        expires_at=expires_at,
+        email_status=await _tell(db, current_user.tenant_id, target.email, reset=True),
     )
 
 
@@ -643,6 +655,16 @@ async def delete_user(
 # ──────────────────────────────────────────────
 # Helpers
 # ──────────────────────────────────────────────
+
+
+async def _tell(db: AsyncSession, tenant_id: uuid.UUID, address: str, *, reset: bool) -> str:
+    """Email somebody about their account. The account exists either way."""
+    await set_rls_context(db, tenant_id)
+    product = (await resolve_branding(db, tenant_id)).product_name
+    message = email_messages.account(product, await console_url_for(db, tenant_id), address=address, reset=reset)
+    result = await send_for_tenant(db, tenant_id, recipients=[address], **message.as_kwargs())
+    await db.commit()
+    return result.status
 
 
 async def _get_target(db: AsyncSession, user_id: uuid.UUID, tenant_id: uuid.UUID) -> User:

@@ -1552,6 +1552,8 @@ export interface AdminUserRow {
 export interface TemporaryPassword {
   user: AdminUserRow;
   temporary_password: string;
+  /** Whether they were told by email that it is waiting. It is never in the email. */
+  email_status?: "sent" | "skipped" | "failed";
   expires_at: string;
 }
 

@@ -36,13 +36,18 @@ from __future__ import annotations
 import asyncio
 import os
 import smtplib
+import socket
 import ssl
+import time
 from dataclasses import dataclass, replace
 from email.message import EmailMessage
-from email.utils import formataddr
+from email.utils import formataddr, formatdate, make_msgid
 from typing import Any
 
+import httpx
 import structlog
+
+from app._vendor.ssrf_guard import _approved_addresses, pinned_transport, validate_outbound_url
 
 logger = structlog.get_logger(__name__)
 
@@ -51,7 +56,7 @@ _TIMEOUT_SECONDS = 15.0
 
 @dataclass(frozen=True)
 class SmtpSettings:
-    """What a relay needs, read from the process environment.
+    """What a relay needs, from the console (``email_settings``) or the process environment.
 
     A frozen dataclass rather than reads scattered through the sender, so a
     test can drive a real relay without monkeypatching ``os.environ`` and so
@@ -65,6 +70,20 @@ class SmtpSettings:
     use_tls: bool = True
     sender: str = ""
     sender_name: str = "Prahari"
+    #: Encrypted from the first byte (port 465) rather than after STARTTLS.
+    implicit_tls: bool = False
+    #: A PEM certificate to trust besides the public ones: an organisation's own CA.
+    ca_certificate: str = ""
+    #: Set for OAuth 2.0 (client credentials). ``password`` is the client secret.
+    oauth_token_url: str = ""
+    oauth_client_id: str = ""
+    oauth_scope: str = ""
+    reply_to: str = ""
+    #: Typed into the console rather than set by whoever runs the deployment, so
+    #: the address is judged before anything connects to it.
+    guarded: bool = False
+    #: Why this cannot be used, when that is already known.
+    problem: str = ""
 
     @classmethod
     def from_env(cls) -> SmtpSettings:
@@ -130,7 +149,15 @@ def _build(
     message = EmailMessage()
     message["From"] = formataddr((settings.sender_name, settings.sender))
     message["To"] = ", ".join(recipients)
-    message["Subject"] = subject
+    # A newline in a header is refused by the library, and titles come from logs.
+    message["Subject"] = " ".join(subject.split())[:200]
+    message["Date"] = formatdate(localtime=False)
+    domain = _domain(settings.sender)
+    message["Message-ID"] = make_msgid(domain=domain)
+    # Keeps out-of-office replies from answering.
+    message["Auto-Submitted"] = "auto-generated"
+    if settings.reply_to:
+        message["Reply-To"] = settings.reply_to
     message.set_content(text_body)
     if html_body:
         # A plain-text alternative is always set first, so a client that
@@ -144,18 +171,129 @@ def _build(
     return message
 
 
-def _send_blocking(settings: SmtpSettings, message: EmailMessage) -> None:
-    if settings.use_tls:
-        with smtplib.SMTP(settings.host, settings.port, timeout=_TIMEOUT_SECONDS) as server:
-            server.starttls(context=ssl.create_default_context())
-            if settings.username:
-                server.login(settings.username, settings.password)
-            server.send_message(message)
-        return
-    with smtplib.SMTP(settings.host, settings.port, timeout=_TIMEOUT_SECONDS) as server:
-        if settings.username:
+def _domain(address: str) -> str:
+    return address.rpartition("@")[2].strip("> ") or "localhost"
+
+
+def _connect_approved(host: str, port: int, timeout: float) -> socket.socket:
+    """Connect to an address of *host* that was judged in the same breath.
+
+    Looking the name up, checking it and letting the library look it up again
+    would let whoever runs that DNS answer the second time with an internal one.
+    """
+    addresses = [str(ip) for ip in _approved_addresses(host.lower(), allow_private=None)] or [host]
+    for index, address in enumerate(addresses):
+        try:
+            return socket.create_connection((address, port), timeout)
+        except OSError:
+            if index == len(addresses) - 1:
+                raise
+    raise OSError(f"no address for {host}")  # pragma: no cover - the list is never empty
+
+
+class _GuardedSMTP(smtplib.SMTP):
+    def _get_socket(self, host: str, port: int, timeout: float) -> socket.socket:
+        return _connect_approved(host, port, timeout)
+
+
+class _GuardedSMTPS(smtplib.SMTP_SSL):
+    def _get_socket(self, host: str, port: int, timeout: float) -> socket.socket:
+        return self.context.wrap_socket(_connect_approved(host, port, timeout), server_hostname=host)
+
+
+def _tls_context(settings: SmtpSettings) -> ssl.SSLContext:
+    context = ssl.create_default_context()
+    if settings.ca_certificate:
+        context.load_verify_locations(cadata=settings.ca_certificate)
+    return context
+
+
+def _send_blocking(settings: SmtpSettings, message: EmailMessage, token: str = "") -> dict[str, tuple[int, bytes]]:
+    """Send, and return the recipients the server refused."""
+    # Servers that check the greeting reject a container's bare host name.
+    options: dict[str, Any] = {"timeout": _TIMEOUT_SECONDS, "local_hostname": _domain(settings.sender)}
+    if settings.implicit_tls:
+        secure = _GuardedSMTPS if settings.guarded else smtplib.SMTP_SSL
+        server: smtplib.SMTP = secure(settings.host, settings.port, context=_tls_context(settings), **options)
+    else:
+        plain = _GuardedSMTP if settings.guarded else smtplib.SMTP
+        server = plain(settings.host, settings.port, **options)
+    with server:
+        if settings.use_tls and not settings.implicit_tls:
+            server.starttls(context=_tls_context(settings))
+        if token:
+            server.ehlo_or_helo_if_needed()
+            answer = f"user={settings.username}\x01auth=Bearer {token}\x01\x01"
+            # On refusal the server sends a challenge holding the reason and
+            # waits for an empty line before it gives its verdict.
+            server.auth("XOAUTH2", lambda challenge=None: answer if challenge is None else "")
+        elif settings.username:
             server.login(settings.username, settings.password)
-        server.send_message(message)
+        return dict(server.send_message(message) or {})
+
+
+#: Access tokens by the settings they were issued for, until shortly before they expire.
+_tokens: dict[SmtpSettings, tuple[str, float]] = {}
+
+
+async def _access_token(settings: SmtpSettings) -> str:
+    cached = _tokens.get(settings)
+    if cached and cached[1] > time.monotonic():
+        return cached[0]
+    validate_outbound_url(settings.oauth_token_url)
+    form = {
+        "grant_type": "client_credentials",
+        "client_id": settings.oauth_client_id,
+        "client_secret": settings.password,
+    }
+    if settings.oauth_scope:
+        form["scope"] = settings.oauth_scope
+    async with httpx.AsyncClient(timeout=_TIMEOUT_SECONDS, transport=pinned_transport()) as client:
+        response = await client.post(settings.oauth_token_url, data=form)
+    try:
+        body = response.json()
+    except ValueError:
+        body = {}
+    if not isinstance(body, dict):
+        body = {}
+    token = body.get("access_token")
+    if response.status_code != 200 or not token:
+        reason = str(body.get("error_description") or body.get("error") or f"HTTP {response.status_code}").splitlines()[0]
+        raise RuntimeError(f"the sign-in service gave no token: {reason[:200]}")
+    if len(_tokens) > 100:
+        _tokens.clear()
+    _tokens[settings] = (str(token), time.monotonic() + max(0, int(body.get("expires_in") or 300) - 120))
+    return str(token)
+
+
+def explain(exc: BaseException) -> str:
+    """What went wrong with the mail server, for the person who set it up."""
+    if isinstance(exc, smtplib.SMTPAuthenticationError):
+        said = exc.smtp_error.decode("utf-8", "replace") if isinstance(exc.smtp_error, bytes) else str(exc.smtp_error)
+        return f"The mail server refused the sign-in ({exc.smtp_code}): {said}"
+    if isinstance(exc, smtplib.SMTPRecipientsRefused):
+        return "The mail server refused every recipient: " + _refusals(exc.recipients)
+    if isinstance(exc, smtplib.SMTPNotSupportedError):
+        return f"The mail server does not offer this: {exc} Check the encryption and sign-in settings."
+    if isinstance(exc, ssl.SSLCertVerificationError):
+        return (
+            f"The mail server's certificate is not trusted: {exc.verify_message}. "
+            "Check the server name, or add your organisation's CA certificate."
+        )
+    if isinstance(exc, ssl.SSLError):
+        return "The encrypted connection failed. Port 465 usually needs TLS, and port 587 STARTTLS."
+    if isinstance(exc, TimeoutError):
+        return "The mail server did not answer. Check the name and port, and that a firewall lets this server reach it."
+    if isinstance(exc, smtplib.SMTPServerDisconnected):
+        return "The mail server closed the connection. Port 465 usually needs TLS, and port 587 STARTTLS."
+    return str(exc) or type(exc).__name__
+
+
+def _refusals(refused: dict[str, tuple[int, bytes]]) -> str:
+    return "; ".join(
+        f"{address} ({code} {text.decode('utf-8', 'replace') if isinstance(text, bytes) else text})"
+        for address, (code, text) in refused.items()
+    )
 
 
 async def send_mail(
@@ -171,32 +309,40 @@ async def send_mail(
     resolved = settings or SmtpSettings.from_env()
     addresses = _normalise(recipients)
 
+    if resolved.problem:
+        return MailResult(False, "failed", resolved.problem, tuple(addresses))
     if not resolved.configured:
         return MailResult(
             False,
             "skipped",
-            "no SMTP relay is configured (set SMTP_HOST and SMTP_SENDER); nothing was sent and nothing was lost",
+            "no SMTP relay is configured (Administration → Email, or SMTP_HOST and SMTP_SENDER); nothing was sent and nothing was lost",
             tuple(addresses),
         )
     if not addresses:
         return MailResult(False, "skipped", "no recipient addresses", ())
 
-    message = _build(
-        resolved,
-        recipients=addresses,
-        subject=subject,
-        text_body=text_body,
-        html_body=html_body,
-        attachment=attachment,
-    )
     try:
-        await asyncio.to_thread(_send_blocking, resolved, message)
+        message = _build(
+            resolved,
+            recipients=addresses,
+            subject=subject,
+            text_body=text_body,
+            html_body=html_body,
+            attachment=attachment,
+        )
+        token = await _access_token(resolved) if resolved.oauth_token_url else ""
+        refused = await asyncio.to_thread(_send_blocking, resolved, message, *([token] if token else []))
     except Exception as exc:  # noqa: BLE001 — a relay failure is reported, never silent
+        _tokens.pop(resolved, None)
         logger.warning("smtp.send_failed", recipients=len(addresses), error=str(exc)[:300])
-        return MailResult(False, "failed", f"the SMTP relay refused the message: {exc}"[:500], tuple(addresses))
+        return MailResult(False, "failed", explain(exc)[:500], tuple(addresses))
 
     logger.info("smtp.sent", recipients=len(addresses), subject=subject[:120])
-    return MailResult(True, "sent", f"delivered to {len(addresses)} recipient(s)", tuple(addresses))
+    detail = f"delivered to {len(addresses) - len(refused or {})} recipient(s)"
+    if refused:
+        # The library raises only when every recipient is refused.
+        detail += f"; refused for {_refusals(refused)}"
+    return MailResult(True, "sent", detail[:500], tuple(addresses))
 
 
 class SmtpApprovalMailer:

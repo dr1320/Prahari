@@ -76,11 +76,11 @@ class Branding:
 DEFAULT_BRANDING: Final[Branding] = Branding(
     product_name="Prahari",
     primary_color="#2563EB",
-    accent_color="#7C3AED",
+    accent_color="#FF8C00",
     support_email=None,
     support_url=None,
     sender_name="Prahari",
-    footer_text="Prahari — open-source AI Security Operations Center.",
+    footer_text="Prahari — AI Security Operations Center.",
     logo_url=None,
     logo_data_uri=None,
     org_id=None,

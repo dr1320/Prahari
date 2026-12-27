@@ -42,6 +42,7 @@ from app.api.v1.endpoints import (
     easm,
     effective_permissions,
     elevation,
+    email,
     email_approval,
     evaluations,
     execution_switches,
@@ -495,6 +496,7 @@ api_router.include_router(realtime.router)
 api_router.include_router(ai_assets.router)
 # Sharing a case with outside responders, and the recipient's token-authenticated view.
 api_router.include_router(case_shares.router)
+api_router.include_router(email.router)
 api_router.include_router(case_shares.shared_router)
 api_router.include_router(ai_chat_compliance.router)
 

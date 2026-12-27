@@ -82,8 +82,7 @@ configured".
 PRAHARI_HUNT_REPORT_RECIPIENTS=soc@example.com,ir@example.com
 ```
 
-Delivery uses the same SMTP settings as the weekly digest (`SMTP_HOST`,
-`SMTP_SENDER`). With no relay configured, the send reports `skipped` naming the
+Delivery uses the organisation's [mail server](../operations/email.md). With no relay configured, the send reports `skipped` naming the
 setting rather than failing — the difference between *"we chose not to"* and
 *"it broke"*.
 

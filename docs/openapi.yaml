@@ -22423,6 +22423,36 @@ paths:
                 $ref: '#/components/schemas/HTTPValidationError'
       security:
       - HTTPBearer: []
+  /api/v1/reports/templates/{template_id}/send:
+    post:
+      tags:
+      - reports
+      summary: Send Template Now
+      description: Build this report now and email it to the template's recipients.
+      operationId: send_template_now_api_v1_reports_templates__template_id__send_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: template_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: Template Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArtefactOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /api/v1/reports/templates/{template_id}:
     get:
       tags:
@@ -24986,6 +25016,174 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/email/settings:
+    get:
+      tags:
+      - email
+      summary: Get Mail Server
+      description: The mail server in use. The password is never returned.
+      operationId: get_mail_server_api_v1_email_settings_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MailServerOut'
+      security:
+      - HTTPBearer: []
+    put:
+      tags:
+      - email
+      summary: Save Mail Server
+      description: Set the mail server. Replaces any SMTP settings in the environment.
+      operationId: save_mail_server_api_v1_email_settings_put
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MailServerIn'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MailServerOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+    delete:
+      tags:
+      - email
+      summary: Remove Mail Server
+      description: Forget the saved mail server and its password.
+      operationId: remove_mail_server_api_v1_email_settings_delete
+      responses:
+        '204':
+          description: Successful Response
+      security:
+      - HTTPBearer: []
+  /api/v1/email/test:
+    post:
+      tags:
+      - email
+      summary: Send Test
+      description: Send one test email through the saved server and report its answer.
+      operationId: send_test_api_v1_email_test_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestIn'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /api/v1/email/me:
+    get:
+      tags:
+      - email
+      summary: My Email
+      description: Which emails you receive.
+      operationId: my_email_api_v1_email_me_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionOut'
+      security:
+      - HTTPBearer: []
+    put:
+      tags:
+      - email
+      summary: Save My Email
+      description: Choose which emails you receive, and where.
+      operationId: save_my_email_api_v1_email_me_put
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subscription'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /api/v1/email/shared:
+    get:
+      tags:
+      - email
+      summary: Shared Mailbox
+      description: What the organisation's shared mailbox receives.
+      operationId: shared_mailbox_api_v1_email_shared_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionOut'
+      security:
+      - HTTPBearer: []
+    put:
+      tags:
+      - email
+      summary: Save Shared Mailbox
+      description: Send alerts to a shared mailbox, for example the security team's.
+      operationId: save_shared_mailbox_api_v1_email_shared_put
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subscription'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
   /api/v1/shared/case:
     get:
       tags:
@@ -28338,9 +28536,11 @@ components:
           title: Title
         period_start:
           type: string
+          format: date-time
           title: Period Start
         period_end:
           type: string
+          format: date-time
           title: Period End
         output_format:
           type: string
@@ -28360,8 +28560,17 @@ components:
         delivered_at:
           anyOf:
           - type: string
+            format: date-time
           - type: 'null'
           title: Delivered At
+        delivery_status:
+          type: string
+          title: Delivery Status
+          default: not_attempted
+        delivery_detail:
+          type: string
+          title: Delivery Detail
+          default: ''
         generated_by:
           type: string
           title: Generated By
@@ -28375,6 +28584,7 @@ components:
           title: Error Message
         created_at:
           type: string
+          format: date-time
           title: Created At
       type: object
       required:
@@ -37702,6 +37912,209 @@ components:
       required:
       - sha256
       title: LookupRequest
+    MailServerIn:
+      properties:
+        host:
+          type: string
+          maxLength: 253
+          minLength: 1
+          title: Host
+        port:
+          type: integer
+          maximum: 65535.0
+          minimum: 1.0
+          title: Port
+        security:
+          type: string
+          enum:
+          - starttls
+          - tls
+          - none
+          title: Security
+          default: starttls
+        auth_method:
+          type: string
+          enum:
+          - none
+          - password
+          - oauth2
+          title: Auth Method
+          default: password
+        username:
+          type: string
+          maxLength: 320
+          title: Username
+          default: ''
+        oauth_token_url:
+          type: string
+          maxLength: 500
+          title: Oauth Token Url
+          default: ''
+        oauth_client_id:
+          type: string
+          maxLength: 300
+          title: Oauth Client Id
+          default: ''
+        oauth_scope:
+          type: string
+          maxLength: 500
+          title: Oauth Scope
+          default: ''
+        ca_certificate:
+          type: string
+          maxLength: 20000
+          title: Ca Certificate
+          default: ''
+        sender:
+          type: string
+          format: email
+          title: Sender
+        sender_name:
+          type: string
+          maxLength: 100
+          title: Sender Name
+          default: ''
+        reply_to:
+          anyOf:
+          - type: string
+            format: email
+          - type: string
+            const: ''
+          title: Reply To
+          default: ''
+        console_url:
+          type: string
+          maxLength: 500
+          title: Console Url
+          default: ''
+        include_details:
+          type: boolean
+          title: Include Details
+          default: false
+        secret:
+          anyOf:
+          - type: string
+            maxLength: 2000
+          - type: 'null'
+          title: Secret
+      type: object
+      required:
+      - host
+      - port
+      - sender
+      title: MailServerIn
+    MailServerOut:
+      properties:
+        host:
+          type: string
+          title: Host
+          default: ''
+        port:
+          type: integer
+          title: Port
+          default: 587
+        security:
+          type: string
+          enum:
+          - starttls
+          - tls
+          - none
+          title: Security
+          default: starttls
+        auth_method:
+          type: string
+          enum:
+          - none
+          - password
+          - oauth2
+          title: Auth Method
+          default: password
+        username:
+          type: string
+          maxLength: 320
+          title: Username
+          default: ''
+        oauth_token_url:
+          type: string
+          maxLength: 500
+          title: Oauth Token Url
+          default: ''
+        oauth_client_id:
+          type: string
+          maxLength: 300
+          title: Oauth Client Id
+          default: ''
+        oauth_scope:
+          type: string
+          maxLength: 500
+          title: Oauth Scope
+          default: ''
+        ca_certificate:
+          type: string
+          maxLength: 20000
+          title: Ca Certificate
+          default: ''
+        sender:
+          type: string
+          title: Sender
+          default: ''
+        sender_name:
+          type: string
+          maxLength: 100
+          title: Sender Name
+          default: ''
+        reply_to:
+          anyOf:
+          - type: string
+            format: email
+          - type: string
+            const: ''
+          title: Reply To
+          default: ''
+        console_url:
+          type: string
+          maxLength: 500
+          title: Console Url
+          default: ''
+        include_details:
+          type: boolean
+          title: Include Details
+          default: false
+        source:
+          type: string
+          enum:
+          - console
+          - environment
+          - none
+          title: Source
+        has_secret:
+          type: boolean
+          title: Has Secret
+          default: false
+        default_console_url:
+          type: string
+          title: Default Console Url
+        last_sent_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Last Sent At
+        last_error:
+          type: string
+          title: Last Error
+          default: ''
+        last_error_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Last Error At
+      type: object
+      required:
+      - source
+      - default_console_url
+      title: MailServerOut
     ManagedRulesOut:
       properties:
         managed_yaml:
@@ -46460,6 +46873,80 @@ components:
       required:
       - url
       title: SubmitUrlRequest
+    Subscription:
+      properties:
+        min_severity:
+          type: string
+          enum:
+          - 'off'
+          - critical
+          - high
+          - medium
+          - low
+          title: Min Severity
+          default: 'off'
+        frequency:
+          type: string
+          enum:
+          - immediate
+          - hourly
+          - daily
+          title: Frequency
+          default: immediate
+        approvals:
+          type: boolean
+          title: Approvals
+          default: false
+        addresses:
+          items:
+            type: string
+            format: email
+          type: array
+          maxItems: 20
+          title: Addresses
+      type: object
+      title: Subscription
+    SubscriptionOut:
+      properties:
+        min_severity:
+          type: string
+          enum:
+          - 'off'
+          - critical
+          - high
+          - medium
+          - low
+          title: Min Severity
+          default: 'off'
+        frequency:
+          type: string
+          enum:
+          - immediate
+          - hourly
+          - daily
+          title: Frequency
+          default: immediate
+        approvals:
+          type: boolean
+          title: Approvals
+          default: false
+        addresses:
+          items:
+            type: string
+          type: array
+          title: Addresses
+          default: []
+        account_address:
+          type: string
+          title: Account Address
+          default: ''
+        ready:
+          type: boolean
+          title: Ready
+      type: object
+      required:
+      - ready
+      title: SubscriptionOut
     SuppressRequest:
       properties:
         reason:
@@ -46657,10 +47144,20 @@ components:
       properties:
         name:
           type: string
+          maxLength: 255
+          minLength: 1
           title: Name
         report_type:
           type: string
+          enum:
+          - board_summary
+          - executive_monthly
+          - soc_weekly
+          - compliance_quarterly
+          - incident_postmortem
+          - custom
           title: Report Type
+          default: board_summary
         cron_schedule:
           anyOf:
           - type: string
@@ -46680,17 +47177,21 @@ components:
           anyOf:
           - items:
               type: string
+              format: email
             type: array
+            maxItems: 50
           - type: 'null'
           title: Recipients
         output_format:
           type: string
+          enum:
+          - pdf
+          - html
           title: Output Format
           default: pdf
       type: object
       required:
       - name
-      - report_type
       title: TemplateCreate
     TemplateOut:
       properties:
@@ -46740,13 +47241,16 @@ components:
         last_run_at:
           anyOf:
           - type: string
+            format: date-time
           - type: 'null'
           title: Last Run At
         created_at:
           type: string
+          format: date-time
           title: Created At
         updated_at:
           type: string
+          format: date-time
           title: Updated At
       type: object
       required:
@@ -46769,6 +47273,10 @@ components:
           type: string
           format: date-time
           title: Expires At
+        email_status:
+          type: string
+          title: Email Status
+          default: skipped
       type: object
       required:
       - user
@@ -47130,6 +47638,29 @@ components:
         a separate path (:func:`test_existing_connector`) that decrypts the
 
         stored creds first.'
+    TestIn:
+      properties:
+        recipient:
+          type: string
+          format: email
+          title: Recipient
+      type: object
+      required:
+      - recipient
+      title: TestIn
+    TestOut:
+      properties:
+        status:
+          type: string
+          title: Status
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+      - status
+      - detail
+      title: TestOut
     TestResponse:
       properties:
         matches:

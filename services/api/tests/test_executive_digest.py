@@ -352,7 +352,7 @@ def test_render_digest_html_contains_sections(baseline_inputs: DigestInputs) -> 
     html = render_digest_html(digest)
 
     assert "<!DOCTYPE html>" in html
-    assert "Prahari weekly executive digest" in html
+    assert "Prahari security report" in html
     assert digest.period.label in html
     assert "Headline metrics" in html
     assert "Severity distribution" in html

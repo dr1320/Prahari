@@ -84,6 +84,14 @@ export function MemberPasswordModal({ member, roles, onClose, onDone }: Props) {
               Give this temporary password to <strong>{issued.user.username || issued.user.email}</strong>. They sign in
               with <strong>{issued.user.email}</strong> and then choose their own.
             </p>
+            {issued.email_status === 'sent' && (
+              <p className="mt-2 text-sm text-gray-400">
+                Prahari emailed them that the account is waiting. The password is not in that email.
+              </p>
+            )}
+            {issued.email_status === 'failed' && (
+              <p className="mt-2 text-sm text-amber-300">Prahari could not email them, so tell them yourself.</p>
+            )}
             <div className="mt-4 flex items-center gap-3 rounded-lg border border-gray-700 bg-gray-950 px-4 py-3">
               <code data-testid="temporary-password" className="flex-1 select-all break-all text-lg tracking-wide text-gray-100">
                 {issued.temporary_password}

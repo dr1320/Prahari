@@ -21,7 +21,7 @@ Single sign-on is not required.
 1. Open **Settings → Users** and select **Add user**.
 2. Enter the name, email, role and a reason. The reason is kept in the audit log.
 3. Prahari shows a **temporary password once**. Give it to the person yourself:
-   Prahari sends no email.
+   it is never emailed.
 4. They sign in with it and choose their own password, at least 12 characters.
    If your organisation requires a second factor, they set that up next.
 

@@ -14,6 +14,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import useSWR from 'swr';
 
+import { ReportSchedules } from './ReportSchedules';
 import { reportsApi, type ExecutiveDigest as ExecutiveDigestPayload } from '@/lib/api';
 
 const PERIOD_PRESETS: { label: string; days: number }[] = [
@@ -194,6 +195,8 @@ export function ExecutiveDigest() {
       )}
 
       {data && <DigestBody digest={data} />}
+
+      <ReportSchedules />
     </div>
   );
 }

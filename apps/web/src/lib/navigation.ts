@@ -1,6 +1,6 @@
 import {
   Activity, Bell, Bot, Briefcase, Building2, CalendarClock, Candy, ClipboardCheck, Coins, Compass, Crosshair, DatabaseZap,
-  FileCheck, FileText, FlaskConical, Globe, Grid3x3, Inbox, KeyRound, LayoutDashboard, Library, Plug, Radar,
+  FileCheck, FileText, FlaskConical, Globe, Grid3x3, Inbox, KeyRound, LayoutDashboard, Library, Mail, Plug, Radar,
   Rocket, ScrollText, Settings, ShieldPlus, SlidersHorizontal, Smartphone, Sparkles, Store, Swords, Target, Timer,
   TrendingUp, UserCheck, Users, Waypoints, Workflow, type LucideIcon,
 } from 'lucide-react';
@@ -107,6 +107,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { label: 'Setup Guide', href: '/onboarding', icon: Rocket, description: 'Get this deployment ready to use', keywords: ['get started', 'onboarding'] },
       { label: 'Users', href: '/settings/users', icon: Users, description: 'Add people, and manage their roles and passwords', keywords: ['members', 'accounts', 'add user', 'password'], adminOnly: true },
       { label: 'Roles & Permissions', href: '/settings/rbac', icon: KeyRound, description: 'What each role may do', keywords: ['rbac', 'access control'] },
+      { label: 'Email', href: '/settings/email', icon: Mail, description: 'Your mail server, for alerts, approvals and reports', keywords: ['smtp', 'mail server', 'notifications', 'microsoft 365', 'exchange'], adminOnly: true },
       { label: 'Two-Step Login', href: '/settings/mfa', icon: Smartphone, description: 'A second check when signing in', keywords: ['two-factor', '2fa', 'mfa', 'passkey'] },
       { label: 'Managed Customers', href: '/mssp', icon: Building2, description: 'The organisations you look after', keywords: ['mssp', 'tenants', 'portfolio'], managingTenantOnly: true },
       { label: 'Settings', href: '/settings', icon: Settings, description: 'This deployment and your preferences', keywords: ['preferences', 'profile', 'tenant'] },

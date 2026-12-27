@@ -16,7 +16,7 @@ import { type Branding, brandingApi } from '@/lib/api';
 export const DEFAULT_BRANDING: Branding = {
   product_name: 'Prahari',
   primary_color: '#2563EB',
-  accent_color: '#7C3AED',
+  accent_color: '#FF8C00',
   support_email: null,
   support_url: null,
   sender_name: 'Prahari',

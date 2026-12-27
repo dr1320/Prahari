@@ -15,12 +15,12 @@ Author: Beenu <beenu@cyble.com>
 from __future__ import annotations
 
 import uuid
-from datetime import datetime
-from typing import Annotated, Any
+from datetime import UTC, datetime
+from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import HTMLResponse, Response
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -28,10 +28,12 @@ from app.api.v1.deps import CurrentUser, require_permission
 from app.api.v1.endpoints.auth import get_current_user
 from app.db.database import get_db
 from app.models.report import ReportArtefact, ReportTemplate
+from app.services.audit import emit_audit
 from app.services.branding.resolver import resolve_branding
 from app.services.digest_html import render_digest_html
 from app.services.digest_pdf import WeasyPrintUnavailableError, render_digest_pdf
 from app.services.executive_digest import ExecutiveDigest, build_weekly_digest
+from app.workers.report_scheduler import check_schedule, generate
 
 router = APIRouter(prefix="/reports", tags=["reports"])
 
@@ -41,7 +43,7 @@ router = APIRouter(prefix="/reports", tags=["reports"])
 # ---------------------------------------------------------------------------
 
 
-class TemplateCreate(BaseModel):
+class TemplateBase(BaseModel):
     name: str
     report_type: str
     cron_schedule: str | None = None
@@ -51,13 +53,32 @@ class TemplateCreate(BaseModel):
     output_format: str = "pdf"
 
 
-class TemplateOut(TemplateCreate):
+class TemplateCreate(TemplateBase):
+    name: str = Field(min_length=1, max_length=255)
+    #: What the table accepts. Every type is the same report; the type says what it is for.
+    report_type: Literal["board_summary", "executive_monthly", "soc_weekly", "compliance_quarterly", "incident_postmortem", "custom"] = (  # type: ignore[assignment]
+        "board_summary"
+    )
+    recipients: list[EmailStr] | None = Field(default=None, max_length=50)  # type: ignore[assignment]
+    output_format: Literal["pdf", "html"] = "pdf"
+
+    @model_validator(mode="after")
+    def _the_schedule_can_run(self) -> TemplateCreate:
+        """Refused here rather than skipped by the scheduler, where nobody looks."""
+        if self.cron_schedule:
+            check_schedule(self.cron_schedule, self.timezone)
+        return self
+
+
+class TemplateOut(TemplateBase):
     id: uuid.UUID
     tenant_id: uuid.UUID
     is_enabled: bool
-    last_run_at: str | None = None
-    created_at: str
-    updated_at: str
+    # These were declared as text, so every template that existed failed
+    # validation on the way out and the route answered 500.
+    last_run_at: datetime | None = None
+    created_at: datetime
+    updated_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -68,16 +89,18 @@ class ArtefactOut(BaseModel):
     template_id: uuid.UUID | None
     report_type: str
     title: str
-    period_start: str
-    period_end: str
+    period_start: datetime
+    period_end: datetime
     output_format: str
     file_size_bytes: int | None
     delivered_to: list[str] | None
-    delivered_at: str | None
+    delivered_at: datetime | None
+    delivery_status: str = "not_attempted"
+    delivery_detail: str = ""
     generated_by: str
     status: str
     error_message: str | None
-    created_at: str
+    created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -110,6 +133,7 @@ async def list_templates(
 @router.post("/templates", response_model=TemplateOut, status_code=status.HTTP_201_CREATED)
 async def create_template(
     body: TemplateCreate,
+    request: Request,
     db: Annotated[AsyncSession, Depends(get_db)],
     current_user: Annotated[CurrentUser, Depends(require_permission("reports:write"))],
 ) -> ReportTemplate:
@@ -117,11 +141,43 @@ async def create_template(
         **body.model_dump(),
         tenant_id=current_user.tenant_id,
         created_by=current_user.user_id,
+        # The next occurrence is the first: not one that passed just before.
+        last_run_at=datetime.now(UTC),
     )
     db.add(template)
+    await db.flush()
+    await emit_audit(
+        db=db,
+        tenant_id=current_user.tenant_id,
+        actor_id=current_user.user_id,
+        actor_email=current_user.email,
+        api_key_prefix=getattr(current_user, "api_key_prefix", None),
+        action="reports.schedule_created",
+        resource="report_template",
+        resource_id=str(template.id),
+        changes={"name": body.name, "schedule": body.cron_schedule, "recipients": [str(r) for r in body.recipients or []]},
+        request=request,
+    )
     await db.commit()
     await db.refresh(template)
     return template
+
+
+@router.post("/templates/{template_id}/send", response_model=ArtefactOut)
+async def send_template_now(
+    template_id: uuid.UUID,
+    db: Annotated[AsyncSession, Depends(get_db)],
+    current_user: Annotated[CurrentUser, Depends(require_permission("reports:write"))],
+) -> ReportArtefact:
+    """Build this report now and email it to the template's recipients."""
+    tmpl = await db.get(ReportTemplate, template_id)
+    if not tmpl or tmpl.tenant_id != current_user.tenant_id:
+        raise HTTPException(status_code=404, detail="Template not found")
+    artefact_id = await generate(template_id, current_user.tenant_id, by=str(current_user.user_id))
+    artefact = await db.get(ReportArtefact, artefact_id)
+    if artefact is None or artefact.tenant_id != current_user.tenant_id:
+        raise HTTPException(status_code=404, detail="Artefact not found")
+    return artefact
 
 
 @router.get("/templates/{template_id}", response_model=TemplateOut)

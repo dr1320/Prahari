@@ -48,6 +48,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { AutonomyPolicyPanel } from '@/components/settings/AutonomyPolicy';
 import { AssignRoleModal } from '@/components/settings/AssignRoleModal';
 import { RetroHuntSettingsPanel } from './RetroHuntSettings';
+import { SubscriptionForm } from './SubscriptionForm';
 import { ScimTokensPanel } from './ScimTokensPanel';
 import { BrandingPanel } from './BrandingPanel';
 import { RetentionPanel } from './RetentionPanel';
@@ -115,7 +116,6 @@ interface Preferences {
   density: 'comfortable' | 'compact';
   motion: 'full' | 'reduced';
   alertSoundsEnabled: boolean;
-  emailDigestFrequency: 'realtime' | 'hourly' | 'daily' | 'off';
   defaultTimeRange: '15m' | '1h' | '24h' | '7d';
   desktopNotifications: boolean;
   minimumAlertSeverity: AlertPushSeverity;
@@ -127,7 +127,6 @@ const DEFAULT_PREFS: Preferences = {
   density: 'comfortable',
   motion: 'full',
   alertSoundsEnabled: true,
-  emailDigestFrequency: 'hourly',
   defaultTimeRange: '24h',
   desktopNotifications: true,
   minimumAlertSeverity: 'high',
@@ -1415,7 +1414,7 @@ function NotificationsPanel() {
           <p className="text-xs text-gray-500">
             Web Push requires browser permission and VAPID configuration.
             This per-device threshold affects fused alert push only, not the alert inbox,
-            email digests, playbook notifications, or approval requests.
+            email, playbook notifications, or approval requests.
           </p>
         </div>
         <Toggle
@@ -1432,26 +1431,8 @@ function NotificationsPanel() {
         />
 
         <div className="rounded-lg border border-gray-800 bg-gray-950/40 p-4">
-          <Field
-            label="Email digest frequency"
-            hint="Roll-up email summarizing alerts and case activity."
-          >
-            <select
-              className={inputClass()}
-              value={prefs.emailDigestFrequency}
-              onChange={(e) =>
-                update(
-                  'emailDigestFrequency',
-                  e.target.value as Preferences['emailDigestFrequency'],
-                )
-              }
-            >
-              <option value="realtime">Real-time</option>
-              <option value="hourly">Hourly</option>
-              <option value="daily">Daily</option>
-              <option value="off">Off</option>
-            </select>
-          </Field>
+          <h3 className="mb-3 text-sm font-semibold text-gray-100">Email to you</h3>
+          <SubscriptionForm whose="me" />
         </div>
 
         <div className="rounded-lg border border-gray-800 bg-gray-950/40 p-4">

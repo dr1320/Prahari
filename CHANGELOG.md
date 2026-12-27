@@ -14,6 +14,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   replace at first sign-in. Response actions need two people, and there was no way to
   add the second. Passwords can also be reset there, and everybody can change their own
   from the account menu.
+- **Email through your own mail server.** An administrator connects any SMTP server under
+  **Administration → Email**: Microsoft 365 or another OAuth 2.0 service, a user name and
+  password, or an internal relay without a sign-in, with your own CA certificate if you
+  need one. People then choose which alerts and waiting approvals they are emailed, a team
+  can use a shared mailbox, and reports go out daily, weekly or monthly as a PDF. Emails
+  leave out computer and user names unless you allow them, and cannot approve anything.
+
+### Changed
+
+- The **Email digest frequency** setting did nothing and is gone. **Email to you** in the
+  same place replaces it.
+
+### Fixed
+
+- **Scheduled reports have a report in them.** They were sent as a page holding only a
+  title and dates. The time zone of a schedule was ignored, listing schedules failed once
+  one existed, and one report that could not be made stopped every other one.
+- A message that a mail server accepted for some recipients and refused for others was
+  recorded as delivered to all of them.
 
 ## [25.4.0] - 2026-12-26
 

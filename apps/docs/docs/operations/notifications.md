@@ -20,6 +20,7 @@ environment to make them work.
 | **Slack/Teams verification prompt** | A specific user (the affected account) | `chatops.verify` action in a playbook | `services/actions` |
 | **Ticketing** (Jira / ServiceNow / PagerDuty) | The ITSM queue | Playbook `create_ticket` action | `services/actions` |
 | **Honeytoken webhook** | Whatever URL you point it at | A honeytoken being touched | `services/honeytokens` |
+| **[Email](./email.md)** | Anybody who asked, or a shared mailbox | New alerts, waiting approvals, scheduled reports, account changes | `services/api` |
 | **Connector-freshness email/webhook** | Tenant owner | A connector going stale | `services/api` |
 
 All of these speak the same operational principle: **the system sends, the
@@ -119,7 +120,7 @@ Turning **Desktop notifications** off disables fused-alert pushes on the
 existing subscription without unsubscribing the device or silencing agent
 approvals, on-call hand-offs or manual test pushes. You must configure VAPID
 and the realtime gateway as above.
-These settings **do not** filter the in-app alert queue, email digests, Slack,
+These settings **do not** filter the in-app alert queue, [email](./email.md), Slack,
 ITSM or playbook actions. The existing `p0_alert` topic identifier is kept so
 previous responder subscriptions remain compatible.
 
@@ -364,6 +365,9 @@ The per-channel outcome is recorded on the approval's `action.delivery`, so
 services' logs.
 
 ### Scheduled reports
+
+People set these up under **Reports → Weekly Report**; see [Email](./email.md).
+The expression is read in the template's own time zone.
 
 `report_templates.cron_schedule` is now read. The worker asks whether a cron
 occurrence fell **between the last run and now**, not whether the current

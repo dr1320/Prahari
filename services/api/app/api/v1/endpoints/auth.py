@@ -25,8 +25,10 @@ from app.core.security import (
 )
 from app.db.rls import set_rls_context
 from app.models.tenant import User
-from app.services import local_passwords, mssp_session
+from app.services import email_messages, local_passwords, mssp_session
 from app.services.audit import emit_audit
+from app.services.branding.resolver import resolve_branding
+from app.services.email_settings import console_url_for, send_for_tenant
 from app.services.login_throttle import client_ip, get_login_throttle
 
 logger = logging.getLogger(__name__)
@@ -304,6 +306,13 @@ async def change_password(body: ChangePassword, request: Request, current_user: 
         )
     )
     await _audit_own_signin(db, user, request, "auth.signin_changed")
+    await db.commit()
+
+    # So that somebody whose session was borrowed finds out.
+    await set_rls_context(db, current_user.tenant_id)
+    product = (await resolve_branding(db, current_user.tenant_id)).product_name
+    message = email_messages.password_changed(product, await console_url_for(db, current_user.tenant_id))
+    await send_for_tenant(db, current_user.tenant_id, recipients=[current_user.email], **message.as_kwargs())
     await db.commit()
 
 

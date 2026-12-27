@@ -43,6 +43,7 @@ from app.services.scim.resources import error_response as scim_error_response
 from app.workers.approval_expiry import run_forever as run_approval_expiry
 from app.workers.autonomy_drift import run_forever as run_autonomy_drift
 from app.workers.case_auto_close import run_forever as run_case_auto_close
+from app.workers.email_notifier import run_forever as run_email_notifier
 from app.workers.hunt_scheduler import run_forever as run_hunt_scheduler
 from app.workers.insider_watchlist_sweep import run_forever as run_insider_watchlist_sweep
 from app.workers.lake_archive_sweep import run_forever as run_lake_archive_sweep
@@ -94,6 +95,7 @@ _CASE_AUTO_CLOSE_LOCK_TTL_SECONDS = 1800
 # is bounded by the number of templates, so a lock that outlived the
 # interval would mean a replica holding it across two ticks.
 _REPORT_SCHEDULER_LOCK_TTL_SECONDS = 600
+_EMAIL_NOTIFIER_LOCK_TTL_SECONDS = 600
 # A shadow-reconciliation pass makes up to SHADOW_RECONCILE_MAX_CONNECTORS_PER_TICK
 # vendor searches, each bounded at 120s. 30m covers a slow pass without letting
 # a second replica start one on top of it, which would double a customer's
@@ -771,6 +773,20 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     else:
         logger.info("report_scheduler disabled; a tenant's stored cron_schedule will not produce a report")
 
+    # Alert and approval emails. Quiet until a tenant has a mail server and
+    # somebody in it asked for email. Under the same lock, so two replicas do
+    # not both send.
+    email_notifier_task: asyncio.Task | None = None
+    if background_workers:
+        email_notifier_task = asyncio.create_task(
+            _run_guarded_scheduler_worker(
+                job_name="email_notifier",
+                ttl_seconds=_EMAIL_NOTIFIER_LOCK_TTL_SECONDS,
+                worker=run_email_notifier,
+            ),
+            name="email_notifier_worker",
+        )
+
     # Depth 5.2. Drains the outbound-webhook retry queue. Deliberately not
     # under the scheduler lock: each attempt is one row and one commit, so
     # two replicas can at worst send one event twice — which the envelope's
@@ -918,6 +934,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
     for task, label in (
         (report_scheduler_task, "report_scheduler"),
+        (email_notifier_task, "email_notifier"),
         (outbound_webhook_task, "outbound_webhook"),
         (war_room_sync_task, "war_room_sync"),
     ):

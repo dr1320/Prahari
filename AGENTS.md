@@ -100,7 +100,7 @@ of these regenerates:
 | Rules that cannot fire | 2 | `python3 scripts/check_detection_fields.py` |
 | Connectors | 102 | `python3 scripts/generate_connector_count.py --check` |
 | Services per profile | CORE 16, full 22 (21 under the production overlay) | `python3 scripts/check_profile_service_counts.py` |
-| Claims with a gate behind them | 430 rows | `python3 scripts/check_claim_gate_matrix.py` |
+| Claims with a gate behind them | 431 rows | `python3 scripts/check_claim_gate_matrix.py` |
 
 "Executable" means the rule was replayed through its real connector and the real
 engine and watched to fire. It is **not** a claim that the rule detects an
