@@ -41,7 +41,7 @@ class CiscoUmbrellaConnector(BaseConnector):
             connector_name=cls.connector_name,
             category=cls.connector_category,
             description=("Cisco Umbrella DNS + secure web gateway activity. Surfaces blocked domains, malware verdicts, and proxy events."),
-            docs_url="/docs/connectors/cisco_umbrella",
+            docs_url="/docs/connectors/cisco-umbrella",
             fields=[
                 Field("api_key", "secret", "Umbrella Management API Key"),
                 Field("api_secret", "secret", "Umbrella Management API Secret"),

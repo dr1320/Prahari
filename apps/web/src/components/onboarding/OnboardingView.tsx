@@ -13,7 +13,9 @@ import {
   CATEGORY_ORDER,
   MOST_TEAMS_PICK,
 } from '@/components/connectors/AddConnectorModal';
+import { StandardFormatsSection } from '@/components/connectors/StandardFormatsSection';
 import { connectorsApi, type ConnectorCatalogEntry } from '@/lib/api';
+import { docs } from '@/lib/docs';
 import { clsx } from 'clsx';
 
 /**
@@ -294,17 +296,19 @@ export function OnboardingView() {
         </section>
       )}
 
+      {/* Firewalls & standard log formats (push) */}
+      <StandardFormatsSection showConnectorsLink />
+
       {/* Footnote: where to go next once connected.
        *
-       * The push-ingest docs live on the Docusaurus site (separate origin from
-       * the Next.js app), so we link out to GH Pages rather than to a path
-       * under a public host that would 404. The detections route is singular
-       * (/detection) — earlier copy here said /detections and 404'd. */}
+       * Defaults to the bundled offline docs under /docs (or NEXT_PUBLIC_DOCS_URL
+       * when overridden). The detections route is singular (/detection) — earlier
+       * copy here said /detections and 404'd. */}
       <section className="mt-12 grid sm:grid-cols-2 gap-4">
         <NextStepCard
           title="Bring your own data"
           body="No connector for your tool? Push raw events into Prahari over a tenant-scoped HTTPS endpoint."
-          href="https://dr1320.github.io/Prahari/docs/operations/credentials/"
+          href={docs('operations/credentials')}
           cta="Push-ingest docs"
         />
         <NextStepCard
@@ -431,9 +435,10 @@ function NextStepCard({
   href: string;
   cta: string;
 }) {
-  // Cross-origin links (docs site on GH Pages) need a real <a> with
-  // target=_blank — next/link is for in-app routing only. Keeping the same
-  // markup otherwise so the visual treatment stays identical.
+  // External URLs and static /docs/* pages need a real <a> rather than
+  // next/link so the Next.js router doesn't try to fetch an RSC payload for
+  // a bundled Docusaurus HTML file.
+  const isStaticDoc = href === '/docs' || href.startsWith('/docs/');
   const isExternal = /^https?:\/\//i.test(href);
   const className =
     'block rounded-xl border border-gray-800 bg-gray-900/40 hover:bg-gray-900 hover:border-blue-500/40 p-5 transition-colors';
@@ -444,7 +449,7 @@ function NextStepCard({
       <span className="text-xs text-blue-400 group-hover:text-blue-300">{cta} →</span>
     </>
   );
-  if (isExternal) {
+  if (isExternal || isStaticDoc) {
     return (
       <a
         href={href}

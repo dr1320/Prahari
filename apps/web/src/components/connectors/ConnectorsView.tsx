@@ -22,6 +22,7 @@ import { useMemo, useRef, useState } from 'react';
 import useSWR from 'swr';
 import toast from 'react-hot-toast';
 import { clsx } from 'clsx';
+import { StandardFormatsSection } from './StandardFormatsSection';
 
 import {
   ApiError,
@@ -348,10 +349,15 @@ export function ConnectorsView() {
         />
       )}
 
+      {/* Firewalls & standard log formats (push) */}
+      <StandardFormatsSection />
+
       {/* Universal capture (push) — collapsed by default. Sits below the
           poll-based connector list so the catalog stays the primary path
           and "push for everything else" is one click away. */}
-      <InboxTokensPanel />
+      <div id="push-tokens">
+        <InboxTokensPanel />
+      </div>
 
       {/* Add modal */}
       <AddConnectorModal

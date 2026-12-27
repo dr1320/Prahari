@@ -47,6 +47,7 @@ import {
   type OAuthAppView,
   type TroubleshootResponse,
 } from '@/lib/api';
+import { resolveDocsUrl } from '@/lib/docs';
 
 /**
  * Turn a thrown request error into something an operator can act on.
@@ -551,7 +552,7 @@ function TroubleshootPanel({
           </div>
           {advice.doc_link && (
             <a
-              href={advice.doc_link}
+              href={resolveDocsUrl(advice.doc_link)}
               target="_blank"
               rel="noreferrer"
               className="inline-block text-xs text-blue-400 hover:text-blue-300 underline-offset-2 hover:underline"
@@ -1074,7 +1075,7 @@ function ConfigStep({
         <p className="text-xs text-gray-500">
           Need help?{' '}
           <a
-            href={entry.docs_url}
+            href={resolveDocsUrl(entry.docs_url)}
             target="_blank"
             rel="noreferrer"
             className="text-blue-400 hover:text-blue-300 underline-offset-2 hover:underline"

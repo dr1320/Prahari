@@ -209,7 +209,7 @@ const nextConfig = {
   // come before the generic `/api/v1/:path*` catch-all so they hit the
   // right downstream service.
   async rewrites() {
-    return [
+    const afterFiles = [
       // Identity provider browser flows (/auth/oidc/*, /auth/saml/*). The
       // IdP redirects back to a URL the browser can actually reach; the
       // core API binds to loopback, so the console has to forward these.
@@ -349,6 +349,19 @@ const nextConfig = {
         destination: `${API_HOST}/api/v1/:path*`,
       },
     ];
+
+    // Static Docusaurus docs are bundled into public/docs/ at build time
+    // (DOCS_BASE_URL=/docs/ DOCS_ROUTE_BASE_PATH=/). Fallback rewrites run
+    // only after checking public/ assets and App Router pages, so CSS/JS/img
+    // under /docs/assets/* are served directly while clean paths like
+    // /docs/connectors/firewalls resolve to their generated index.html.
+    const fallback = [
+      { source: '/docs', destination: '/docs/intro/index.html' },
+      { source: '/docs/', destination: '/docs/intro/index.html' },
+      { source: '/docs/:path*', destination: '/docs/:path*/index.html' },
+    ];
+
+    return { afterFiles, fallback };
   },
 };
 

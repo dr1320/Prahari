@@ -87,7 +87,7 @@ class AIGatewayConnector(BaseConnector):
                 "instrumenting each one. For apps you control, the prahari-ai-sdk push path "
                 "is lower friction."
             ),
-            docs_url="/docs/connectors/ai_gateway",
+            docs_url="/docs/connectors/ai-gateway",
             capabilities=(Capability.PULL_ALERTS, Capability.PULL_AUDIT),
             fields=[
                 Field("base_url", "string", "Gateway base URL", placeholder="https://llm-gateway.internal"),

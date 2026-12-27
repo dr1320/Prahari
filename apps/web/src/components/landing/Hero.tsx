@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 import { CONNECTOR_COUNT } from '@/data/connectorCount';
+import { docs } from '@/lib/docs';
 
 /**
  * Landing hero. The visual is a stylized preview of the case workspace —
@@ -48,7 +49,7 @@ export function Hero() {
                 is no hosted always-on demo. The quickstart's `make demo` is
                 the live path to the investigation this button promised. */}
             <a
-              href="https://dr1320.github.io/Prahari/docs/quickstart"
+              href={docs('quickstart')}
               target="_blank"
               rel="noreferrer"
               className="group inline-flex items-center gap-2 rounded-lg bg-velvet-emerald px-5 py-3 text-sm font-semibold text-velvet-content-primary transition hover:bg-velvet-emerald-mint"

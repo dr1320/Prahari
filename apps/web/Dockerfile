@@ -24,6 +24,7 @@ COPY turbo.json ./
 COPY tsconfig.base.json ./
 COPY VERSION ./
 COPY packages ./packages
+COPY apps/docs ./apps/docs
 COPY apps/web ./apps/web
 
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -108,12 +109,16 @@ ENV NEXT_PUBLIC_DEMO_AUTOLOGIN_PASSWORD=${NEXT_PUBLIC_DEMO_AUTOLOGIN_PASSWORD}
 # commit the result rather than relaxing the flag.
 RUN pnpm install --frozen-lockfile
 
-# Build workspace packages then the Next.js app. @prahari/report-card must be
-# built here too — the /tools/coverage page imports it, and without its dist the
-# route silently drops from the build (404 in prod).
+# Build workspace packages, static docs (for offline self-hosted /docs/*),
+# then the Next.js app. @prahari/report-card must be built here too — the
+# /tools/coverage page imports it, and without its dist the route silently
+# drops from the build (404 in prod).
 RUN pnpm --filter @prahari/types build && \
     pnpm --filter @prahari/ui build && \
     pnpm --filter @prahari/report-card build && \
+    DOCS_URL=http://localhost:3000 DOCS_BASE_URL=/docs/ DOCS_ROUTE_BASE_PATH=/ pnpm --filter @prahari/docs build && \
+    rm -rf apps/web/public/docs && \
+    cp -r apps/docs/build apps/web/public/docs && \
     pnpm --filter @prahari/web build
 
 # ─── Runner ───────────────────────────────────────────────────────────────────

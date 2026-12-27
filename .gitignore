@@ -136,6 +136,8 @@ PR_TRIAGE.md
 # Docusaurus generated cache (apps/docs)
 apps/docs/.docusaurus/
 apps/docs/build/
+# Static docs bundled into apps/web at build time for offline /docs serving
+apps/web/public/docs/
 
 # Local QA artifacts (screenshots from manual UI checks)
 apps/web/.qa-screenshots/

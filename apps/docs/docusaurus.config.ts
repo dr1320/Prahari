@@ -13,6 +13,14 @@ import type * as Preset from "@docusaurus/preset-classic";
 // search engines are told is authoritative.
 const DOCS_URL = process.env.DOCS_URL || "https://dr1320.github.io";
 const DOCS_BASE_URL = process.env.DOCS_BASE_URL || "/Prahari/";
+// Default "docs" preserves the GitHub Pages layout (/Prahari/docs/...).
+// Set DOCS_ROUTE_BASE_PATH=/ with DOCS_BASE_URL=/docs/ when bundling static
+// docs into apps/web/public/docs/ so pages serve at /docs/<slug> directly.
+const DOCS_ROUTE_BASE_PATH = process.env.DOCS_ROUTE_BASE_PATH ?? "docs";
+const docRoute = (path: string): string =>
+  DOCS_ROUTE_BASE_PATH === "/"
+    ? `/${path.replace(/^\//, "")}`
+    : `/${DOCS_ROUTE_BASE_PATH.replace(/^\/|\/$/g, "")}/${path.replace(/^\//, "")}`;
 
 const SITE_DESCRIPTION =
   "Prahari is a self-hosted AI Security Operations Center: alert fusion, agent-assisted triage, MITRE ATT&CK investigation, and a replayable decision ledger. AGPL-3.0 licensed.";
@@ -171,9 +179,11 @@ const config: Config = {
       "classic",
       {
         docs: {
+          routeBasePath: DOCS_ROUTE_BASE_PATH,
           sidebarPath: "./sidebars.ts",
           editUrl: "https://github.com/dr1320/Prahari/tree/main/apps/docs/",
         },
+        pages: DOCS_ROUTE_BASE_PATH === "/" ? false : undefined,
         // No blog is published on the documentation site. Long-form writing
         // lives on the project website instead.
         blog: false,
@@ -191,6 +201,7 @@ const config: Config = {
       logo: {
         alt: "Prahari Logo",
         src: "img/logo.svg",
+        ...(DOCS_ROUTE_BASE_PATH === "/" ? { href: docRoute("intro") } : {}),
       },
       items: [
         {
@@ -212,9 +223,9 @@ const config: Config = {
         {
           title: "Docs",
           items: [
-            { label: "Getting Started", to: "/docs/intro" },
-            { label: "Plugin SDK (Python)", to: "/docs/plugins/python-sdk" },
-            { label: "Plugin SDK (Go)", to: "/docs/plugins/go-sdk" },
+            { label: "Getting Started", to: docRoute("intro") },
+            { label: "Plugin SDK (Python)", to: docRoute("plugins/python-sdk") },
+            { label: "Plugin SDK (Go)", to: docRoute("plugins/go-sdk") },
           ],
         },
         {

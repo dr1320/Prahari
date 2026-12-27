@@ -36,7 +36,7 @@
     "connector_id": "ai_gateway",
     "connector_name": "AI Gateway / MCP Runtime",
     "description": "Pull request logs from an LLM gateway or MCP server (LiteLLM, Portkey, Helicone, or an in-house proxy) to see which agents call which tools and models, on whose behalf. Covers every app behind the gateway without instrumenting each one. For apps you control, the prahari-ai-sdk push path is lower friction.",
-    "docs_url": "/docs/connectors/ai_gateway",
+    "docs_url": "/docs/connectors/ai-gateway",
     "fields": [
       {
         "label": "Gateway base URL",
@@ -905,7 +905,7 @@
     "connector_id": "cisco_umbrella",
     "connector_name": "Cisco Umbrella",
     "description": "Cisco Umbrella DNS + secure web gateway activity. Surfaces blocked domains, malware verdicts, and proxy events.",
-    "docs_url": "/docs/connectors/cisco_umbrella",
+    "docs_url": "/docs/connectors/cisco-umbrella",
     "fields": [
       {
         "label": "Umbrella Management API Key",
@@ -968,7 +968,7 @@
     "connector_id": "cloudflare_zt",
     "connector_name": "Cloudflare WAF + Zero Trust",
     "description": "Cloudflare data-plane events: WAF / firewall decisions (per-zone, via the GraphQL firewallEventsAdaptive dataset) and Zero Trust Access audit log (per-account). Auth is an API token with Zone:Analytics:Read and Account:Access Audit Logs:Read.",
-    "docs_url": "/docs/connectors/cloudflare_zt",
+    "docs_url": "/docs/connectors/cloudflare-zt",
     "fields": [
       {
         "help_text": "Pick which stream this instance pulls. Run two instances side-by-side for full coverage.",

@@ -149,7 +149,7 @@ class CloudflareZTConnector(BaseConnector):
                 "API token with Zone:Analytics:Read and Account:Access "
                 "Audit Logs:Read."
             ),
-            docs_url="/docs/connectors/cloudflare_zt",
+            docs_url="/docs/connectors/cloudflare-zt",
             fields=[
                 Field(
                     "mode",

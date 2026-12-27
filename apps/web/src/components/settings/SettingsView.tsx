@@ -23,6 +23,7 @@ import useSWR from 'swr';
 import { clsx } from 'clsx';
 import { motion, AnimatePresence } from 'framer-motion';
 import { format, formatDistanceToNow } from 'date-fns';
+import { docs } from '@/lib/docs';
 import toast from 'react-hot-toast';
 import {
   apiKeysApi,
@@ -1685,7 +1686,7 @@ function DeploymentAIPanel() {
               from this pod and mirror the egress gate exactly. To change them
               cluster-wide, update environment variables and redeploy. See{' '}
               <a
-                href="https://dr1320.github.io/Prahari/docs/operations/airgap/"
+                href={docs('operations/airgap')}
                 target="_blank"
                 rel="noreferrer"
                 className="text-blue-400 hover:text-blue-300 hover:underline"
