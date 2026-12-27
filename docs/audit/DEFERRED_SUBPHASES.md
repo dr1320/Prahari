@@ -58,14 +58,10 @@ where the API serves `/api/v1/cases`, which is why the showcase lookup cost
 exactly 60 s on every run. Fixing the first took the stack from 3m06s to
 1m39s.
 
-**What stays open, recorded beside the number rather than implicitly.**
-`seed_demo.py` still fails on a fresh demo stack, so the console has no
-cases in it: the ORM maps `CaseTask` to `case_tasks` while migration 027
-creates `prahari_case_tasks` with a different column set. `create_all` papered
-over it until `061_runtime_app_role.sql` took `CREATE` on schema public
-away, and the permission error is swallowed as "create_all skipped (likely
-already applied)". Reconciling two designs for one table is a schema change,
-not a timing gate.
+**Status of `case_tasks` note (verified against tree):** `CaseTask` in
+`services/api/app/models/case.py` now maps to `__tablename__ = "prahari_case_tasks"`,
+and `services/api/app/scripts/seed_demo.py` references `prahari_case_tasks` with
+`("created_at", "updated_at", "due_at")`. That schema mismatch is closed.
 
 ---
 
@@ -223,17 +219,11 @@ durability tracked as 10b"*.
 **Status: one half closed in [#1039](https://github.com/beenuar/AiSOC/pull/1039);
 the other is credential-blocked and stays open.**
 
-**Checkpoint adoption: 1 connector of 84 → 5.** The durable machinery
-already worked; what was missing was adoption, and the reason it stayed
-missing is the point. The scheduler reached the connector through
-`getattr(connector, "set_checkpoint", None)`, absent on 83 of 84 — a
-duck-typed optional protocol has no failing state, only a quiet one, and
-nothing could report which connectors resumed. The contract is on
-`BaseConnector` now, adopting is two class attributes, `checkpoints()`
-answers the question, and a test asserts the adopter set is exactly the
-recorded one so losing one fails loudly. `splunk` moved onto the shared
-machinery with its eight existing tests unchanged. The remaining 79 are
-recorded as not-checkpointing rather than described as done.
+**Checkpoint adoption (verified against `test_checkpoint_contract.py`):**
+The durable machinery is adopted by **18** ordered-cursor connectors
+(`TestAdoptionIsCountedNotAssumed.EXPECTED`) plus the unordered identity-based
+sources (`TestUnorderedSourcesDoNotCarryAWatermark`). The remaining connectors
+are explicitly recorded as not-checkpointing rather than described as done.
 
 **Live-vendor sandbox smoke stays open.** It needs sandbox accounts with
 real vendors — an account action, the same class of blocker as the npm

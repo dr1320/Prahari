@@ -4454,6 +4454,15 @@ export interface IngestTokenResponse {
   inbox_url: string;
 }
 
+export interface SyslogStatus {
+  state: 'listening' | 'disabled' | 'error' | 'unreachable';
+  attached: boolean;
+  detail: string | null;
+  received: number | null;
+  rejected: number | null;
+  last_error: string | null;
+}
+
 export const connectorsApi = {
   /**
    * List connector instances for the current tenant.
@@ -4470,6 +4479,9 @@ export const connectorsApi = {
 
   /** Catalog of available connector types (one entry per registered class). */
   catalog: () => request<ConnectorCatalogResponse>("/api/v1/connectors/catalog"),
+
+  /** Live syslog listener counters read from ingest /readyz. */
+  syslogStatus: () => request<SyslogStatus>("/api/v1/connectors/syslog/status"),
 
   get: async (id: string): Promise<Connector> => {
     const row = await request<BackendConnectorResponse>(`/api/v1/connectors/${id}`);

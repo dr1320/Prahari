@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import useSWR from 'swr';
 import { clsx } from 'clsx';
 import toast from 'react-hot-toast';
+import { connectorsApi, type SyslogStatus } from '@/lib/api';
 import { docs } from '@/lib/docs';
 
 export interface StandardFormatEntry {
@@ -243,6 +245,12 @@ export function StandardFormatsSection({
     }
   };
 
+  const { data: syslogStatus, error: syslogError } = useSWR<SyslogStatus>(
+    'connectors:syslog-status',
+    () => connectorsApi.syslogStatus(),
+    { refreshInterval: 15_000, revalidateOnFocus: false },
+  );
+
   return (
     <section className="mb-12" aria-labelledby="standard-formats-heading">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-4">
@@ -267,6 +275,59 @@ export function StandardFormatsSection({
             className="w-full rounded-lg border border-gray-800 bg-gray-900/80 px-3 py-1.5 text-xs text-gray-200 placeholder:text-gray-500 focus:border-blue-500/50 focus:outline-none"
           />
         </div>
+      </div>
+
+      {/* Live syslog listener health (from ingest /readyz via API) */}
+      <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg border border-gray-800/80 bg-gray-900/40 px-3.5 py-2 text-xs">
+        <span className="inline-flex items-center gap-2 font-medium text-gray-300">
+          <span
+            className={clsx(
+              'h-2 w-2 rounded-full',
+              syslogError || !syslogStatus
+                ? 'bg-gray-500'
+                : syslogStatus.state === 'listening'
+                  ? 'bg-emerald-400'
+                  : syslogStatus.state === 'disabled'
+                    ? 'bg-gray-400'
+                    : 'bg-amber-400',
+            )}
+          />
+          Syslog listener:
+        </span>
+        {syslogError ? (
+          <span className="text-gray-400">Status unavailable</span>
+        ) : !syslogStatus ? (
+          <span className="text-gray-500">Checking…</span>
+        ) : syslogStatus.state === 'listening' ? (
+          <>
+            <span className="text-emerald-300">Listening</span>
+            {syslogStatus.received !== null && (
+              <span className="text-gray-300">
+                {syslogStatus.received.toLocaleString()} received
+              </span>
+            )}
+            {syslogStatus.rejected !== null && (
+              <span
+                className={clsx(
+                  syslogStatus.rejected > 0 ? 'text-amber-300' : 'text-gray-400',
+                )}
+              >
+                {syslogStatus.rejected.toLocaleString()} rejected
+              </span>
+            )}
+            {syslogStatus.last_error && (
+              <span className="text-amber-300 truncate max-w-md" title={syslogStatus.last_error}>
+                Last error: {syslogStatus.last_error}
+              </span>
+            )}
+          </>
+        ) : syslogStatus.state === 'disabled' ? (
+          <span className="text-gray-400">Disabled (start with docker-compose.syslog.yml)</span>
+        ) : (
+          <span className="text-amber-300">
+            {syslogStatus.detail ?? 'Unavailable'}
+          </span>
+        )}
       </div>
 
       {filtered.length === 0 ? (

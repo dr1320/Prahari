@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import socket
 import uuid
@@ -693,6 +694,81 @@ async def list_catalog(
 
 
 # ------------------------------------------------------------------ health summary
+
+
+_SYSLOG_COUNTS_RE = re.compile(r"received\s+(\d+),\s*rejected\s+(\d+)")
+_SYSLOG_LAST_ERR_RE = re.compile(r"last error:\s*(.+)$")
+
+
+def _ingest_base_url() -> str:
+    return (
+        os.getenv("PRAHARI_INGEST_BASE_URL")
+        or os.getenv("INGEST_SERVICE_URL")
+        or os.getenv("PRAHARI_INGEST_URL")
+        or "http://ingest-worker:8080"
+    ).rstrip("/")
+
+
+@router.get("/syslog/status")
+async def syslog_listener_status(
+    current_user: Annotated[AuthUser, Depends(require_permission("connectors:read"))],
+) -> dict[str, Any]:
+    """Read live syslog listener counters from the ingest service's /readyz.
+
+    Never fabricates zeros: when ingest is unreachable or the detail string
+    does not carry counters, ``received`` and ``rejected`` are ``null``.
+    """
+    _ = current_user
+    url = f"{_ingest_base_url()}/readyz"
+    try:
+        async with httpx.AsyncClient(timeout=3.0) as client:
+            resp = await client.get(url)
+    except httpx.HTTPError as exc:
+        return {
+            "state": "unreachable",
+            "attached": False,
+            "detail": f"Could not reach ingest service ({exc.__class__.__name__})",
+            "received": None,
+            "rejected": None,
+            "last_error": None,
+        }
+
+    try:
+        payload = resp.json()
+    except ValueError:
+        return {
+            "state": "unreachable",
+            "attached": False,
+            "detail": f"Ingest /readyz returned non-JSON (HTTP {resp.status_code})",
+            "received": None,
+            "rejected": None,
+            "last_error": None,
+        }
+
+    subs = payload.get("subscriptions") if isinstance(payload, dict) else None
+    syslog = subs.get("syslog") if isinstance(subs, dict) else None
+    if not isinstance(syslog, dict):
+        return {
+            "state": "disabled",
+            "attached": False,
+            "detail": "Syslog listener is disabled (PRAHARI_SYSLOG_ENABLED!=true)",
+            "received": None,
+            "rejected": None,
+            "last_error": None,
+        }
+
+    attached = bool(syslog.get("attached"))
+    detail = str(syslog.get("detail") or "")
+    counts = _SYSLOG_COUNTS_RE.search(detail)
+    err_match = _SYSLOG_LAST_ERR_RE.search(detail)
+    return {
+        "state": "listening" if attached else "error",
+        "attached": attached,
+        "detail": detail or None,
+        "received": int(counts.group(1)) if counts else None,
+        "rejected": int(counts.group(2)) if counts else None,
+        "last_error": err_match.group(1).strip() if err_match else None,
+    }
 
 
 @router.get("/health", response_model=ConnectorHealthSummary)
