@@ -32,7 +32,7 @@ import { isDemoMode } from '@/lib/demoMode';
  */
 
 export const metadata: Metadata = {
-  title: '404 — page not found · Prahari',
+  title: '404 — page not found',
   description:
     'That URL is not part of the Prahari site. Jump back to the homepage, open the dashboard, or pick one of the popular destinations below.',
   // Tell crawlers we know this is a 404 surface; do not let them index it.
