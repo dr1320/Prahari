@@ -1071,17 +1071,21 @@ function Wait-StackHealthy {
     Write-Info 'Waiting for services to become healthy...'
     $pending = @()
     for ($attempt = 0; $attempt -lt 60; $attempt++) {
-        $psArgs = @(Get-ComposeArgs) + @('ps', '-a', '--format', '{{.Service}} {{.State}} {{.Health}}')
+        $psArgs = @(Get-ComposeArgs) + @('ps', '-a', '--format', '{{.Service}}|{{.State}}|{{.Health}}|{{.ExitCode}}')
         $lines = @(& docker @psArgs 2>$null)
         $broken = @()
         $pending = @()
         foreach ($line in $lines) {
             if ([string]::IsNullOrWhiteSpace($line)) { continue }
-            $parts = @("$line".Trim() -split '\s+')
-            if ($parts.Count -lt 2) { continue }
+            $parts = @("$line".Trim() -split '\|')
+            if ($parts.Count -lt 4) { continue }
+            # Prahari runs without the local model, as the Makefile's wait loop knows.
+            if ($parts[0] -in @('ollama', 'ollama-pull', 'litellm')) { continue }
             $state  = $parts[1]
-            $health = if ($parts.Count -ge 3) { $parts[2] } else { '' }
-            if (($state -in @('exited', 'dead', 'restarting')) -or ($health -eq 'unhealthy')) {
+            $health = $parts[2]
+            # A one-time task that has done its job reports 'exited' with code 0.
+            $failed = ($state -eq 'exited') -and ($parts[3] -ne '0')
+            if ($failed -or ($state -in @('dead', 'restarting')) -or ($health -eq 'unhealthy')) {
                 $broken += $parts[0]
             } elseif ($health -eq 'starting') {
                 $pending += $parts[0]

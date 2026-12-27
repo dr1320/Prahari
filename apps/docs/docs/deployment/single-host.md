@@ -146,11 +146,9 @@ demo. Set `PRAHARI_DEMO_MODE=false` to override it without rebuilding.
 
 `consoleVersion` is the version the **image** was built from, which is not
 necessarily the version of the repository you cloned: `latest` is a moving tag
-and can lag a release. If it disagrees with `VERSION`, pull:
-
-```bash
-docker compose pull && docker compose up -d
-```
+and can lag a release. If it disagrees with `VERSION`, upgrade with `make upgrade`,
+or `.\update.cmd` on Windows. Pulling the images alone leaves the database behind; see
+[Upgrades](../operations/upgrades.md).
 
 The Compose file uses `pull_policy: missing`, so an image already on the host
 is never refreshed on its own — a host that first pulled `latest` months ago

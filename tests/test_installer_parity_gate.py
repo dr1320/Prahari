@@ -127,6 +127,13 @@ def test_windows_installer_waits_for_containers_to_be_healthy() -> None:
         assert state in actions, f"install.ps1's wait loop does not treat {state!r} as a failure"
 
 
+def test_windows_installer_does_not_call_a_finished_task_a_failure() -> None:
+    """`ollama-pull` downloads the model and exits 0, so on a second run it has
+    always exited. Reading that as a failure reports a healthy stack as broken."""
+    actions = _action_lines(_read(INSTALL_PS1))
+    assert "{{.ExitCode}}" in actions and "'ollama-pull'" in actions
+
+
 # ── No on-ramp may point an evaluator at the demo stack ────────────────────
 
 #: Surfaces a first-time user meets. Each one has, at some point, told

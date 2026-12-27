@@ -475,7 +475,7 @@ async function refreshSession(session: StoredSession, path: string): Promise<voi
         const body = await response.text().catch(() => "");
         if (!sameSession(session, storedSession())) throw sessionChanged();
         if (response.status === 401) handleUnauthorized(path);
-        throw new ApiError("Session refresh failed", response.status, body);
+        throw new ApiError(apiErrorDetail(body) ?? "Session refresh failed", response.status, body);
       }
       const tokens = await response.json().catch(() => null) as TokenResponse | null;
       if (!tokens || typeof tokens.access_token !== "string" || !tokens.access_token ||

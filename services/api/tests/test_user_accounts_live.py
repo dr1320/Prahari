@@ -172,3 +172,19 @@ async def test_a_single_sign_on_account_has_no_password_to_reset(world: World) -
         f"/api/v1/admin/users/{member}/reset-password", json={"reason": "x"}, headers=await world.as_(world.admin, ADMIN_SIGNIN)
     )
     assert answer.status_code == 409 and "single sign-on" in answer.json()["detail"]
+
+
+async def test_a_database_nobody_upgraded_says_so(world: World) -> None:
+    """New code was started on the previous release's database. Sign-in failed with
+    "Internal Server Error", and the console said "Session refresh failed"."""
+    newest = "195_temporary_passwords.sql"
+    await world.sql("ALTER TABLE users RENAME COLUMN temporary_password_expires_at TO hidden")
+    try:
+        await world.sql("DELETE FROM prahari_schema_migrations WHERE name = :n", n=newest)
+        answer = await world.signin(world.admin, ADMIN_SIGNIN)
+        assert answer.status_code == 503, answer.text
+        assert "update.cmd" in answer.json()["detail"] and "make upgrade" in answer.json()["detail"]
+    finally:
+        await world.sql("ALTER TABLE users RENAME COLUMN hidden TO temporary_password_expires_at")
+        await world.sql("INSERT INTO prahari_schema_migrations (name) VALUES (:n) ON CONFLICT DO NOTHING", n=newest)
+    assert (await world.signin(world.admin, ADMIN_SIGNIN)).status_code == 200

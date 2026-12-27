@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Update on Windows with one command.** `update.cmd` checks Docker and the free disk
+  space, backs up the database, gets the new release, upgrades the database, starts
+  Prahari and waits until it works. It then removes the images of earlier versions, which
+  were left behind by every update until the disk was full.
+
+### Fixed
+
+- **A database that was not upgraded says so.** After `docker compose pull` and `up -d`
+  alone, sign-in failed and the console said "Session refresh failed". It now names the
+  command to run.
+- Running `install.ps1` a second time reported a healthy installation as broken, because
+  the task that downloads the AI model had finished.
+
 ## [25.5.0] - 2026-12-27
 
 ### Added

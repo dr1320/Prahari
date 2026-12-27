@@ -16,6 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from sqlalchemy.exc import ProgrammingError
 
 from app._health import install_health_routes, register_dependency
 from app.api.v1.endpoints.scim import ScimAuthFailed
@@ -37,7 +38,7 @@ from app.middleware.audit_middleware import AuditMiddleware
 from app.middleware.demo_mode import DemoModeMiddleware
 from app.models import Base
 from app.services.plugin_manager import get_plugin_manager
-from app.services.schema_skew import readyz_probe
+from app.services.schema_skew import probe_schema_current, readyz_probe
 from app.services.scim.resources import SCIM_CONTENT_TYPE
 from app.services.scim.resources import error_response as scim_error_response
 from app.workers.approval_expiry import run_forever as run_approval_expiry
@@ -1045,6 +1046,23 @@ def create_application() -> FastAPI:
     # same base, so the path has to be the one an administrator can paste.
     app.include_router(scim_router)
     app.include_router(graphql_router, prefix="/graphql", tags=["graphql"])
+
+    # New code on a database nobody upgraded fails on the first query that names
+    # a new column, which is the one that signs people in. "Internal Server
+    # Error" sends an administrator to the logs; this says what to run.
+    @app.exception_handler(ProgrammingError)
+    async def _database_not_upgraded(request: Request, exc: ProgrammingError) -> JSONResponse:
+        missing = getattr(exc.orig, "sqlstate", None) in {"42P01", "42703"}  # undefined table, undefined column
+        if not missing or not (await probe_schema_current()).pending:
+            raise exc
+        logger.error("database is behind this version of the code", path=request.url.path)
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "detail": "The database has not been upgraded for this version of Prahari. An administrator has to run "
+                "update.cmd (Windows) or make upgrade (Linux and macOS) in the Prahari folder. No data is lost."
+            },
+        )
 
     # A SCIM client that presents a bad credential must receive a SCIM error
     # document, not FastAPI's default. A provider shows an administrator
