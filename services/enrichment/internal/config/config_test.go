@@ -59,7 +59,7 @@ func TestLoadDoesNotCarryRetiredCredentials(t *testing.T) {
 	}
 	// A compile-time guarantee would be better, but the field is gone, so the
 	// only thing left to assert is that nothing reintroduced it by value.
-	if strings.Contains(cfg.AnomaliAPIKey+cfg.DomainToolsAPIKey+cfg.CybleAPIKey, "sekrit-riskiq-key") {
+	if strings.Contains(cfg.AnomaliAPIKey+cfg.DomainToolsAPIKey+cfg.VirusTotalAPIKey, "sekrit-riskiq-key") {
 		t.Error("a retired credential leaked into another provider's slot")
 	}
 }

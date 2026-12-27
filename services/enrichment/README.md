@@ -60,7 +60,6 @@ every provider here, an empty key makes that provider a no-op.
 
 | Provider                          | IOC types                | Auth                 | Env vars                                              |
 | --------------------------------- | ------------------------ | -------------------- | ----------------------------------------------------- |
-| Cyble Vision                      | IP, domain, URL, hash    | API key              | `CYBLE_API_KEY`, `CYBLE_BASE_URL`                     |
 | Recorded Future                   | IP, domain, URL, hash    | API key              | `RECORDED_FUTURE_API_KEY`                             |
 | Mandiant Threat Intelligence v4   | IP, domain, URL, hash    | OAuth client-creds   | `MANDIANT_API_KEY`, `MANDIANT_API_SECRET`             |
 | Crowdstrike Falcon Intelligence   | IP, domain, URL, hash    | OAuth client-creds   | `CROWDSTRIKE_INTEL_ID`, `CROWDSTRIKE_INTEL_SECRET`    |

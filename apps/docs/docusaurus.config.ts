@@ -246,7 +246,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} AiSOC and Prahari Contributors. AGPL-3.0 License. A modified fork of AiSOC, whose development is funded and supported by <a href="https://cyble.com">Cyble</a>.`,
+      copyright: `Copyright © ${new Date().getFullYear()} Prahari Contributors. AGPL-3.0 License.`,
     },
     prism: {
       theme: prismThemes.github,

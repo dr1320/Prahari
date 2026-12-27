@@ -2001,7 +2001,7 @@ function AboutPanel() {
     <div>
       <PanelHeader
         title="About Prahari"
-        description="AI Security Operations Center, licensed under the AGPL-3.0. Built on AiSOC; see Credits in the README."
+        description="AI Security Operations Center, licensed under the AGPL-3.0."
       />
       <div className="grid gap-4 px-6 py-5 sm:grid-cols-2">
         <InfoTile

@@ -236,10 +236,10 @@ func (c *MandiantClient) lookup(ctx context.Context, iocType IOCType, mType, val
 		}
 	}
 
-	if t, ok := parseCybleTime(ind.FirstSeen); ok {
+	if t, ok := parseProviderTime(ind.FirstSeen); ok {
 		result.FirstSeen = &t
 	}
-	if t, ok := parseCybleTime(ind.LastSeen); ok {
+	if t, ok := parseProviderTime(ind.LastSeen); ok {
 		result.LastSeen = &t
 	}
 

@@ -53,7 +53,7 @@ type EnrichmentSource struct {
 }
 
 // DarkWebContext captures dark-web / underground forum mentions
-// (Cyble, Flashpoint, Intel 471).
+// (Flashpoint, Intel 471).
 type DarkWebContext struct {
 	Mentions   int        `json:"mentions"`
 	Sources    []string   `json:"sources,omitempty"` // forum / market names
@@ -73,7 +73,7 @@ type VulnerabilityRef struct {
 	Description string  `json:"description,omitempty"`
 }
 
-// BrandRisk surfaces brand-protection signals (Cyble, DomainTools).
+// BrandRisk surfaces brand-protection signals (DomainTools).
 type BrandRisk struct {
 	Score       int      `json:"score"` // 0-100
 	LookalikeOf string   `json:"lookalike_of,omitempty"`

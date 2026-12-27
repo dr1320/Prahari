@@ -27,8 +27,6 @@ type Config struct {
 	VPNDetectionAPIKey string
 
 	// External Threat Intel APIs — commercial
-	CybleAPIKey            string
-	CybleBaseURL           string
 	RecordedFutureAPIKey   string
 	MandiantAPIKey         string
 	MandiantAPISecret      string
@@ -78,8 +76,6 @@ func Load() *Config {
 		IPInfoAPIKey:           getEnv("IPINFO_API_KEY", ""),
 		IP2LocationAPIKey:      getEnv("IP2LOCATION_IO_API_KEY", ""),
 		VPNDetectionAPIKey:     getEnv("VPNDETECTION_API_KEY", ""),
-		CybleAPIKey:            getEnv("CYBLE_API_KEY", ""),
-		CybleBaseURL:           getEnv("CYBLE_BASE_URL", ""),
 		RecordedFutureAPIKey:   getEnv("RECORDED_FUTURE_API_KEY", ""),
 		MandiantAPIKey:         getEnv("MANDIANT_API_KEY", ""),
 		MandiantAPISecret:      getEnv("MANDIANT_API_SECRET", ""),

@@ -67,7 +67,7 @@ PRINT_CSS = """
         color: #6b7280;
     }
     @bottom-left {
-        content: "A modified fork of AiSOC, which is funded and supported by Cyble";
+        content: "Prahari — Self-hosted AI Security Operations Center";
         font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
         font-size: 8pt;
         color: #6b7280;

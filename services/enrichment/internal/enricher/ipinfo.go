@@ -61,8 +61,8 @@ func (c *IPInfoClient) EnrichIP(ctx context.Context, ip string) (*EnrichmentResu
 	// *url.Error stringifies the full URL it failed on, so a query-string
 	// token would reach the logs through any wrapped transport error.
 	// IPInfo documents Bearer auth alongside ?token=; the header costs
-	// nothing and removes the leak path (same choice as the Cyble and
-	// Mandiant clients in this package).
+	// nothing and removes the leak path (same choice as the Mandiant client
+	// in this package).
 	endpoint := fmt.Sprintf("%s/%s/json", c.baseURL, url.PathEscape(ip))
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
 	if err != nil {

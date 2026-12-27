@@ -16,7 +16,7 @@ import (
 //
 //   - open-source: VirusTotal community, AbuseIPDB, GreyNoise community
 //   - free / freemium: Shodan, IPinfo, VPNDetection, URLscan (placeholders unless keys present)
-//   - commercial: Cyble Vision, Recorded Future, Mandiant, Anomali, IBM X-Force,
+//   - commercial: Recorded Future, Mandiant, Anomali, IBM X-Force,
 //     Flashpoint, Intel 471, DomainTools Iris, Crowdstrike Falcon
 //     Intelligence, DarkEye (HaveIBeenRansom + Breach House)
 //
@@ -36,7 +36,6 @@ type Enricher struct {
 	urlscanClient *URLScanClient
 
 	// Commercial clients
-	cybleClient       *CybleClient
 	rfClient          *RecordedFutureClient
 	mandiantClient    *MandiantClient
 	anomaliClient     *AnomaliClient
@@ -66,8 +65,6 @@ type Config struct {
 	URLScanAPIKey      string
 
 	// Commercial
-	CybleAPIKey            string
-	CybleBaseURL           string
 	RecordedFutureAPIKey   string
 	MandiantAPIKey         string
 	MandiantAPISecret      string
@@ -106,10 +103,6 @@ func New(cfg Config) *Enricher {
 		vpndClient:    NewVPNDetectionClient(cfg.VPNDetectionAPIKey),
 		urlscanClient: NewURLScanClient(cfg.URLScanAPIKey),
 
-		cybleClient: NewCybleClient(CybleConfig{
-			APIKey:  cfg.CybleAPIKey,
-			BaseURL: cfg.CybleBaseURL,
-		}),
 		rfClient:       NewRecordedFutureClient(cfg.RecordedFutureAPIKey),
 		mandiantClient: NewMandiantClient(cfg.MandiantAPIKey, cfg.MandiantAPISecret),
 		anomaliClient: NewAnomaliClient(AnomaliConfig{
@@ -235,7 +228,6 @@ func (e *Enricher) enrichIP(ctx context.Context, ip string) (*EnrichmentResult, 
 		{"ipinfo", func() (*EnrichmentResult, error) { return e.ipinfoClient.EnrichIP(ctx, ip) }},
 		{"ip2location", func() (*EnrichmentResult, error) { return e.ip2locClient.EnrichIP(ctx, ip) }},
 		{"vpndetection", func() (*EnrichmentResult, error) { return e.vpndClient.EnrichIP(ctx, ip) }},
-		{"cyble", func() (*EnrichmentResult, error) { return e.cybleClient.EnrichIP(ctx, ip) }},
 		{"recorded-future", func() (*EnrichmentResult, error) { return e.rfClient.EnrichIP(ctx, ip) }},
 		{"mandiant", func() (*EnrichmentResult, error) { return e.mandiantClient.EnrichIP(ctx, ip) }},
 		{"anomali", func() (*EnrichmentResult, error) { return e.anomaliClient.EnrichIP(ctx, ip) }},
@@ -252,7 +244,6 @@ func (e *Enricher) enrichDomain(ctx context.Context, domain string) (*Enrichment
 	tasks := []fanOutTask{
 		{"virustotal", func() (*EnrichmentResult, error) { return e.vtClient.EnrichDomain(ctx, domain) }},
 		{"urlscan", func() (*EnrichmentResult, error) { return e.urlscanClient.EnrichDomain(ctx, domain) }},
-		{"cyble", func() (*EnrichmentResult, error) { return e.cybleClient.EnrichDomain(ctx, domain) }},
 		{"recorded-future", func() (*EnrichmentResult, error) { return e.rfClient.EnrichDomain(ctx, domain) }},
 		{"mandiant", func() (*EnrichmentResult, error) { return e.mandiantClient.EnrichDomain(ctx, domain) }},
 		{"anomali", func() (*EnrichmentResult, error) { return e.anomaliClient.EnrichDomain(ctx, domain) }},
@@ -270,7 +261,6 @@ func (e *Enricher) enrichDomain(ctx context.Context, domain string) (*Enrichment
 func (e *Enricher) enrichHash(ctx context.Context, hash string) (*EnrichmentResult, error) {
 	tasks := []fanOutTask{
 		{"virustotal", func() (*EnrichmentResult, error) { return e.vtClient.EnrichHash(ctx, hash) }},
-		{"cyble", func() (*EnrichmentResult, error) { return e.cybleClient.EnrichHash(ctx, hash) }},
 		{"recorded-future", func() (*EnrichmentResult, error) { return e.rfClient.EnrichHash(ctx, hash) }},
 		{"mandiant", func() (*EnrichmentResult, error) { return e.mandiantClient.EnrichHash(ctx, hash) }},
 		{"flashpoint", func() (*EnrichmentResult, error) { return e.flashpointClient.EnrichHash(ctx, hash) }},
@@ -285,7 +275,6 @@ func (e *Enricher) enrichURL(ctx context.Context, rawURL string) (*EnrichmentRes
 	tasks := []fanOutTask{
 		{"virustotal", func() (*EnrichmentResult, error) { return e.vtClient.EnrichURL(ctx, rawURL) }},
 		{"urlscan", func() (*EnrichmentResult, error) { return e.urlscanClient.EnrichURL(ctx, rawURL) }},
-		{"cyble", func() (*EnrichmentResult, error) { return e.cybleClient.EnrichURL(ctx, rawURL) }},
 		{"recorded-future", func() (*EnrichmentResult, error) { return e.rfClient.EnrichURL(ctx, rawURL) }},
 		{"mandiant", func() (*EnrichmentResult, error) { return e.mandiantClient.EnrichURL(ctx, rawURL) }},
 		{"threatintel", func() (*EnrichmentResult, error) { return e.tiClient.EnrichURL(ctx, rawURL) }},

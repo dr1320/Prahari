@@ -14,7 +14,7 @@
 //   - DomainTools Iris                (api_username + api_key signed query)
 //   - Crowdstrike Falcon Intelligence (OAuth2 client-credentials)
 //
-// For Cyble, Recorded Future, and Mandiant — see their dedicated files which
+// For Recorded Future and Mandiant — see their dedicated files which
 // implement richer schemas (dark web, evidence rules, mscore + threat-rating).
 //
 // A RiskIQ PassiveTotal client used to live here. It was removed once the
@@ -222,10 +222,10 @@ func (c *AnomaliClient) lookup(ctx context.Context, iocType IOCType, kind, value
 			ASOrg:   top.Org,
 		}
 	}
-	if t, ok := parseCybleTime(top.CreatedTS); ok {
+	if t, ok := parseProviderTime(top.CreatedTS); ok {
 		result.FirstSeen = &t
 	}
-	if t, ok := parseCybleTime(top.ModifiedTS); ok {
+	if t, ok := parseProviderTime(top.ModifiedTS); ok {
 		result.LastSeen = &t
 	}
 	return result, nil
@@ -467,10 +467,10 @@ func (c *FlashpointClient) lookup(ctx context.Context, iocType IOCType, value st
 			Sources:  src.Sources,
 			Excerpt:  src.Excerpt,
 		}
-		if t, ok := parseCybleTime(src.FirstSeen); ok {
+		if t, ok := parseProviderTime(src.FirstSeen); ok {
 			dw.FirstSeen = &t
 		}
-		if t, ok := parseCybleTime(src.LastSeen); ok {
+		if t, ok := parseProviderTime(src.LastSeen); ok {
 			dw.LastSeen = &t
 		}
 		r.DarkWeb = dw
@@ -722,7 +722,7 @@ func (c *DomainToolsClient) EnrichDomain(ctx context.Context, domain string) (*E
 			r.BrandRisk.Score = comp.RiskScore
 		}
 	}
-	if t, ok := parseCybleTime(res.CreateDate.Value); ok {
+	if t, ok := parseProviderTime(res.CreateDate.Value); ok {
 		r.FirstSeen = &t
 	}
 	if res.Registrar.Value != "" {
@@ -914,4 +914,17 @@ func (c *CrowdstrikeIntelClient) lookup(ctx context.Context, iocType IOCType, ki
 		r.LastSeen = &t
 	}
 	return r, nil
+}
+
+// parseProviderTime accepts RFC3339, RFC3339Nano, and YYYY-MM-DD timestamps.
+func parseProviderTime(s string) (time.Time, bool) {
+	if s == "" {
+		return time.Time{}, false
+	}
+	for _, layout := range []string{time.RFC3339Nano, time.RFC3339, "2006-01-02"} {
+		if t, err := time.Parse(layout, s); err == nil {
+			return t, true
+		}
+	}
+	return time.Time{}, false
 }

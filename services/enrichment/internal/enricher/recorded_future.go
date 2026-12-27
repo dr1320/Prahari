@@ -225,10 +225,10 @@ func (c *RecordedFutureClient) lookup(ctx context.Context, iocType IOCType, kind
 		}
 	}
 
-	if t, ok := parseCybleTime(d.Timestamps.FirstSeen); ok {
+	if t, ok := parseProviderTime(d.Timestamps.FirstSeen); ok {
 		result.FirstSeen = &t
 	}
-	if t, ok := parseCybleTime(d.Timestamps.LastSeen); ok {
+	if t, ok := parseProviderTime(d.Timestamps.LastSeen); ok {
 		result.LastSeen = &t
 	}
 

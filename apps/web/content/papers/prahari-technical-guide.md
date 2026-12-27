@@ -1258,15 +1258,3 @@ Stated plainly, because a guide that only lists strengths is a brochure.
 | What is gated and by which job | `docs/audit/CLAIM_TO_GATE_MATRIX.md` |
 | To report a vulnerability | `SECURITY.md` |
 | To contribute | `CONTRIBUTING.md` |
-
----
-
-## Credits
-
-Prahari is a modified fork of AiSOC. AiSOC's development is **funded and
-supported by Cyble** (<https://cyble.com>), who released that work under an
-open-source licence. Cyble does not fund, maintain or endorse Prahari.
-
-That funding buys no special treatment in the product: there are no
-Cyble-only features, no gated modules, and no telemetry reporting back to
-anyone. The same code, under the same licence, for everybody.

@@ -55,8 +55,6 @@ func main() {
 		IP2LocationAPIKey:      cfg.IP2LocationAPIKey,
 		VPNDetectionAPIKey:     cfg.VPNDetectionAPIKey,
 		URLScanAPIKey:          cfg.URLScanAPIKey,
-		CybleAPIKey:            cfg.CybleAPIKey,
-		CybleBaseURL:           cfg.CybleBaseURL,
 		RecordedFutureAPIKey:   cfg.RecordedFutureAPIKey,
 		MandiantAPIKey:         cfg.MandiantAPIKey,
 		MandiantAPISecret:      cfg.MandiantAPISecret,
@@ -87,7 +85,6 @@ func main() {
 		Bool("ip2location", cfg.IP2LocationAPIKey != "").
 		Bool("vpndetection", cfg.VPNDetectionAPIKey != "").
 		Bool("urlscan", cfg.URLScanAPIKey != "").
-		Bool("cyble", cfg.CybleAPIKey != "").
 		Bool("recorded_future", cfg.RecordedFutureAPIKey != "").
 		Bool("mandiant", cfg.MandiantAPIKey != "" && cfg.MandiantAPISecret != "").
 		Bool("anomali", cfg.AnomaliAPIKey != "").

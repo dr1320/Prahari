@@ -808,11 +808,6 @@ services:
       URLSCAN_API_KEY: ${URLSCAN_API_KEY:-}
       IPINFO_API_KEY: ${IPINFO_API_KEY:-}
       VPNDETECTION_API_KEY: ${VPNDETECTION_API_KEY:-}
-      # Cyble Vision: config.go gates the provider on CYBLE_API_KEY and the
-      # enricher is built unconditionally, so without these the credential set
-      # in .env never reaches the container and boot logs cyble=false.
-      CYBLE_API_KEY: ${CYBLE_API_KEY:-}
-      CYBLE_BASE_URL: ${CYBLE_BASE_URL:-}
       DARKEYE_HIBR_API_KEY: ${DARKEYE_HIBR_API_KEY:-}
       DARKEYE_BREACHHOUSE_API_KEY: ${DARKEYE_BREACHHOUSE_API_KEY:-}
       THREATINTEL_SERVICE_URL: ${THREATINTEL_SERVICE_URL:-http://threatintel:8005}
