@@ -1,2 +1,2 @@
 // Kept in sync with package.json "version" by the release workflow.
-export const VERSION = "25.5.0";
+export const VERSION = "25.5.1";

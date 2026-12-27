@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [25.5.1] - 2026-12-27
+
 ### Added
 
 - **Update on Windows with one command.** `update.cmd` checks Docker and the free disk

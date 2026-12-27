@@ -60,4 +60,4 @@ __all__ = [
     "technique_support",
 ]
 
-__version__ = "25.5.0"
+__version__ = "25.5.1"
