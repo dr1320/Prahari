@@ -80,7 +80,7 @@ export function AppShell({ children, demoMode }: AppShellProps) {
         <div className="transition-[margin] duration-200 md:ml-[var(--sidebar-width)]">
           <TopBar demoOffset={demo} />
           <main className={`${topPadClass} console-aurora min-h-screen`}>
-            <div className="p-4 sm:p-6">{children}</div>
+            <div className="p-4 pb-24 sm:p-6 sm:pb-24">{children}</div>
           </main>
         </div>
         {/*
