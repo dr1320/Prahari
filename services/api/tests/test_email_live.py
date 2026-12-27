@@ -16,11 +16,12 @@ from typing import Any
 import httpx
 import pytest
 import pytest_asyncio
+from accounts_world import ADMIN_SIGNIN, World
 from app.services import smtp_delivery
 from app.workers import email_notifier, report_scheduler
 from mail_server import PASSWORD, REFUSED, TOKEN, USER, MailServer, certificate
-from test_user_accounts_live import ADMIN_SIGNIN, World, world_fixture  # noqa: F401 - pytest finds it here
 
+pytest_plugins = ("accounts_world",)
 pytestmark = pytest.mark.asyncio
 
 
@@ -119,7 +120,8 @@ async def test_a_password_over_either_kind_of_encryption(mail: Mail, start, secu
     assert recipients == ["me@example.com"]
     assert message["From"] == f"Example SOC <{USER}>" and message["Reply-To"] == "soc@example.com"
     assert message["Date"] and message["Message-ID"].endswith("@example.com>") and message["Auto-Submitted"] == "auto-generated"
-    assert "https://prahari.example.com" in message.get_body(("plain",)).get_content().splitlines()
+    lines = message.get_body(("plain",)).get_content().splitlines()
+    assert [line for line in lines if line.startswith("https:")] == ["https://prahari.example.com"]
     assert set(server.greetings) == {"example.com"}, "a container's own name is refused by strict servers"
     assert (await mail.settings())["last_sent_at"]
     stored = await mail.world.sql("SELECT secret_encrypted FROM prahari_email_settings WHERE tenant_id = :t", t=mail.world.tenant)
