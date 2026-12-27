@@ -2,7 +2,9 @@
 
 This file mirrors what used to live in the "What's new" section of [`README.md`](README.md). The complete, machine-readable inventory (with file paths, env-var diffs, and per-release test counts) lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-> **TL;DR for first-time visitors:** Prahari is on `v25.4.0`, released 2026-12-26. **Approved response actions now happen.** Attacking computers watched by Kavach EDR showed that an approved isolation was recorded as completed while the computer stayed on the network, and that alerts a source published late were lost. Both are fixed, for every connected product. **Update if you use Prahari to respond, and check any computer you isolated from it before.** There are also compliance checklists for insurers and telecom companies. See [`CHANGELOG.md`](CHANGELOG.md).
+> **TL;DR for first-time visitors:** Prahari is on `v25.5.0`, released 2026-12-27. **Add people, and get email.** An administrator adds people in the console without single sign-on, so a small team has the two people a response action needs. Alerts, waiting approvals and scheduled reports go out through your own mail server, whichever it is. See [`CHANGELOG.md`](CHANGELOG.md).
+>
+> **Previously:** Prahari was on `v25.4.0`, released 2026-12-26. **Approved response actions now happen.** Attacking computers watched by Kavach EDR showed that an approved isolation was recorded as completed while the computer stayed on the network, and that alerts a source published late were lost. Both are fixed, for every connected product. **Update if you use Prahari to respond, and check any computer you isolated from it before.** There are also compliance checklists for insurers and telecom companies. See [`CHANGELOG.md`](CHANGELOG.md).
 >
 > **Previously:** Prahari was on `v25.3.0`, released 2026-12-26. **It prepares you for an Indian audit.** The Compliance page lists 51 duties from CERT-In, RBI, SEBI and the DPDP Rules, collects the proof Prahari holds and says which are yours to show. The assistant is now called Prahari AI. 32 dependency warnings are fixed. **Prahari moved to `github.com/dr1320/Prahari`:** the old image address refuses downloads, so run `git pull` in an existing install before updating it. See [`CHANGELOG.md`](CHANGELOG.md).
 >
@@ -98,10 +100,13 @@ This file mirrors what used to live in the "What's new" section of [`README.md`]
 
 ## What's new
 
-`VERSION` is `25.4.0`. The **v25.4.0** release (2026-12-26) makes approved response actions
-run on the connected product, stops losing alerts that arrive late, and adds checklists
-for insurers and telecom companies. Its notes are at the top of this page and, in full,
-in [`CHANGELOG.md`](CHANGELOG.md).
+`VERSION` is `25.5.0`. The **v25.5.0** release (2026-12-27) adds people and passwords in the
+console, and email through any mail server. Its notes are at the top of this page and,
+in full, in [`CHANGELOG.md`](CHANGELOG.md).
+
+`VERSION` was `25.4.0`. The **v25.4.0** release (2026-12-26) made approved response
+actions run on the connected product and stopped losing alerts that arrive late. Its
+notes are in [`CHANGELOG.md`](CHANGELOG.md).
 
 `VERSION` was `25.3.0`. The **v25.3.0** release (2026-12-26) added compliance checklists
 for India, renamed the assistant to Prahari AI and moved every address to the
