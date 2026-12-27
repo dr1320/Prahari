@@ -46,8 +46,8 @@ function Probe() {
       <p data-testid="locale">{locale}</p>
       <p data-testid="dir">{dir}</p>
       <p data-testid="nav-alerts">{t('nav.alerts')}</p>
-      <button type="button" onClick={() => setLocale('ar')}>
-        to arabic
+      <button type="button" onClick={() => setLocale('hi')}>
+        to hindi
       </button>
     </div>
   );
@@ -85,16 +85,12 @@ describe('LocaleProvider', () => {
       </LocaleProvider>,
     );
 
-    await user.click(screen.getByRole('button', { name: 'to arabic' }));
+    await user.click(screen.getByRole('button', { name: 'to hindi' }));
 
-    // The strings.
-    expect(screen.getByTestId('locale').textContent).toBe('ar');
-    expect(screen.getByTestId('nav-alerts').textContent).toBe('التنبيهات');
-    // And the layout. Without this the catalogue renders Arabic glyphs in a
-    // left-to-right page, which is the one outcome that looks translated
-    // and reads wrong.
-    expect(document.documentElement.getAttribute('dir')).toBe('rtl');
-    expect(document.documentElement.getAttribute('lang')).toBe('ar');
+    expect(screen.getByTestId('locale').textContent).toBe('hi');
+    expect(screen.getByTestId('nav-alerts').textContent).toBe('अलर्ट');
+    expect(document.documentElement.getAttribute('dir')).toBe('ltr');
+    expect(document.documentElement.getAttribute('lang')).toBe('hi');
   });
 
   it('persists the choice to this device and to the profile', async () => {
@@ -105,14 +101,14 @@ describe('LocaleProvider', () => {
       </LocaleProvider>,
     );
 
-    await user.click(screen.getByRole('button', { name: 'to arabic' }));
+    await user.click(screen.getByRole('button', { name: 'to hindi' }));
 
-    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('ar');
-    expect(updateUserPreferences).toHaveBeenCalledWith({ locale: 'ar' });
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('hi');
+    expect(updateUserPreferences).toHaveBeenCalledWith({ locale: 'hi' });
   });
 
   it('reads the stored choice back on mount', () => {
-    window.localStorage.setItem(LOCALE_STORAGE_KEY, 'ar');
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, 'hi');
 
     render(
       <LocaleProvider>
@@ -120,8 +116,8 @@ describe('LocaleProvider', () => {
       </LocaleProvider>,
     );
 
-    expect(screen.getByTestId('locale').textContent).toBe('ar');
-    expect(document.documentElement.getAttribute('dir')).toBe('rtl');
+    expect(screen.getByTestId('locale').textContent).toBe('hi');
+    expect(document.documentElement.getAttribute('dir')).toBe('ltr');
   });
 
   it('ignores a stored value that is not a locale', () => {
@@ -137,7 +133,7 @@ describe('LocaleProvider', () => {
   });
 
   it('prefers the profile over this device, so the choice roams', () => {
-    currentUser.mockReturnValue({ preferences: { locale: 'ar' } });
+    currentUser.mockReturnValue({ preferences: { locale: 'hi' } });
 
     render(
       <LocaleProvider>
@@ -145,8 +141,8 @@ describe('LocaleProvider', () => {
       </LocaleProvider>,
     );
 
-    expect(screen.getByTestId('locale').textContent).toBe('ar');
-    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('ar');
+    expect(screen.getByTestId('locale').textContent).toBe('hi');
+    expect(window.localStorage.getItem(LOCALE_STORAGE_KEY)).toBe('hi');
   });
 
   it('survives a profile that names a language the console does not ship', () => {
@@ -162,8 +158,6 @@ describe('LocaleProvider', () => {
   });
 
   it('renders English outside a provider instead of throwing', () => {
-    // `useTheme()` throws here because a themeless tree has no sensible
-    // default. An untranslated one does — it is what the console was.
     render(<Probe />);
 
     expect(screen.getByTestId('locale').textContent).toBe('en');
@@ -179,9 +173,9 @@ describe('LocaleProvider', () => {
       </LocaleProvider>,
     );
 
-    await user.click(screen.getByRole('button', { name: 'to arabic' }));
+    await user.click(screen.getByRole('button', { name: 'to hindi' }));
 
-    expect(screen.getByTestId('locale').textContent).toBe('ar');
-    expect(document.documentElement.getAttribute('dir')).toBe('rtl');
+    expect(screen.getByTestId('locale').textContent).toBe('hi');
+    expect(document.documentElement.getAttribute('dir')).toBe('ltr');
   });
 });

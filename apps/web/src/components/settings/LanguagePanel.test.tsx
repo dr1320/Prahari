@@ -38,7 +38,7 @@ vi.mock('@/lib/api', () => ({
 import { LanguagePanel } from './LanguagePanel';
 import { LocaleProvider } from '@/components/i18n/LocaleProvider';
 import { en } from '@/lib/i18n/messages/en';
-import { ar } from '@/lib/i18n/messages/ar';
+import { hi } from '@/lib/i18n/messages/hi';
 
 function renderPanel() {
   return render(
@@ -70,20 +70,18 @@ describe('LanguagePanel', () => {
     renderPanel();
 
     expect(screen.getByRole('button', { name: /English/ })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /العربية/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /हिन्दी/ })).toBeTruthy();
   });
 
-  it('switches the console and the document direction', async () => {
+  it('switches the console to Hindi', async () => {
     const user = userEvent.setup();
     renderPanel();
 
-    await user.click(screen.getByRole('button', { name: /العربية/ }));
+    await user.click(screen.getByRole('button', { name: /हिन्दी/ }));
 
-    expect(document.documentElement.getAttribute('dir')).toBe('rtl');
-    // The panel's own copy is translated, so the scope note is readable by
-    // the person who just chose Arabic — which is the only person who needs
-    // to be told that the rest of the console is not.
-    expect(screen.getByText('ما الذي تشمله الترجمة')).toBeTruthy();
+    expect(document.documentElement.getAttribute('dir')).toBe('ltr');
+    expect(document.documentElement.getAttribute('lang')).toBe('hi');
+    expect(screen.getByText('यह क्या अनुवाद करता है')).toBeTruthy();
     expect(screen.queryByText(en.language.scopeTitle)).toBeNull();
   });
 
@@ -93,17 +91,15 @@ describe('LanguagePanel', () => {
 
     expect(screen.getByRole('button', { name: /English/ }).getAttribute('aria-pressed')).toBe('true');
 
-    await user.click(screen.getByRole('button', { name: /العربية/ }));
+    await user.click(screen.getByRole('button', { name: /हिन्दी/ }));
 
-    expect(screen.getByRole('button', { name: /العربية/ }).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('button', { name: /हिन्दी/ }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: /English/ }).getAttribute('aria-pressed')).toBe('false');
   });
 
   it('states the scope rather than leaving the reader to discover it', () => {
     renderPanel();
 
-    // The sentence that stops "46 of 52" being read as a share of the
-    // product. Without it the counts are actively misleading.
     expect(screen.getByText(en.language.scopeNote)).toBeTruthy();
     expect(screen.getByText(en.language.contribute)).toBeTruthy();
   });
@@ -111,37 +107,28 @@ describe('LanguagePanel', () => {
   it('reports a covered surface as translated', async () => {
     const user = userEvent.setup();
     renderPanel();
-    await user.click(screen.getByRole('button', { name: /العربية/ }));
+    await user.click(screen.getByRole('button', { name: /हिन्दी/ }));
 
-    // `alerts.*` is fully translated in the pilot locale.
-    expect(within(scopeRow('التنبيهات')).getByText('مُترجَم')).toBeTruthy();
+    expect(within(scopeRow('अलर्ट')).getByText('अनुवादित')).toBeTruthy();
   });
 
   it('reports a surface the locale leaves untranslated as falling back', async () => {
     const user = userEvent.setup();
     renderPanel();
-    await user.click(screen.getByRole('button', { name: /العربية/ }));
+    await user.click(screen.getByRole('button', { name: /हिन्दी/ }));
 
-    // `settings.*` is deliberately untranslated in the pilot locale so the
-    // fallback is exercised on a real screen. The switcher says so instead
-    // of letting the operator wonder why this page stayed English.
-    expect(within(scopeRow('الإعدادات')).getByText('يعود إلى الإنجليزية')).toBeTruthy();
+    expect(within(scopeRow('सेटिंग्स')).getByText('अंग्रेजी में दिखता है')).toBeTruthy();
   });
 
   it('reports a surface with no keys as not translated, never as complete', () => {
     renderPanel();
 
-    // Explore has no catalogue surface at all. The tempting bug is to
-    // compute 0/0 and render 100%.
     const row = scopeRow('Explore');
     expect(within(row).getByText(en.language.absent)).toBeTruthy();
     expect(within(row).queryByText(/of \d+ strings/)).toBeNull();
   });
 
   it('counts the strings the catalogues actually carry', () => {
-    // Counted here from the catalogue modules rather than by asking the
-    // same function the component asks. A meter compared against a second
-    // call to the thing being measured agrees with itself whatever it does.
     const flatten = (node: unknown, prefix = ''): string[] =>
       typeof node === 'object' && node !== null
         ? Object.entries(node).flatMap(([k, v]) =>
@@ -150,12 +137,12 @@ describe('LanguagePanel', () => {
         : [];
 
     const total = flatten(en).length;
-    const translated = flatten(ar).length;
-    expect(total).toBeGreaterThan(translated); // the pilot locale is a deep partial
+    const translated = flatten(hi).length;
+    expect(total).toBeGreaterThan(translated);
 
     renderPanel();
 
-    const arabic = screen.getByRole('button', { name: /العربية/ });
-    expect(within(arabic).getByText(`${translated} of ${total} strings`)).toBeTruthy();
+    const hindi = screen.getByRole('button', { name: /हिन्दी/ });
+    expect(within(hindi).getByText(`${translated} of ${total} strings`)).toBeTruthy();
   });
 });

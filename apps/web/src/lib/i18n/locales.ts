@@ -14,7 +14,7 @@
  * mapping is not derivable: Kurdish is written both ways depending on script.
  */
 
-export type LocaleCode = 'en' | 'ar';
+export type LocaleCode = 'en' | 'hi';
 
 export interface LocaleMeta {
   code: LocaleCode;
@@ -25,16 +25,7 @@ export interface LocaleMeta {
 
 export const LOCALES: Record<LocaleCode, LocaleMeta> = {
   en: { code: 'en', label: 'English', dir: 'ltr' },
-  /**
-   * The pilot locale is deliberately **right-to-left**.
-   *
-   * A pilot in another left-to-right language proves the lookup works and
-   * nothing about the layout. RTL is where a console breaks: hardcoded
-   * `margin-left`, chevrons that point the wrong way, truncation from the
-   * wrong end. Choosing it as the pilot means those are found now rather
-   * than by the first customer who needs them.
-   */
-  ar: { code: 'ar', label: 'العربية', dir: 'rtl' },
+  hi: { code: 'hi', label: 'हिन्दी', dir: 'ltr' },
 };
 
 export const BASE_LOCALE: LocaleCode = 'en';

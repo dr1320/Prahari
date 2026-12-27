@@ -62,9 +62,9 @@ import { CasesView } from '@/components/cases/CasesView';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { LocaleProvider } from './LocaleProvider';
 
-/** Mount with Arabic already chosen, as a returning operator would have it. */
-function renderInArabic(ui: React.ReactElement) {
-  window.localStorage.setItem(LOCALE_STORAGE_KEY, 'ar');
+/** Mount with Hindi already chosen, as a returning operator would have it. */
+function renderInHindi(ui: React.ReactElement) {
+  window.localStorage.setItem(LOCALE_STORAGE_KEY, 'hi');
   return render(<LocaleProvider>{ui}</LocaleProvider>);
 }
 
@@ -82,42 +82,37 @@ afterEach(() => {
 
 describe('the Cases surface renders through the catalogue', () => {
   it('reads its heading from the catalogue, not from a literal', () => {
-    renderInArabic(<CasesView />);
+    renderInHindi(<CasesView />);
 
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('الحالات');
-    // The literal that used to be there. If someone puts it back, this
-    // fails — which is the whole point of asserting the absence too.
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('केस');
     expect(screen.queryByText('Cases')).toBeNull();
   });
 
-  it('puts the page into right-to-left, not just into Arabic glyphs', () => {
-    renderInArabic(<CasesView />);
+  it('keeps the page left-to-right for Hindi', () => {
+    renderInHindi(<CasesView />);
 
-    expect(document.documentElement.getAttribute('dir')).toBe('rtl');
+    expect(document.documentElement.getAttribute('dir')).toBe('ltr');
+    expect(document.documentElement.getAttribute('lang')).toBe('hi');
   });
 
   it('reads the unreadable-queue title from the catalogue', () => {
     swrErrors.set(JSON.stringify(['cases', 'overview']), new Error('boom'));
-    renderInArabic(<CasesView />);
+    renderInHindi(<CasesView />);
 
-    // "we could not read the list" and "the list is empty" are different
-    // facts about a SOC, and the translated copy has to keep them apart.
-    expect(screen.getByText('تعذّر تحميل الحالات')).toBeTruthy();
+    expect(screen.getByText('केस लोड नहीं हो सके')).toBeTruthy();
     expect(screen.queryByText('Could not load cases')).toBeNull();
   });
 });
 
 describe('the shared error primitive renders through the catalogue', () => {
   it('translates the retry control everywhere the console reports a failure', () => {
-    renderInArabic(<ErrorState onRetry={() => {}} />);
+    renderInHindi(<ErrorState onRetry={() => {}} />);
 
-    expect(screen.getByRole('button').textContent).toBe('إعادة المحاولة');
+    expect(screen.getByRole('button').textContent).toBe('पुनः प्रयास करें');
     expect(screen.queryByText('Retry')).toBeNull();
   });
 
   it('still renders English with no provider in the tree', () => {
-    // Many tests mount this component bare. `useLocale()` falls back
-    // rather than throwing, so they keep working.
     render(<ErrorState onRetry={() => {}} />);
 
     expect(screen.getByRole('button').textContent).toBe('Retry');

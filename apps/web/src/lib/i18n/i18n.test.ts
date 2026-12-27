@@ -36,21 +36,21 @@ import {
 
 describe('translate', () => {
   it('returns the locale string when the locale has it', () => {
-    expect(translate('ar', 'nav.alerts')).toBe('التنبيهات');
+    expect(translate('hi', 'nav.alerts')).toBe('अलर्ट');
     expect(translate('en', 'nav.alerts')).toBe('Alerts');
   });
 
   it('falls back to the base locale for an untranslated key', () => {
-    // `settings.*` is deliberately untranslated in the pilot locale, so this
+    // `settings.*` is deliberately untranslated in the Hindi catalogue, so this
     // is a real locale falling back on a real surface rather than a fixture.
-    expect(hasTranslation('ar', 'settings.branding')).toBe(false);
-    expect(translate('ar', 'settings.branding')).toBe('Branding');
+    expect(hasTranslation('hi', 'settings.branding')).toBe(false);
+    expect(translate('hi', 'settings.branding')).toBe('Branding');
   });
 
   it('renders the key itself when neither catalogue has it', () => {
     // A blank reads as a layout bug; the key names exactly what is missing.
     expect(translate('en', 'alerts.thisKeyDoesNotExist')).toBe('alerts.thisKeyDoesNotExist');
-    expect(translate('ar', 'nope.nope')).toBe('nope.nope');
+    expect(translate('hi', 'nope.nope')).toBe('nope.nope');
   });
 
   it('never returns an empty string for a missing key', () => {
@@ -77,63 +77,51 @@ describe('translate', () => {
   it('inserts values as text, so a translation cannot become markup', () => {
     const out = translate('en', 'alerts.count', { count: '<script>x</script>' as unknown as string });
     expect(out).toContain('<script>');
-    // It is a string, not parsed markup — React escapes it at render time;
-    // what matters here is that interpolation does no parsing of its own.
     expect(typeof out).toBe('string');
   });
 });
 
 describe('locales', () => {
-  it('ships a right-to-left pilot locale', () => {
-    // A pilot in another LTR language proves the lookup and nothing about
-    // the layout.
-    expect(direction('ar')).toBe('rtl');
+  it('ships English and Hindi as left-to-right locales', () => {
+    expect(Object.keys(LOCALES).sort()).toEqual(['en', 'hi']);
+    expect(direction('hi')).toBe('ltr');
     expect(direction('en')).toBe('ltr');
-    expect(Object.values(LOCALES).some((l) => l.dir === 'rtl')).toBe(true);
   });
 
   it('labels each locale in its own language', () => {
-    expect(LOCALES.ar.label).toBe('العربية');
+    expect(LOCALES.en.label).toBe('English');
+    expect(LOCALES.hi.label).toBe('हिन्दी');
   });
 
   it('negotiates on the primary subtag', () => {
-    expect(negotiateLocale(['ar-EG', 'en'])).toBe('ar');
+    expect(negotiateLocale(['hi-IN', 'en'])).toBe('hi');
     expect(negotiateLocale(['en-GB'])).toBe('en');
   });
 
   it('falls back to the base locale, not to an arbitrary supported one', () => {
-    // "We do not have your language" should render the language the product
-    // was written in.
     expect(negotiateLocale(['fr', 'de'])).toBe(BASE_LOCALE);
+    expect(negotiateLocale(['ar-EG'])).toBe(BASE_LOCALE);
     expect(negotiateLocale([])).toBe(BASE_LOCALE);
   });
 
   it('rejects an unknown locale code', () => {
     expect(isLocaleCode('fr')).toBe(false);
+    expect(isLocaleCode('ar')).toBe(false);
     expect(isLocaleCode('en')).toBe(true);
+    expect(isLocaleCode('hi')).toBe(true);
   });
 });
 
 describe('formatting', () => {
   it('formats numbers through Intl rather than by template', () => {
-    // The assertion is deliberately about grouping rather than about digit
-    // glyphs. Whether `ar` renders Arabic-Indic digits depends on the ICU
-    // data the runtime was built with, so asserting the glyphs would pass or
-    // fail on the build rather than on this code — a test that is
-    // environment-dependent is worse evidence than one that is narrower.
-    // What is stable, and what actually matters, is that the output is not
-    // `String(n)`.
     expect(formatNumber('en', 1234567)).toBe('1,234,567');
     expect(formatNumber('en', 1234567)).not.toBe(String(1234567));
-    for (const locale of ['en', 'ar'] as const) {
+    for (const locale of ['en', 'hi'] as const) {
       expect(formatNumber(locale, 1234567)).not.toBe(String(1234567));
     }
   });
 
   it('takes a fraction for a percentage, not an already-multiplied number', () => {
-    // The recorded 2100% defect came from two surfaces disagreeing about
-    // whether a confidence was 0-1 or 0-100. A formatter accepting either
-    // cannot tell them apart, so this one accepts only the fraction.
     expect(formatPercent('en', 0.421, 1)).toBe('42.1%');
   });
 
@@ -149,16 +137,9 @@ describe('formatting', () => {
 });
 
 describe('coverage', () => {
-  // These numbers are what the language switcher renders. They exist so the
-  // switcher can state its own scope by measuring the catalogue rather than
-  // by a sentence somebody wrote once, which goes stale the first time a
-  // surface is added — in the direction nobody checks.
-
   it('counts a locale against the base catalogue', () => {
-    const { total, translated } = localeCoverage('ar');
+    const { total, translated } = localeCoverage('hi');
     expect(total).toBeGreaterThan(0);
-    // The pilot locale is a deep partial on purpose: `settings.*` is left
-    // untranslated so the fallback runs on a real screen.
     expect(translated).toBeLessThan(total);
   });
 
@@ -168,30 +149,23 @@ describe('coverage', () => {
   });
 
   it('counts one surface at a time, so the switcher can name the gap', () => {
-    const alerts = surfaceCoverage('ar', 'alerts');
+    const alerts = surfaceCoverage('hi', 'alerts');
     expect(alerts.total).toBeGreaterThan(0);
     expect(alerts.translated).toBe(alerts.total);
 
-    const settings = surfaceCoverage('ar', 'settings');
+    const settings = surfaceCoverage('hi', 'settings');
     expect(settings.total).toBeGreaterThan(0);
     expect(settings.translated).toBe(0);
   });
 
   it('reports a surface the catalogue has never heard of as empty, not as complete', () => {
-    // Zero of zero is not full coverage. Rendering 100% here would be the
-    // confident-zero defect with a percent sign on it — the console has an
-    // Explore page and the catalogue has no keys for it.
-    const { total, translated } = surfaceCoverage('ar', 'explore');
+    const { total, translated } = surfaceCoverage('hi', 'explore');
     expect(total).toBe(0);
     expect(translated).toBe(0);
   });
 });
 
 describe('the pre-paint bootstrap script', () => {
-  // The script is injected into a `<script>` that runs before any module
-  // loads, so it cannot import `LOCALES` and duplicates it instead. The
-  // drift this repository keeps finding is the copy nobody checked.
-
   it('knows every locale the console ships, and its direction', () => {
     for (const meta of Object.values(LOCALES)) {
       expect(localeBootstrapScript).toContain(`${meta.code}: '${meta.dir}'`);
@@ -199,14 +173,11 @@ describe('the pre-paint bootstrap script', () => {
   });
 
   it('writes both the language and the direction before paint', () => {
-    // Setting `lang` alone is the failure this guards: Arabic glyphs in a
-    // left-to-right page, reflowed once React hydrates.
     expect(localeBootstrapScript).toContain("setAttribute('lang'");
     expect(localeBootstrapScript).toContain("setAttribute('dir'");
   });
 
   it('falls back to the base locale rather than throwing', () => {
-    // localStorage throws in iOS private browsing.
     expect(localeBootstrapScript).toContain('catch');
     expect(localeBootstrapScript).toContain(BASE_LOCALE);
   });
