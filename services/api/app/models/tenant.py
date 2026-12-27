@@ -65,6 +65,9 @@ class User(Base):
     # survive a later re-activation, when tokens minted before it are still
     # inside their expiry window.
     sessions_revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Set while `hashed_password` is one an administrator handed out (migration
+    # 195). Such a password opens no session; it can only be replaced, until then.
+    temporary_password_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     preferences: Mapped[dict] = mapped_column(JSONB, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
     updated_at: Mapped[datetime] = mapped_column(

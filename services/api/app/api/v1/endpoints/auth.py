@@ -19,11 +19,14 @@ from app.core.security import (
     create_access_token,
     create_refresh_token,
     decode_token,
+    get_password_hash,
     token_is_revoked,
     verify_password,
 )
+from app.db.rls import set_rls_context
 from app.models.tenant import User
-from app.services import mssp_session
+from app.services import local_passwords, mssp_session
+from app.services.audit import emit_audit
 from app.services.login_throttle import client_ip, get_login_throttle
 
 logger = logging.getLogger(__name__)
@@ -67,6 +70,20 @@ class UserMeResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class ReplaceTemporaryPassword(BaseModel):
+    password_token: str
+    new_password: str = Field(min_length=1, max_length=1024)
+
+
+class ChangePassword(BaseModel):
+    current_password: str = Field(min_length=1, max_length=1024)
+    new_password: str = Field(min_length=1, max_length=1024)
+
+
+#: The purpose a `password_token` carries.
+_REPLACE_PASSWORD = "replace_password"  # noqa: S105 - a token's purpose, not a secret
+
+
 class PreferencesPatch(BaseModel):
     """Partial update payload for user preferences (merged server-side)."""
 
@@ -91,7 +108,9 @@ class PreferencesPatch(BaseModel):
                 "The password was accepted and a second factor is outstanding. The body carries "
                 "`mfa_token` plus either `mfa_required` (complete it at `POST /auth/mfa/verify`) or "
                 "`mfa_enrollment_required` (the tenant requires a factor this account has not enrolled; "
-                "enrol at `POST /auth/mfa/enroll/begin`). No session is issued."
+                "enrol at `POST /auth/mfa/enroll/begin`). A temporary password handed out by an administrator is "
+                "answered with `password_change_required` and `password_token`; choose a password at "
+                "`POST /auth/password/replace`. No session is issued."
             ),
             "content": {"application/json": {"example": {"mfa_required": True, "mfa_token": "eyJ…", "methods": ["totp", "recovery_code"]}}},
         }
@@ -111,6 +130,11 @@ async def login(request: LoginRequest, http_request: Request, db: DBSession) -> 
 
     result = await db.execute(select(User).where(User.email == request.email, User.is_active.is_(True)))
     user = result.scalar_one_or_none()
+    if user is None and request.email != request.email.lower():
+        # Accounts made in the console are stored in lower case, and people
+        # type their own address with a capital letter.
+        result = await db.execute(select(User).where(User.email == request.email.lower(), User.is_active.is_(True)))
+        user = result.scalar_one_or_none()
 
     if user is None or not verify_password(request.password, user.hashed_password):
         locked = await throttle.record_failure(email=request.email, source_ip=source)
@@ -143,6 +167,27 @@ async def login(request: LoginRequest, http_request: Request, db: DBSession) -> 
 
     await throttle.record_success(email=request.email, source_ip=source)
 
+    if user.temporary_password_expires_at is not None:
+        if user.temporary_password_expires_at <= datetime.now(UTC):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="This temporary password has expired. Ask an administrator for a new one.",
+            )
+        from app.api.v1.endpoints.mfa import mint_challenge
+
+        return JSONResponse(
+            status_code=status.HTTP_202_ACCEPTED,
+            content={
+                "password_change_required": True,
+                "password_token": mint_challenge(
+                    user_id=user.id,
+                    tenant_id=user.tenant_id,
+                    purpose=_REPLACE_PASSWORD,
+                    binding=user.temporary_password_expires_at.isoformat(),
+                ),
+            },
+        )
+
     # Fix pass 4.2. The password is one factor, and for an enrolled user or
     # an enforcing tenant it is no longer the whole answer. Answered as 202
     # rather than by widening the 200 body: `access_token` and
@@ -167,6 +212,113 @@ async def login(request: LoginRequest, http_request: Request, db: DBSession) -> 
     return TokenResponse(
         access_token=access_token,
         refresh_token=refresh_token,
+    )
+
+
+@router.post(
+    "/password/replace",
+    response_model=TokenResponse,
+    responses={202: {"description": "The password was changed and a second factor is outstanding, as for `POST /auth/login`."}},
+)
+async def replace_temporary_password(body: ReplaceTemporaryPassword, request: Request, db: DBSession) -> TokenResponse | JSONResponse:
+    """Exchange a temporary password for one the person chooses, and sign in."""
+    from app.api.v1.endpoints.mfa import read_challenge
+
+    payload = read_challenge(body.password_token, expect_purpose=_REPLACE_PASSWORD)
+    result = await db.execute(
+        select(User).where(
+            User.id == uuid.UUID(str(payload["sub"])), User.tenant_id == uuid.UUID(str(payload["tenant_id"])), User.is_active.is_(True)
+        )
+    )
+    user = result.scalar_one_or_none()
+    # Bound to the password it was issued for, so it is spent once and a later
+    # reset by an administrator ends it.
+    expires = user.temporary_password_expires_at if user else None
+    if user is None or expires is None or expires <= datetime.now(UTC) or payload.get("binding") != expires.isoformat():
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="This sign-in attempt has expired. Sign in again.")
+
+    problem = local_passwords.problem_with(body.new_password, email=user.email, current_hash=user.hashed_password)
+    if problem:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=problem)
+
+    await set_rls_context(db, user.tenant_id)
+    claimed = await db.execute(
+        update(User)
+        .where(User.id == user.id, User.tenant_id == user.tenant_id, User.temporary_password_expires_at == expires)
+        .values(
+            hashed_password=get_password_hash(body.new_password),
+            temporary_password_expires_at=None,
+            is_verified=True,
+            updated_at=datetime.now(UTC),
+        )
+    )
+    if getattr(claimed, "rowcount", 0) != 1:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="This sign-in attempt has expired. Sign in again.")
+    await _audit_own_signin(db, user, request, "auth.temporary_signin_replaced")
+
+    challenge = await mfa_challenge_for(db, user_id=user.id, tenant_id=user.tenant_id, role=user.role)
+    if challenge is None:
+        await db.execute(update(User).where(User.id == user.id, User.tenant_id == user.tenant_id).values(last_login=datetime.now(UTC)))
+    await db.commit()
+    if challenge is not None:
+        return JSONResponse(status_code=status.HTTP_202_ACCEPTED, content=challenge)
+    token_data = {"sub": str(user.id), "tenant_id": str(user.tenant_id), "role": user.role, "email": user.email}
+    return TokenResponse(access_token=create_access_token(token_data), refresh_token=create_refresh_token(token_data))
+
+
+@router.post("/password", status_code=status.HTTP_204_NO_CONTENT, response_model=None)
+async def change_password(body: ChangePassword, request: Request, current_user: AuthUser, db: DBSession) -> None:
+    """Change your own password. Every session of the account ends, this one included."""
+    await require_interactive_session(current_user)
+    throttle = get_login_throttle()
+    source = client_ip(request)
+    decision = await throttle.check(email=current_user.email, source_ip=source)
+    if not decision.allowed:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=decision.detail,
+            headers={"Retry-After": str(decision.retry_after_seconds)},
+        )
+    own = select(User).where(User.id == current_user.user_id, User.tenant_id == current_user.tenant_id)
+    user = (await db.execute(own)).scalar_one_or_none()
+    if user is None or not local_passwords.is_local(user.hashed_password):
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="This account signs in with single sign-on.")
+    if not verify_password(body.current_password, user.hashed_password):
+        await throttle.record_failure(email=current_user.email, source_ip=source)
+        # Not 401: the session is valid, and a client would answer 401 by ending it.
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="The current password is not correct.")
+    problem = local_passwords.problem_with(body.new_password, email=user.email, current_hash=user.hashed_password)
+    if problem:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=problem)
+
+    now = datetime.now(UTC)
+    await set_rls_context(db, user.tenant_id)
+    await db.execute(
+        update(User)
+        .where(User.id == user.id, User.tenant_id == user.tenant_id)
+        .values(
+            hashed_password=get_password_hash(body.new_password),
+            temporary_password_expires_at=None,
+            sessions_revoked_at=now,
+            updated_at=now,
+        )
+    )
+    await _audit_own_signin(db, user, request, "auth.signin_changed")
+    await db.commit()
+
+
+async def _audit_own_signin(db: Any, user: User, request: Request, action: str) -> None:
+    # Named `signin`: the audit log masks anything called a password.
+    await emit_audit(
+        db=db,
+        tenant_id=user.tenant_id,
+        actor_id=user.id,
+        actor_email=user.email,
+        action=action,
+        resource="user",
+        resource_id=str(user.id),
+        changes={"source_ip": client_ip(request)},
+        request=request,
     )
 
 

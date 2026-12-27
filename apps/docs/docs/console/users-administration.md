@@ -13,6 +13,38 @@ Only administrators see it — the navigation entry is hidden entirely for
 `viewer` and `infosec`, and every route behind it enforces `roles:write`
 server-side, so hiding the menu is cosmetics rather than the control.
 
+## Add a person
+
+You need this for response actions: one person asks and a different one approves.
+Single sign-on is not required.
+
+1. Open **Settings → Users** and select **Add user**.
+2. Enter the name, email, role and a reason. The reason is kept in the audit log.
+3. Prahari shows a **temporary password once**. Give it to the person yourself:
+   Prahari sends no email.
+4. They sign in with it and choose their own password, at least 12 characters.
+   If your organisation requires a second factor, they set that up next.
+
+The temporary password opens nothing by itself. It can only be exchanged for a new
+password, it works once, and it stops working after three days. You never see the
+password the person chooses.
+
+To approve isolating a computer, a person needs the `admin` role. An `infosec`
+analyst can ask for it. For a small team, one analyst and one administrator are
+enough.
+
+## Passwords
+
+- **Somebody forgot theirs.** Select **Reset password** on their row. They are
+  signed out everywhere and you get a new temporary password to hand over. You
+  cannot reset the password of somebody who holds more authority than you.
+- **Your own.** Open the account menu at the top right and select **Change
+  password**. You are signed out everywhere and sign in again.
+- **The only administrator is locked out.** Use the command under
+  [Installation](../installation.md).
+
+An account that signs in with single sign-on has no password here.
+
 ## The screen
 
 A server-side paginated, searchable, filterable list over
@@ -71,7 +103,7 @@ policy (`allowed_email_domains`, `jit_provisioning`, group mapping rules).
 
 ## Audit
 
-Every mutation on this surface — role change, enable/disable, delete —
+Every mutation on this surface — adding a person, resetting a password, role change, enable/disable, delete —
 writes a hash-chained audit row with the acting credential, the old and new
 state, and the required reason. Since v17.1.0 the audit chain records only
 the **verified** principal: a request that fails authentication writes

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Add people without single sign-on.** An administrator adds a person under
+  **Settings → Users** and hands over a temporary password, which the person has to
+  replace at first sign-in. Response actions need two people, and there was no way to
+  add the second. Passwords can also be reset there, and everybody can change their own
+  from the account menu.
+
 ## [25.4.0] - 2026-12-26
 
 ### Added

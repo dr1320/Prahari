@@ -42,8 +42,6 @@ import argparse
 import asyncio
 import logging
 import os
-import secrets
-import string
 import sys
 import uuid
 from datetime import UTC, datetime
@@ -56,7 +54,9 @@ from app.core.rbac_catalog import sync_user_catalog_role
 from app.core.security import get_password_hash
 from app.db.database import AsyncSessionLocal
 from app.models.tenant import Tenant, User
+from app.services import local_passwords
 from app.services.audit import emit_audit
+from app.services.local_passwords import MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH
 
 logger = logging.getLogger(__name__)
 
@@ -82,21 +82,7 @@ DEFAULT_TENANT_ID = uuid.UUID("00000000-0000-0000-0000-000000000001")
 DEFAULT_ADMIN_EMAIL = "admin@prahari.internal"
 DEFAULT_ADMIN_USERNAME = "admin"
 
-# Unambiguous alphabet: no O/0, l/1/I. The password is read off a terminal and
-# typed into a browser, and a character the operator cannot transcribe is the
-# same defect as a password nobody knows.
-_ALPHABET = (
-    "".join(c for c in string.ascii_uppercase if c not in "OI")
-    + "".join(c for c in string.ascii_lowercase if c not in "l")
-    + "".join(c for c in string.digits if c not in "01")
-)
 _GENERATED_PASSWORD_LENGTH = 24
-
-# Long enough that a generated one cannot be mistaken for a placeholder and
-# short enough to type. bcrypt caps input at 72 bytes; `get_password_hash`
-# truncates, so anything beyond that is silently not part of the secret.
-MIN_PASSWORD_LENGTH = 12
-MAX_PASSWORD_LENGTH = 72
 
 # Audit actions this command appends. Named apart from the `admin.users.*`
 # family the console emits because those carry an authenticated actor and
@@ -129,7 +115,7 @@ class BootstrapError(RuntimeError):
 
 
 def generate_password() -> str:
-    return "".join(secrets.choice(_ALPHABET) for _ in range(_GENERATED_PASSWORD_LENGTH))
+    return local_passwords.generate_password(_GENERATED_PASSWORD_LENGTH)
 
 
 def validate_admin_email(email: str) -> str:
@@ -349,6 +335,7 @@ async def bootstrap(
             previous_role = user.role
             previously_active = user.is_active
             user.hashed_password = get_password_hash(password)
+            user.temporary_password_expires_at = None
             user.is_active = True
             user.is_verified = True
             user.role = "admin"

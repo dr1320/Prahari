@@ -598,11 +598,6 @@ RATCHET: dict[str, str] = {
     # read; rbac.set_primary_role re-reads the target under the caller's
     # tenant before writing). Cross-tenant by the nature of a platform-admin
     # console; reachable only behind require_permission("roles:write").
-    "services/api/app/api/v1/endpoints/admin_users.py::_end_sessions::User": (
-        "write keyed on a user id from the tenant-scoped SELECT earlier in "
-        "the same request; revoking another tenant's session requires "
-        "guessing a UUID, not reaching it"
-    ),
     "services/api/app/api/v1/endpoints/admin_users.py::_guard_last_admin::roles": (
         "count of admins holding this user's role rows; user_id comes from "
         "the tenant-scoped read, and the answer only ever denies the "
@@ -1863,18 +1858,11 @@ ROUTE_REACHABLE: dict[str, str] = {
     f"{_EP}/investigations.py::get_run -> {_EP}/investigations.py::_fetch_model_costs": (
         "costs are keyed on a run_id that _fetch_run already checked against the caller's tenant"
     ),
-    f"{_EP}/admin_users.py::delete_user -> {_EP}/admin_users.py::_end_sessions": (
-        "keyed on a user id that came out of this module's tenant-scoped SELECT earlier in the request"
-    ),
     f"{_EP}/admin_users.py::delete_user -> {_EP}/admin_users.py::_guard_last_admin": (
         "counts admins holding that already-validated user's roles, and only ever denies the operation"
     ),
-    f"{_EP}/admin_users.py::patch_status -> {_EP}/admin_users.py::_end_sessions": "same validated user id, status leg",
     f"{_EP}/admin_users.py::patch_status -> {_EP}/admin_users.py::_guard_last_admin": "same last-admin guard, status leg",
-    f"{_EP}/admin_users.py::add_role -> {_EP}/admin_users.py::_end_sessions": "same validated user id, role-grant leg",
-    f"{_EP}/admin_users.py::remove_role -> {_EP}/admin_users.py::_end_sessions": "same validated user id, role-revoke leg",
     f"{_EP}/admin_users.py::remove_role -> {_EP}/admin_users.py::_guard_last_admin": "same last-admin guard, role-revoke leg",
-    f"{_EP}/admin_users.py::set_roles -> {_EP}/admin_users.py::_end_sessions": "same validated user id, role-replace leg",
     f"{_EP}/admin_users.py::set_roles -> {_EP}/admin_users.py::_guard_last_admin": "same last-admin guard, role-replace leg",
     # -- pre-auth: the request has no tenant yet, which is why it is here ----
     # Twelve pairs that appeared together when `_tenant_predicate_in_sql`
@@ -1907,6 +1895,9 @@ ROUTE_REACHABLE: dict[str, str] = {
         "helper is the tenant resolution step, and its second statement is deliberately "
         "cross-tenant so a token from one tenant aimed at another tenant's connector is detected "
         "and logged rather than silently 404'd"
+    ),
+    f"{_EP}/auth.py::replace_temporary_password -> {_EP}/mfa.py::enrolment_row": (
+        "the id comes from the signed token and was just matched to a row in the tenant the same token names"
     ),
     f"{_EP}/auth.py::login -> {_EP}/mfa.py::enrolment_row": (
         "sign-in asks whether the user it has just resolved holds a second factor, keyed on that "

@@ -273,6 +273,11 @@ IN_BAND_CREDENTIAL_ROUTES: dict[str, tuple[str, str]] = {
     # challenge and never from the body: an endpoint that let a caller name
     # whose credentials to list would answer "does this address hold a
     # passkey" to anybody who asked.
+    "services/api/app/api/v1/endpoints/auth.py::replace_temporary_password": (
+        "read_challenge",
+        "completes the sign-in that POST /auth/login answered with 202 for a temporary password; the token it takes is the "
+        "credential, bound to that one password",
+    ),
     "services/api/app/api/v1/endpoints/mfa.py::verify": (
         "read_challenge",
         "completes the sign-in that POST /auth/login answered with 202; the challenge token it takes is the credential",

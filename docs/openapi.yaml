@@ -30,6 +30,8 @@ paths:
             The body carries `mfa_token` plus either `mfa_required` (complete it at
             `POST /auth/mfa/verify`) or `mfa_enrollment_required` (the tenant requires
             a factor this account has not enrolled; enrol at `POST /auth/mfa/enroll/begin`).
+            A temporary password handed out by an administrator is answered with `password_change_required`
+            and `password_token`; choose a password at `POST /auth/password/replace`.
             No session is issued.
           content:
             application/json:
@@ -45,6 +47,61 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/auth/password/replace:
+    post:
+      tags:
+      - auth
+      summary: Replace Temporary Password
+      description: Exchange a temporary password for one the person chooses, and sign
+        in.
+      operationId: replace_temporary_password_api_v1_auth_password_replace_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReplaceTemporaryPassword'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '202':
+          description: The password was changed and a second factor is outstanding,
+            as for `POST /auth/login`.
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/auth/password:
+    post:
+      tags:
+      - auth
+      summary: Change Password
+      description: Change your own password. Every session of the account ends, this
+        one included.
+      operationId: change_password_api_v1_auth_password_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePassword'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
   /api/v1/auth/sso/status:
     get:
       tags:
@@ -10459,6 +10516,38 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - admin-users
+      summary: Create Member
+      description: 'Add a person who signs in with a password.
+
+
+        Returns a temporary password once. It opens no session: at first sign-in the
+
+        person has to replace it with their own.'
+      operationId: create_member_api_v1_admin_users_post
+      security:
+      - HTTPBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreateIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TemporaryPasswordOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
   /api/v1/admin/users/{user_id}:
     get:
       tags:
@@ -10604,6 +10693,48 @@ paths:
                   type: string
                 title: Response Effective Permissions Api V1 Admin Users  User Id  Effective
                   Permissions Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/admin/users/{user_id}/reset-password:
+    post:
+      tags:
+      - admin-users
+      summary: Reset Password
+      description: 'Replace a member''s password with a temporary one and end their
+        sessions.
+
+
+        Refused for a member who holds more authority than the caller, because
+
+        whoever holds the new password can become them.'
+      operationId: reset_password_api_v1_admin_users__user_id__reset_password_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          title: User Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TemporaryPasswordOut'
         '422':
           description: Validation Error
           content:
@@ -26388,6 +26519,12 @@ components:
             format: date-time
           - type: 'null'
           title: Last Login
+        temporary_password_expires_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Temporary Password Expires At
         created_at:
           anyOf:
           - type: string
@@ -29723,6 +29860,23 @@ components:
       - tags
       - sla_due_at
       title: CaseResponse
+    ChangePassword:
+      properties:
+        current_password:
+          type: string
+          maxLength: 1024
+          minLength: 1
+          title: Current Password
+        new_password:
+          type: string
+          maxLength: 1024
+          minLength: 1
+          title: New Password
+      type: object
+      required:
+      - current_password
+      - new_password
+      title: ChangePassword
     ChannelDecisionRequest:
       properties:
         decision:
@@ -42304,6 +42458,21 @@ components:
       required:
       - yaml
       title: ReplaceRulesRequest
+    ReplaceTemporaryPassword:
+      properties:
+        password_token:
+          type: string
+          title: Password Token
+        new_password:
+          type: string
+          maxLength: 1024
+          minLength: 1
+          title: New Password
+      type: object
+      required:
+      - password_token
+      - new_password
+      title: ReplaceTemporaryPassword
     ReplayableConnectorInfo:
       properties:
         connector_type:
@@ -42440,6 +42609,17 @@ components:
         credential and the governed read path, and a second fetcher here would
 
         be a second place that credential has to live.'
+    ResetPasswordIn:
+      properties:
+        reason:
+          type: string
+          maxLength: 500
+          minLength: 1
+          title: Reason
+      type: object
+      required:
+      - reason
+      title: ResetPasswordIn
     ResetRequest:
       properties:
         reason:
@@ -46578,6 +46758,24 @@ components:
       - created_at
       - updated_at
       title: TemplateOut
+    TemporaryPasswordOut:
+      properties:
+        user:
+          $ref: '#/components/schemas/AdminUserOut'
+        temporary_password:
+          type: string
+          title: Temporary Password
+        expires_at:
+          type: string
+          format: date-time
+          title: Expires At
+      type: object
+      required:
+      - user
+      - temporary_password
+      - expires_at
+      title: TemporaryPasswordOut
+      description: The only time the temporary password is shown. It is stored hashed.
     TenantDeletionRequest:
       properties:
         dry_run:
@@ -48373,6 +48571,35 @@ components:
       - user_id
       - username
       title: UpsertUserRequest
+    UserCreateIn:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        username:
+          type: string
+          maxLength: 100
+          minLength: 1
+          title: Username
+        role_names:
+          items:
+            type: string
+          type: array
+          minItems: 1
+          title: Role Names
+        reason:
+          type: string
+          maxLength: 500
+          minLength: 1
+          title: Reason
+      type: object
+      required:
+      - email
+      - username
+      - role_names
+      - reason
+      title: UserCreateIn
     UserMeResponse:
       properties:
         id:

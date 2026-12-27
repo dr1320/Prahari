@@ -10,6 +10,7 @@ import {
   type AdminUserRow,
   type RbacRole,
 } from '@/lib/api';
+import { MemberPasswordModal } from './MemberPasswordModals';
 
 /**
  * Users — admin-only member management with role assignment.
@@ -247,6 +248,7 @@ export function UsersView() {
   const [order, setOrder] = useState<'asc' | 'desc'>('desc');
   const [offset, setOffset] = useState(0);
   const [editing, setEditing] = useState<AdminUserRow | null>(null);
+  const [passwordFor, setPasswordFor] = useState<AdminUserRow | 'new' | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
   const qs = new URLSearchParams();
@@ -387,6 +389,14 @@ export function UsersView() {
           </button>
         </form>
         <span className="ml-auto text-xs text-gray-500">{failed ? '' : `${total} member${total === 1 ? '' : 's'}`}</span>
+        <button
+          type="button"
+          onClick={() => setPasswordFor('new')}
+          disabled={!roles?.length}
+          className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+        >
+          Add user
+        </button>
       </div>
 
       {failed && (
@@ -413,8 +423,12 @@ export function UsersView() {
           <table className="w-full text-left text-sm">
             <thead className="border-b border-gray-800 bg-gray-900/70">
               <tr>
-                <th className="px-4 py-2.5">{headerSort('name', 'Name')}</th>
-                <th className="px-4 py-2.5">{headerSort('email', 'Email')}</th>
+                <th className="px-4 py-2.5">
+                  <span className="flex gap-3">
+                    {headerSort('name', 'Name')}
+                    {headerSort('email', 'Email')}
+                  </span>
+                </th>
                 <th className="px-4 py-2.5">{headerSort('status', 'Status')}</th>
                 <th className="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-gray-500">Role(s)</th>
                 <th className="px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-gray-500">Provider</th>
@@ -427,7 +441,7 @@ export function UsersView() {
               {isLoading && rows.length === 0 && (
                 Array.from({ length: 4 }).map((_, i) => (
                   <tr key={i}>
-                    {Array.from({ length: 8 }).map((__, j) => (
+                    {Array.from({ length: 7 }).map((__, j) => (
                       <td key={j} className="px-4 py-3"><div className="h-4 w-full max-w-28 animate-pulse rounded bg-gray-800/70" /></td>
                     ))}
                   </tr>
@@ -435,9 +449,20 @@ export function UsersView() {
               )}
               {rows.map((u) => (
                 <tr key={u.id} className="hover:bg-gray-900/50">
-                  <td className="px-4 py-3 text-gray-100">{u.username || '—'}</td>
-                  <td className="px-4 py-3 text-gray-300">{u.email}</td>
-                  <td className="px-4 py-3"><StatusBadge active={u.is_active} /></td>
+                  <td className="px-4 py-3 text-gray-100">
+                    {u.username || '—'}
+                    <span className="block text-xs text-gray-400">{u.email}</span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <StatusBadge active={u.is_active} />
+                    {u.temporary_password_expires_at && (
+                      <span className="block whitespace-nowrap text-[11px] text-gray-500">
+                        {new Date(u.temporary_password_expires_at) > new Date()
+                          ? 'temporary password'
+                          : 'temporary password expired'}
+                      </span>
+                    )}
+                  </td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-1">
                       {(u.roles.length ? u.roles : [u.role]).map((r) => <RoleBadge key={r} name={r} />)}
@@ -451,10 +476,19 @@ export function UsersView() {
                       <button
                         type="button"
                         onClick={() => setEditing(u)}
-                        className="rounded-lg border border-gray-700 px-2.5 py-1 text-xs text-gray-200 hover:bg-gray-800"
+                        className="whitespace-nowrap rounded-lg border border-gray-700 px-2.5 py-1 text-xs text-gray-200 hover:bg-gray-800"
                       >
                         Edit role
                       </button>
+                      {u.provider === 'local' && u.is_active && u.id !== meId && (
+                        <button
+                          type="button"
+                          onClick={() => setPasswordFor(u)}
+                          className="whitespace-nowrap rounded-lg border border-gray-700 px-2.5 py-1 text-xs text-gray-200 hover:bg-gray-800"
+                        >
+                          Reset password
+                        </button>
+                      )}
                       {u.is_active ? (
                         <button
                           type="button"
@@ -514,6 +548,15 @@ export function UsersView() {
             Next →
           </button>
         </div>
+      )}
+
+      {passwordFor && roles && (
+        <MemberPasswordModal
+          member={passwordFor === 'new' ? undefined : passwordFor}
+          roles={roles}
+          onClose={() => setPasswordFor(null)}
+          onDone={refresh}
+        />
       )}
 
       {editing && roles && (

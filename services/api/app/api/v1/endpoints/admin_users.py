@@ -31,18 +31,22 @@ import uuid
 from datetime import UTC, datetime
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
-from pydantic import BaseModel, Field
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import func, select, text, update
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.v1.deps import AuthUser, require_permission
+from app.api.v1.deps import AuthUser, require_interactive_session, require_permission
+from app.api.v1.limits import refuse_if_over_limit
 from app.core import role_grants
 from app.core.permission_cache import bump_version
+from app.core.security import get_password_hash
 from app.db.rls import TenantDBSession
 from app.models.rbac import Permission, Role, RolePermission, UserRole
 from app.models.tenant import User
 from app.services.audit import emit_audit
+from app.services.local_passwords import TEMPORARY_PASSWORD_TTL, generate_password, is_local
 
 router = APIRouter(prefix="/admin/users", tags=["admin-users"])
 
@@ -68,6 +72,8 @@ class AdminUserOut(BaseModel):
     roles: list[str] = []
     provider: str = "local"
     last_login: datetime | None = None
+    #: Set until the person replaces the temporary password they were given.
+    temporary_password_expires_at: datetime | None = None
     created_at: datetime | None = None
     effective_permissions: list[str] = []
 
@@ -89,6 +95,25 @@ class UserPatch(BaseModel):
 
     is_active: bool
     reason: str | None = Field(default=None, max_length=500)
+
+
+class UserCreateIn(BaseModel):
+    email: EmailStr
+    username: str = Field(min_length=1, max_length=100)
+    role_names: list[str] = Field(min_length=1)
+    reason: str = Field(min_length=1, max_length=500)
+
+
+class ResetPasswordIn(BaseModel):
+    reason: str = Field(min_length=1, max_length=500)
+
+
+class TemporaryPasswordOut(BaseModel):
+    """The only time the temporary password is shown. It is stored hashed."""
+
+    user: AdminUserOut
+    temporary_password: str
+    expires_at: datetime
 
 
 class RoleSetIn(BaseModel):
@@ -191,8 +216,9 @@ async def list_users(
                 is_active=u.is_active,
                 role=u.role,
                 roles=sorted(set(held)),
-                provider="local" if (u.hashed_password or "").startswith("$2") else "sso",
+                provider="local" if is_local(u.hashed_password) else "sso",
                 last_login=u.last_login,
+                temporary_password_expires_at=u.temporary_password_expires_at,
                 created_at=u.created_at,
                 effective_permissions=perms_by_user.get(u.id, []),
             )
@@ -216,8 +242,9 @@ async def get_user(
         is_active=target.is_active,
         role=target.role,
         roles=sorted(set(roles)),
-        provider="local" if (target.hashed_password or "").startswith("$2") else "sso",
+        provider="local" if is_local(target.hashed_password) else "sso",
         last_login=target.last_login,
+        temporary_password_expires_at=target.temporary_password_expires_at,
         created_at=target.created_at,
         effective_permissions=perms,
     )
@@ -237,6 +264,130 @@ async def effective_permissions(
     """
     await _get_target(db, user_id, current_user.tenant_id)
     return await _effective_perms(db, user_id, current_user.tenant_id)
+
+
+# ──────────────────────────────────────────────
+# Accounts and their first password
+# ──────────────────────────────────────────────
+
+
+@router.post("", response_model=TemporaryPasswordOut, status_code=status.HTTP_201_CREATED)
+async def create_member(
+    body: UserCreateIn,
+    request: Request,
+    response: Response,
+    current_user: Annotated[AuthUser, Depends(require_permission("roles:write"))],
+    db: TenantDBSession,
+) -> TemporaryPasswordOut:
+    """Add a person who signs in with a password.
+
+    Returns a temporary password once. It opens no session: at first sign-in the
+    person has to replace it with their own.
+    """
+    # An account is a way to sign in, and a key must not be able to make one
+    # that outranks or outlives it.
+    await require_interactive_session(current_user)
+    roles = await _resolve_roles(db, current_user.tenant_id, body.role_names)
+    await _authorize_roles(db, roles, current_user)
+    await refuse_if_over_limit(db, current_user.tenant_id, "seats")
+
+    username = body.username.strip()
+    if not username:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Enter the person's name.")
+    email = body.email.strip().lower()
+    taken = HTTPException(status_code=status.HTTP_409_CONFLICT, detail="An account with this email address already exists.")
+    if await db.scalar(select(func.count()).select_from(User).where(func.lower(User.email) == email)):
+        raise taken
+
+    password, expires_at = generate_password(), datetime.now(UTC) + TEMPORARY_PASSWORD_TTL
+    member = User(
+        tenant_id=current_user.tenant_id,
+        email=email,
+        username=username,
+        hashed_password=get_password_hash(password),
+        temporary_password_expires_at=expires_at,
+        role=_mirror_role(roles),
+        preferences={},
+    )
+    db.add(member)
+    try:
+        await db.flush()
+    except IntegrityError as exc:
+        await db.rollback()
+        raise taken from exc
+    for role in roles:
+        db.add(UserRole(user_id=member.id, role_id=role.id, assigned_by=current_user.user_id))
+    await emit_audit(
+        db=db,
+        tenant_id=current_user.tenant_id,
+        actor_id=current_user.user_id,
+        actor_email=current_user.email,
+        api_key_prefix=getattr(current_user, "api_key_prefix", None),
+        action="admin.users.created",
+        resource="user",
+        resource_id=str(member.id),
+        changes={"email": email, "username": username, "new_roles": sorted(r.name for r in roles), "reason": body.reason},
+        request=request,
+    )
+    await db.commit()
+    await bump_version(str(current_user.tenant_id))
+    response.headers["Cache-Control"] = "no-store"
+    return TemporaryPasswordOut(
+        user=await _read_out(db, member, current_user.tenant_id), temporary_password=password, expires_at=expires_at
+    )
+
+
+@router.post("/{user_id}/reset-password", response_model=TemporaryPasswordOut)
+async def reset_password(
+    user_id: uuid.UUID,
+    body: ResetPasswordIn,
+    request: Request,
+    response: Response,
+    current_user: Annotated[AuthUser, Depends(require_permission("roles:write"))],
+    db: TenantDBSession,
+) -> TemporaryPasswordOut:
+    """Replace a member's password with a temporary one and end their sessions.
+
+    Refused for a member who holds more authority than the caller, because
+    whoever holds the new password can become them.
+    """
+    await require_interactive_session(current_user)
+    target = await _get_target(db, user_id, current_user.tenant_id)
+    if target.id == current_user.user_id:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Change your own password under Change Password instead.")
+    if not is_local(target.hashed_password):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail="This member signs in with single sign-on and has no password here."
+        )
+    if not target.is_active:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="This member is disabled — enable them first")
+    await _authorize_roles(db, await _role_rows(db, target.id, current_user.tenant_id), current_user, also=target.role)
+
+    now = datetime.now(UTC)
+    password, expires_at = generate_password(), now + TEMPORARY_PASSWORD_TTL
+    await db.execute(
+        update(User)
+        .where(User.id == target.id, User.tenant_id == current_user.tenant_id)
+        .values(hashed_password=get_password_hash(password), temporary_password_expires_at=expires_at, updated_at=now)
+    )
+    await _end_sessions(db, target, now)
+    await emit_audit(
+        db=db,
+        tenant_id=current_user.tenant_id,
+        actor_id=current_user.user_id,
+        actor_email=current_user.email,
+        api_key_prefix=getattr(current_user, "api_key_prefix", None),
+        action="admin.users.signin_reset",
+        resource="user",
+        resource_id=str(target.id),
+        changes={"email": target.email, "reason": body.reason},
+        request=request,
+    )
+    await db.commit()
+    response.headers["Cache-Control"] = "no-store"
+    return TemporaryPasswordOut(
+        user=await _read_out(db, target, current_user.tenant_id), temporary_password=password, expires_at=expires_at
+    )
 
 
 # ──────────────────────────────────────────────
@@ -271,7 +422,7 @@ async def set_roles(
         db.add(UserRole(user_id=target.id, role_id=role.id, assigned_by=current_user.user_id))
     mirrored = _mirror_role(roles)
     await db.execute(update(User).where(User.id == target.id).values(role=mirrored, updated_at=now))
-    await _end_sessions(db, target.id, now)
+    await _end_sessions(db, target, now)
 
     await emit_audit(
         db=db,
@@ -317,7 +468,7 @@ async def add_role(
         mirrored = _mirror_role(list(rows) + [role])
         now = datetime.now(UTC)
         await db.execute(update(User).where(User.id == target.id).values(role=mirrored, updated_at=now))
-        await _end_sessions(db, target.id, now)
+        await _end_sessions(db, target, now)
         await emit_audit(
             db=db,
             tenant_id=current_user.tenant_id,
@@ -362,7 +513,7 @@ async def remove_role(
     )
     mirrored = _mirror_role(held)
     await db.execute(update(User).where(User.id == target.id).values(role=mirrored, updated_at=now))
-    await _end_sessions(db, target.id, now)
+    await _end_sessions(db, target, now)
     await emit_audit(
         db=db,
         tenant_id=current_user.tenant_id,
@@ -408,7 +559,7 @@ async def patch_status(
     now = datetime.now(UTC)
     await db.execute(update(User).where(User.id == target.id).values(is_active=body.is_active, updated_at=now))
     if not body.is_active:
-        await _end_sessions(db, target.id, now)
+        await _end_sessions(db, target, now)
     await emit_audit(
         db=db,
         tenant_id=current_user.tenant_id,
@@ -466,12 +617,12 @@ async def delete_user(
         "username": target.username,
         "role": target.role,
         "roles": await _roles_of(db, target.id, current_user.tenant_id),
-        "provider": "local" if (target.hashed_password or "").startswith("$2") else "sso",
+        "provider": "local" if is_local(target.hashed_password) else "sso",
         "reason": reason[:500],
     }
     # End sessions first: a token mid-flight must fail closed the moment
     # the row disappears, not at expiry.
-    await _end_sessions(db, target.id, now)
+    await _end_sessions(db, target, now)
     await db.execute(text("DELETE FROM user_roles WHERE user_id = CAST(:u AS uuid)").bindparams(u=str(target.id)))
     await db.delete(target)
     await emit_audit(
@@ -525,11 +676,15 @@ async def _resolve_roles(db: AsyncSession, tenant_id: uuid.UUID, names: list[str
     return uniq
 
 
-async def _authorize_roles(db: AsyncSession, roles: list[Role], granter: AuthUser) -> None:
-    """The granter may only confer what they hold (privilege-escalation gate)."""
+async def _authorize_roles(db: AsyncSession, roles: list[Role], granter: AuthUser, *, also: str | None = None) -> None:
+    """The granter may only confer what they hold (privilege-escalation gate).
+
+    ``also`` adds a built-in role by name: `users.role` can carry authority that
+    no row in `user_roles` records.
+    """
     from app.core.role_grants import RoleGrantDenied, authorize_permission_grant
 
-    names = sorted({p.name for r in roles for p in (await _role_perm_models(db, r.id))})
+    names = sorted({p.name for r in roles for p in (await _role_perm_models(db, r.id))} | role_grants.permissions_for(also or ""))
     if "*" in names:
         names = sorted(await _all_perm_names(db))
     try:
@@ -627,8 +782,8 @@ def _mirror_role(roles: list[Role]) -> str:
     return max(roles, key=lambda r: ROLE_RANK.get(r.name, -1)).name
 
 
-async def _end_sessions(db: AsyncSession, user_id: uuid.UUID, now: datetime) -> None:
-    await db.execute(update(User).where(User.id == user_id).values(sessions_revoked_at=now))
+async def _end_sessions(db: AsyncSession, target: User, now: datetime) -> None:
+    await db.execute(update(User).where(User.id == target.id, User.tenant_id == target.tenant_id).values(sessions_revoked_at=now))
 
 
 async def _read_out(db: AsyncSession, target: User, tenant_id: uuid.UUID) -> AdminUserOut:
@@ -642,8 +797,9 @@ async def _read_out(db: AsyncSession, target: User, tenant_id: uuid.UUID) -> Adm
         is_active=target.is_active,
         role=target.role,
         roles=sorted(set(roles)),
-        provider="local" if (target.hashed_password or "").startswith("$2") else "sso",
+        provider="local" if is_local(target.hashed_password) else "sso",
         last_login=target.last_login,
+        temporary_password_expires_at=target.temporary_password_expires_at,
         created_at=target.created_at,
         effective_permissions=perms,
     )

@@ -140,7 +140,7 @@ The table above is the whole reason this section exists. Two of those roles hold
 
 Concretely, a grant is refused when the role is not in `ROLE_PERMISSIONS` at all (`422`), when it confers a permission the caller lacks (`403`), or when it is one of the roles nobody may confer from a request (`403`). Three consequences are worth stating outright:
 
-- **`platform_admin` and `admin` are unreachable from every API route**, including for a caller that already holds `*`. Every route that could mint one resolves its tenant from the caller's own session, so a wildcard principal created through one is a deployment-wide administrator made through a single tenant's door. The only way to create one is [`app/scripts/bootstrap_admin.py`](https://github.com/dr1320/Prahari/blob/main/services/api/app/scripts/bootstrap_admin.py), which runs out of band with database credentials.
+- **Only an administrator can make another one.** `platform_admin` is unreachable from every API route. `admin` can be given only on the [Users screen](../console/users-administration.md), by somebody who already holds everything it confers, from a signed-in session and with a reason in the audit log. The tenant routes and API keys cannot confer it. The first administrator comes from [`app/scripts/bootstrap_admin.py`](https://github.com/dr1320/Prahari/blob/main/services/api/app/scripts/bootstrap_admin.py), which runs out of band with database credentials.
 - That set is **derived** from `ROLE_PERMISSIONS`, not listed. A role declared `["*"]` tomorrow is un-grantable the moment it is declared.
 - A `tenant_admin` can still create and promote to every other role, including `tenant_admin`. What it can no longer do is create something above itself.
 

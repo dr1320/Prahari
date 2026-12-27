@@ -131,13 +131,15 @@ def _issuer_label() -> str:
 # ─── The challenge token ──────────────────────────────────────────────────────
 
 
-def mint_challenge(*, user_id: uuid.UUID, tenant_id: uuid.UUID, purpose: str) -> str:
+def mint_challenge(*, user_id: uuid.UUID, tenant_id: uuid.UUID, purpose: str, binding: str | None = None) -> str:
+    """`binding` ties the token to a state the caller re-checks when it comes back."""
     now = datetime.now(UTC)
     return jwt.encode(
         {
             "sub": str(user_id),
             "tenant_id": str(tenant_id),
             "purpose": purpose,
+            "binding": binding,
             "type": CHALLENGE_TOKEN_TYPE,
             "iat": now,
             "exp": now + timedelta(seconds=CHALLENGE_TTL_SECONDS),

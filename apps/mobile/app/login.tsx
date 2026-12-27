@@ -34,7 +34,11 @@ export default function Login() {
         setError(response.status === 401 ? "Email or password is wrong." : `Sign-in failed (${response.status}).`);
         return;
       }
-      const body = (await response.json()) as { access_token?: string };
+      const body = (await response.json()) as { access_token?: string; password_change_required?: boolean };
+      if (body.password_change_required) {
+        setError("This is a temporary password. Sign in once in the web console to choose your own.");
+        return;
+      }
       if (!body.access_token) {
         setError("The server did not return a token.");
         return;

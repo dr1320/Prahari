@@ -286,6 +286,14 @@ export function TopBar({ demoOffset = false }: TopBarProps) {
               >
                 Settings
               </Link>
+              <Link
+                href="/settings/password"
+                role="menuitem"
+                onClick={() => setAccountMenuOpen(false)}
+                className="block px-3 py-2 text-sm text-fg-secondary hover:bg-surface-hover hover:text-fg-primary"
+              >
+                Change password
+              </Link>
               <button
                 type="button"
                 role="menuitem"

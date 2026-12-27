@@ -105,7 +105,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     title: 'Administration',
     pages: [
       { label: 'Setup Guide', href: '/onboarding', icon: Rocket, description: 'Get this deployment ready to use', keywords: ['get started', 'onboarding'] },
-      { label: 'Users', href: '/settings/users', icon: Users, description: 'Members and their roles', keywords: ['members', 'accounts'], adminOnly: true },
+      { label: 'Users', href: '/settings/users', icon: Users, description: 'Add people, and manage their roles and passwords', keywords: ['members', 'accounts', 'add user', 'password'], adminOnly: true },
       { label: 'Roles & Permissions', href: '/settings/rbac', icon: KeyRound, description: 'What each role may do', keywords: ['rbac', 'access control'] },
       { label: 'Two-Step Login', href: '/settings/mfa', icon: Smartphone, description: 'A second check when signing in', keywords: ['two-factor', '2fa', 'mfa', 'passkey'] },
       { label: 'Managed Customers', href: '/mssp', icon: Building2, description: 'The organisations you look after', keywords: ['mssp', 'tenants', 'portfolio'], managingTenantOnly: true },

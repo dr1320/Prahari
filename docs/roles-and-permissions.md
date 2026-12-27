@@ -20,7 +20,7 @@ Actual table/column names used (PostgreSQL):
 |---|---|---|---|
 | `viewer` | Regular User | SSO JIT provisioning (connection `default_role`) | Read-only: alerts, cases, dashboards, detections, reports, connectors, threat intel reads, knowledge base. No mutations. |
 | `infosec` | Infosec analyst / incident handler | — | Everything viewer holds plus alert triage (`alerts:write`), case work (`cases:write/assign/note`), playbook execution, threat-intel management, rules/detections writes, lake queries, investigations, report export. **No** user/role/SSO/settings/API-key/audit management. |
-| `admin` | Platform administrator | local break-glass only (`bootstrap_admin`) | `*` — every permission in this tenant. |
+| `admin` | Platform administrator | local break-glass (`bootstrap_admin`), or given by an existing admin on the Users screen | `*` — every permission in this tenant. |
 
 All three are `is_system = TRUE`: the console shows them as
 `protected · non-deletable`, and `PATCH/DELETE /api/v1/rbac/roles/{id}`
@@ -83,6 +83,8 @@ Lifecycle actions, all `roles:write`-gated, all audited with a mandatory
 | Action | Endpoint | Guards |
 |---|---|---|
 | List / search | `GET /api/v1/admin/users?q=&role=&status=&sort=&dir=&page=&size=` | admin only; tenant-scoped |
+| Add a person | `POST /api/v1/admin/users` | signed-in session, not an API key; role must be within the caller's own; temporary password shown once |
+| Reset a password | `POST /api/v1/admin/users/{id}/reset-password` | same; sessions revoked; refused for somebody with more authority, for yourself and for SSO accounts |
 | Detail | `GET /api/v1/admin/users/{id}` | admin only; 404 cross-tenant |
 | Replace roles | `PUT /api/v1/admin/users/{id}/roles` | catalog-validated ids; last-admin guard; sessions revoked; cache bumped |
 | Add one role | `POST /api/v1/admin/users/{id}/roles` | same |

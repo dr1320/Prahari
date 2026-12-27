@@ -565,6 +565,12 @@ export function apiErrorDetail(raw: string): string | null {
   return null;
 }
 
+/** The server's own sentence about what went wrong, or `fallback`. */
+export function serverMessage(err: unknown, fallback: string): string {
+  if (err instanceof ApiError) return apiErrorDetail(err.body) ?? fallback;
+  return fallback;
+}
+
 async function request<T>(path: string, options: FetchOptions = {}): Promise<T> {
   let response: Response;
   try {
@@ -773,8 +779,45 @@ export interface MfaChallenge {
   methods?: string[];
 }
 
-export function isMfaChallenge(result: LoginResult | MfaChallenge): result is MfaChallenge {
+/** The password was a temporary one from an administrator (HTTP 202). It opens
+ *  no session; the token is good for choosing a real one. */
+export interface PasswordChallenge {
+  password_token: string;
+}
+
+export type LoginOutcome = LoginResult | MfaChallenge | PasswordChallenge;
+
+export function isMfaChallenge(result: LoginOutcome): result is MfaChallenge {
   return "mfa_token" in result && !("user" in result);
+}
+
+export function isPasswordChallenge(result: LoginOutcome): result is PasswordChallenge {
+  return "password_token" in result && !("user" in result);
+}
+
+export function isSignedIn(result: LoginOutcome): result is LoginResult {
+  return "user" in result;
+}
+
+type SigninAnswer = TokenResponse & Partial<MfaChallenge> & Partial<PasswordChallenge>;
+
+async function finishSignin(tokens: SigninAnswer): Promise<LoginOutcome> {
+  // HTTP 202: the password was accepted and no session was issued. The caller
+  // has a further step to run; storing anything here would persist a token
+  // that does not exist.
+  if (!tokens.access_token && tokens.password_token) return { password_token: tokens.password_token };
+  if (!tokens.access_token && tokens.mfa_token) {
+    return {
+      mfa_token: tokens.mfa_token,
+      mfa_required: tokens.mfa_required,
+      mfa_enrollment_required: tokens.mfa_enrollment_required,
+      methods: tokens.methods,
+    };
+  }
+  beginSession(tokens);
+  const user = await request<AuthUser>("/api/v1/auth/me");
+  persistAuth(tokens, user);
+  return { ...tokens, user };
 }
 
 function persistAuth(tokens: TokenResponse, user: AuthUser): void {
@@ -842,26 +885,31 @@ export const authApi = {
    * helper attaches the JWT automatically and a single login covers desktop
    * + mobile.
    */
-  async login(email: string, password: string): Promise<LoginResult | MfaChallenge> {
-    const tokens = await request<TokenResponse & Partial<MfaChallenge>>("/api/v1/auth/login", {
+  async login(email: string, password: string): Promise<LoginOutcome> {
+    return finishSignin(
+      await request<SigninAnswer>("/api/v1/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password }),
+      })
+    );
+  },
+
+  /** Exchange a temporary password for one the person chose, and sign in. */
+  async replaceTemporaryPassword(passwordToken: string, newPassword: string): Promise<LoginOutcome> {
+    return finishSignin(
+      await request<SigninAnswer>("/api/v1/auth/password/replace", {
+        method: "POST",
+        body: JSON.stringify({ password_token: passwordToken, new_password: newPassword }),
+      })
+    );
+  },
+
+  /** Change your own password. The server ends every session, this one too. */
+  async changePassword(currentPassword: string, newPassword: string): Promise<void> {
+    await request<void>("/api/v1/auth/password", {
       method: "POST",
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
     });
-    // HTTP 202: the password was accepted and no session was issued. The
-    // caller has to run the second factor; storing anything here would
-    // persist a token that does not exist.
-    if (!tokens.access_token && tokens.mfa_token) {
-      return {
-        mfa_token: tokens.mfa_token,
-        mfa_required: tokens.mfa_required,
-        mfa_enrollment_required: tokens.mfa_enrollment_required,
-        methods: tokens.methods,
-      };
-    }
-    beginSession(tokens);
-    const user = await request<AuthUser>("/api/v1/auth/me");
-    persistAuth(tokens, user);
-    return { ...tokens, user };
   },
 
   async logout(): Promise<void> {
@@ -1494,8 +1542,17 @@ export interface AdminUserRow {
   roles: string[];
   provider: string;
   last_login: string | null;
+  /** Set until the person replaces the temporary password they were given. */
+  temporary_password_expires_at?: string | null;
   created_at: string;
   effective_permissions: string[];
+}
+
+/** The only response that ever carries a password. */
+export interface TemporaryPassword {
+  user: AdminUserRow;
+  temporary_password: string;
+  expires_at: string;
 }
 
 export interface AdminUserPage {
@@ -1589,6 +1646,25 @@ export const adminUsersApi = {
 
   async getUser(userId: string): Promise<AdminUserRow> {
     return request<AdminUserRow>(`/api/v1/admin/users/${userId}`);
+  },
+
+  async createUser(body: {
+    email: string;
+    username: string;
+    role_names: string[];
+    reason: string;
+  }): Promise<TemporaryPassword> {
+    return request<TemporaryPassword>("/api/v1/admin/users", {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+  },
+
+  async resetPassword(userId: string, reason: string): Promise<TemporaryPassword> {
+    return request<TemporaryPassword>(`/api/v1/admin/users/${userId}/reset-password`, {
+      method: "POST",
+      body: JSON.stringify({ reason }),
+    });
   },
 
   async setRoles(userId: string, roleNames: string[], reason: string): Promise<AdminUserRow> {

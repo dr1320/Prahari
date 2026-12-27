@@ -419,6 +419,8 @@ audit row, and revokes the target's active sessions. See
 | Method | Path | Purpose |
 |--------|------|---------|
 | `GET` | `/api/v1/admin/users` | Paginated list (`q`, `role`, `status`, `sort`, `dir`, `page`, `size`) — server-side only |
+| `POST` | `/api/v1/admin/users` | Add a person; answers a temporary password once |
+| `POST` | `/api/v1/admin/users/{id}/reset-password` | New temporary password; ends their sessions |
 | `GET` | `/api/v1/admin/users/{id}` | Detail incl. roles, provider, last login |
 | `PUT` | `/api/v1/admin/users/{id}/roles` | Replace role set (catalog-validated, last-admin guard) |
 | `POST` | `/api/v1/admin/users/{id}/roles` | Add one role |

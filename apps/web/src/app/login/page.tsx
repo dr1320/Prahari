@@ -19,12 +19,16 @@ import {
   API_BASE,
   authApi,
   isMfaChallenge,
+  isPasswordChallenge,
+  serverMessage,
   mfaApi,
   onboardingApi,
+  type LoginOutcome,
   type MfaChallenge,
   type MfaEnrollment,
 } from '@/lib/api';
 import { Logo } from '@/components/landing/Logo';
+import { NewPasswordFields, newPasswordProblem } from '@/components/settings/NewPasswordFields';
 import { isDemoMode } from '@/lib/demoMode';
 
 type Phase = 'idle' | 'pending' | 'success' | 'error';
@@ -76,6 +80,9 @@ function LoginInner() {
   const [sso, setSso] = useState<{ sso_enabled: boolean; provider: string; login_label: string; local_login_enabled: boolean } | null>(null);
   const [challenge, setChallenge] = useState<MfaChallenge | null>(null);
   const [code, setCode] = useState('');
+  const [passwordToken, setPasswordToken] = useState<string | null>(null);
+  const [newPassword, setNewPassword] = useState('');
+  const [repeatPassword, setRepeatPassword] = useState('');
   const [enrolment, setEnrolment] = useState<MfaEnrollment | null>(null);
   const [recoveryCodes, setRecoveryCodes] = useState<string[] | null>(null);
 
@@ -132,6 +139,43 @@ async function landingRoute(requested: string): Promise<string> {
   }
 }
 
+  /** The password was right. Either there is a session, or one more step. */
+  const proceed = async (result: LoginOutcome) => {
+    setPasswordToken(null);
+    if (isPasswordChallenge(result)) {
+      setPasswordToken(result.password_token);
+      setPhase('idle');
+      return;
+    }
+    // No session was issued: this account, or this tenant, requires a
+    // second factor.
+    if (isMfaChallenge(result)) {
+      setChallenge(result);
+      setPhase('idle');
+      return;
+    }
+    setPhase('success');
+    router.replace(await landingRoute(next));
+  };
+
+  const submitNewPassword = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!passwordToken || phase === 'pending') return;
+    const problem = newPasswordProblem(newPassword, repeatPassword);
+    if (problem) {
+      setError(problem);
+      return;
+    }
+    setPhase('pending');
+    setError(null);
+    try {
+      await proceed(await authApi.replaceTemporaryPassword(passwordToken, newPassword));
+    } catch (err) {
+      setPhase('error');
+      setError(serverMessage(err, 'The password could not be saved. Try again.'));
+    }
+  };
+
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (phase === 'pending') return;
@@ -139,16 +183,7 @@ async function landingRoute(requested: string): Promise<string> {
     setError(null);
 
     try {
-      const result = await authApi.login(email.trim(), password);
-      // The password was right and no session was issued: this account, or
-      // this tenant, requires a second factor.
-      if (isMfaChallenge(result)) {
-        setChallenge(result);
-        setPhase('idle');
-        return;
-      }
-      setPhase('success');
-      router.replace(await landingRoute(next));
+      await proceed(await authApi.login(email.trim(), password));
     } catch (err) {
       console.error('[login] failed', err);
       setPhase('error');
@@ -157,7 +192,7 @@ async function landingRoute(requested: string): Promise<string> {
       if (/401|incorrect/i.test(message)) {
         setError('Email or password incorrect.');
       } else {
-        setError(message);
+        setError(serverMessage(err, message));
       }
     }
   };
@@ -293,7 +328,47 @@ async function landingRoute(requested: string): Promise<string> {
               beside it: the password has already been accepted, and leaving
               it on screen invites someone to retype it instead of reading
               their authenticator. */}
-          {challenge ? (
+          {passwordToken ? (
+            <form onSubmit={submitNewPassword} className="space-y-4" noValidate data-testid="choose-password">
+              <div className="rounded border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm text-zinc-300">
+                You signed in with a temporary password. Choose your own to continue. Nobody else will know it.
+              </div>
+              {/* Lets a password manager save the new password under the right account. */}
+              <input type="hidden" autoComplete="username" name="username" value={email} readOnly />
+              <NewPasswordFields
+                next={newPassword}
+                repeat={repeatPassword}
+                onNext={setNewPassword}
+                onRepeat={setRepeatPassword}
+                disabled={phase === 'pending'}
+              />
+              <button
+                type="submit"
+                disabled={phase === 'pending' || !newPassword || !repeatPassword}
+                className="w-full rounded bg-accent px-4 py-3 font-semibold text-[#0b2d5b] transition hover:brightness-95 disabled:bg-gray-800 disabled:text-gray-500 disabled:hover:brightness-100"
+              >
+                {phase === 'pending' ? 'Saving…' : 'Save and sign in'}
+              </button>
+              {error ? (
+                <div role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2.5 text-xs text-red-300">
+                  {error}
+                </div>
+              ) : null}
+              <button
+                type="button"
+                onClick={() => {
+                  setPasswordToken(null);
+                  setNewPassword('');
+                  setRepeatPassword('');
+                  setPassword('');
+                  setError(null);
+                }}
+                className="w-full text-xs text-zinc-500 underline-offset-2 hover:text-zinc-300 hover:underline"
+              >
+                Start over
+              </button>
+            </form>
+          ) : challenge ? (
             <form onSubmit={submitCode} className="space-y-4" noValidate data-testid="mfa-challenge">
               <div className="rounded border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm text-zinc-300">
                 {challenge.mfa_enrollment_required
