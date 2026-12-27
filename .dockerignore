@@ -59,7 +59,8 @@ detections/
 marketplace/
 plugins/
 docs/
-apps/docs
+apps/docs/.docusaurus
+apps/web/public/docs
 ops/
 scripts/
 tests/
