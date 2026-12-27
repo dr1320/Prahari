@@ -102,5 +102,5 @@ Docker's published ports bypass some host firewalls, so also set
   setting on the device (`no logging hide username` shows it).
 - DHCP, DNS and other service messages from OPNsense and pfSense are kept as
   ordinary syslog.
-- The sender's own network address is not recorded, so a device that leaves
-  its name out of its messages, as pfSense does by default, shows no host.
+- When a device leaves its name out of its messages (as pfSense does by default),
+  Prahari falls back to the sender's network address so events still carry a host.

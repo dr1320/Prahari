@@ -213,9 +213,13 @@ function SecretDisclosureModal({
 function MintForm({
   templates,
   onCreated,
+  preferredTemplateId,
+  preferredTemplateSeq,
 }: {
   templates: InboxTemplate[];
   onCreated: (secret: InboxTokenSecret) => void;
+  preferredTemplateId?: string | null;
+  preferredTemplateSeq?: number;
 }) {
   const [templateId, setTemplateId] = useState<string>('');
   const [label, setLabel] = useState<string>('');
@@ -223,13 +227,22 @@ function MintForm({
   const [hmacSecret, setHmacSecret] = useState<string>('');
   const [submitting, setSubmitting] = useState<boolean>(false);
 
-  // Default to the first template in the catalog so the form is usable
-  // without having to scroll the picker first.
+  // Apply a requested template (e.g. from a firewall/standard-format card)
+  // once templates are loaded; otherwise default to the first template.
   useEffect(() => {
-    if (!templateId && templates.length > 0) {
+    if (templates.length === 0) return;
+    if (
+      preferredTemplateId &&
+      templates.some((t) => t.template_id === preferredTemplateId)
+    ) {
+      setTemplateId(preferredTemplateId);
+      return;
+    }
+    if (!templateId) {
       setTemplateId(templates[0].template_id);
     }
-  }, [templates, templateId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [templates, preferredTemplateId, preferredTemplateSeq]);
 
   const grouped = useMemo(() => {
     const groups: Record<string, InboxTemplate[]> = {};
@@ -503,14 +516,26 @@ function TokensTable({
  * a session, and a default-collapsed UI keeps the page from feeling
  * busy when the catalog already covers their tools.
  */
-export function InboxTokensPanel() {
-  const [open, setOpen] = useState<boolean>(false);
+export function InboxTokensPanel({
+  preferredTemplateId,
+  preferredTemplateSeq,
+}: {
+  preferredTemplateId?: string | null;
+  preferredTemplateSeq?: number;
+} = {}) {
+  const [open, setOpen] = useState<boolean>(Boolean(preferredTemplateId));
   const [templates, setTemplates] = useState<InboxTemplate[]>([]);
   const [tokens, setTokens] = useState<InboxTokenListItem[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [busyFingerprint, setBusyFingerprint] = useState<string | null>(null);
   const [disclosed, setDisclosed] = useState<InboxTokenSecret | null>(null);
+
+  useEffect(() => {
+    if (preferredTemplateId) {
+      setOpen(true);
+    }
+  }, [preferredTemplateId, preferredTemplateSeq]);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -698,6 +723,8 @@ export function InboxTokensPanel() {
                   <MintForm
                     templates={templates}
                     onCreated={handleCreated}
+                    preferredTemplateId={preferredTemplateId}
+                    preferredTemplateSeq={preferredTemplateSeq}
                   />
                   <TokensTable
                     tokens={tokens}

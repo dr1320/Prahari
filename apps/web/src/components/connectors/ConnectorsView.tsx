@@ -18,7 +18,8 @@
  * unknown, which is the only true statement available when the request failed.
  */
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import useSWR from 'swr';
 import toast from 'react-hot-toast';
 import { clsx } from 'clsx';
@@ -80,6 +81,26 @@ export function ConnectorsView() {
   const [editing, setEditing] = useState<Connector | null>(null);
   const pendingTests = useRef(new Map<string, { stale: boolean }>());
   const [testResults, setTestResults] = useState<Record<string, ConnectorTestState>>({});
+  const [pushTemplate, setPushTemplate] = useState<{ id: string | null; seq: number }>({
+    id: null,
+    seq: 0,
+  });
+
+  const handleMintTemplate = (templateId: string) => {
+    setPushTemplate((prev) => ({ id: templateId, seq: prev.seq + 1 }));
+    if (typeof document !== 'undefined') {
+      document.getElementById('push-tokens')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const requested = new URLSearchParams(window.location.search).get('template');
+    if (requested) {
+      setPushTemplate((prev) => ({ id: requested, seq: prev.seq + 1 }));
+      document.getElementById('push-tokens')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
 
   const { data, error, isLoading, mutate } = useSWR(
     'connectors',
@@ -350,13 +371,16 @@ export function ConnectorsView() {
       )}
 
       {/* Firewalls & standard log formats (push) */}
-      <StandardFormatsSection />
+      <StandardFormatsSection onMintTemplate={handleMintTemplate} />
 
       {/* Universal capture (push) — collapsed by default. Sits below the
           poll-based connector list so the catalog stays the primary path
           and "push for everything else" is one click away. */}
       <div id="push-tokens">
-        <InboxTokensPanel />
+        <InboxTokensPanel
+          preferredTemplateId={pushTemplate.id}
+          preferredTemplateSeq={pushTemplate.seq}
+        />
       </div>
 
       {/* Add modal */}

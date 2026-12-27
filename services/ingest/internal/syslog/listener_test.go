@@ -337,3 +337,32 @@ func TestTheListenerReadsAZonelessTimeInItsConfiguredZone(t *testing.T) {
 		t.Errorf("time = %s, want 15:30 in India as UTC", got)
 	}
 }
+
+func TestSenderIPFallbackWhenHostnameIsMissing(t *testing.T) {
+	sink := &recordingSink{}
+	l := newTestListener(t, sink, Config{})
+
+	// pfSense leaves the hostname out by default: fallback fills it in while
+	// preserving pfSense attribution on Snort alerts.
+	l.ingestWithSender(context.Background(), "udp", `<134>Dec 26 10:00:00 snort[1234]: [1:2001219:20] ET SCAN Potential SSH Scan [Classification: Attempted Information Leak] [Priority: 2] {TCP} 203.0.113.9:40370 -> 10.0.0.5:22`, "192.0.2.10")
+	// When the device sends its own hostname, sender IP must not overwrite it.
+	l.ingestWithSender(context.Background(), "udp", `<134>1 2026-12-26T10:00:00Z edge-fw.example.in filterlog 1 - - 124,,,rule,igb0,match,block,in,4,0x0,,63,1,0,DF,6,tcp,60,203.0.113.9,10.0.0.5,40370,22,0,S,1,,65535,,mss`, "192.0.2.10")
+	l.flush(context.Background())
+
+	got := sink.snapshot()
+	if len(got) != 2 {
+		t.Fatalf("got %d messages, want 2", len(got))
+	}
+	if got[0].Hostname != "192.0.2.10" {
+		t.Errorf("first msg hostname = %q, want 192.0.2.10", got[0].Hostname)
+	}
+	if got[0].Firewall == nil || got[0].Firewall.Hostname != "192.0.2.10" {
+		t.Errorf("first msg firewall hostname = %+v, want 192.0.2.10", got[0].Firewall)
+	}
+	if got[0].Firewall.Product != "pfSense" {
+		t.Errorf("first msg firewall product = %q, want pfSense", got[0].Firewall.Product)
+	}
+	if got[1].Hostname != "edge-fw.example.in" {
+		t.Errorf("second msg hostname = %q, want edge-fw.example.in", got[1].Hostname)
+	}
+}

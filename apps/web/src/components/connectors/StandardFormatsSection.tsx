@@ -11,6 +11,8 @@ export interface StandardFormatEntry {
   name: string;
   category: string;
   templateId: string;
+  /** Exact inbox template_id to pre-select when minting a token. */
+  mintTemplateId: string;
   transport: string;
   summary: string;
   keywords: string[];
@@ -26,6 +28,7 @@ export const STANDARD_LOG_FORMATS: StandardFormatEntry[] = [
     name: 'pfSense & OPNsense',
     category: 'Firewall · Syslog',
     templateId: 'syslog',
+    mintTemplateId: 'syslog',
     transport: 'UDP / TCP :5514',
     summary:
       'Parses filterlog (IPv4 & IPv6), php-fpm/audit/configd events, and Suricata/Snort alerts sent over syslog.',
@@ -43,7 +46,7 @@ export const STANDARD_LOG_FORMATS: StandardFormatEntry[] = [
       'docker compose -f docker-compose.yml -f infra/compose/docker-compose.syslog.yml up -d',
     ].join('\n'),
     caveat:
-      'The syslog listener does not record the sender IP. Because pfSense omits its hostname by default, those events show no host unless enabled.',
+      'If a firewall omits its hostname (as pfSense does by default), Prahari falls back to the sender IP address. Enable sending hostnames on the firewall for friendly device names.',
     docPath: 'connectors/firewalls',
   },
   {
@@ -51,6 +54,7 @@ export const STANDARD_LOG_FORMATS: StandardFormatEntry[] = [
     name: 'Cisco, Palo Alto, FortiGate, Sophos, Check Point',
     category: 'Firewall · Syslog',
     templateId: 'syslog',
+    mintTemplateId: 'syslog',
     transport: 'UDP / TCP :5514',
     summary:
       'Native syslog parsers for Cisco ASA/FTD, Palo Alto PAN-OS (CSV), FortiGate (default), Sophos SFOS, and Check Point Log Exporter.',
@@ -90,6 +94,7 @@ export const STANDARD_LOG_FORMATS: StandardFormatEntry[] = [
     name: 'Syslog (RFC 5424 / RFC 3164)',
     category: 'Standard format',
     templateId: 'syslog',
+    mintTemplateId: 'syslog',
     transport: 'UDP / TCP :5514',
     summary:
       'Direct syslog listener for Linux hosts, proxies, load balancers, and network gear. Supports octet-counting and newline TCP framing.',
@@ -110,6 +115,7 @@ export const STANDARD_LOG_FORMATS: StandardFormatEntry[] = [
     name: 'CEF & LEEF',
     category: 'Standard format',
     templateId: 'cef-syslog / leef-syslog',
+    mintTemplateId: 'syslog',
     transport: 'UDP / TCP :5514',
     summary:
       'ArcSight Common Event Format (CEF) and IBM QRadar LEEF carried inside syslog lines. Promoted directly to OCSF Security Findings.',
@@ -126,6 +132,7 @@ export const STANDARD_LOG_FORMATS: StandardFormatEntry[] = [
     name: 'OpenTelemetry Logs (OTLP)',
     category: 'Standard format',
     templateId: 'otlp-logs',
+    mintTemplateId: 'otlp-logs',
     transport: 'HTTP /v1/logs',
     summary:
       'Accepts OTLP logs directly from OpenTelemetry Collectors, Fluent Bit, or Vector with Bearer token authentication.',
@@ -147,6 +154,7 @@ export const STANDARD_LOG_FORMATS: StandardFormatEntry[] = [
     name: 'Splunk HEC',
     category: 'Standard format',
     templateId: 'splunk-hec',
+    mintTemplateId: 'splunk-hec',
     transport: 'HTTP push',
     summary:
       'Accepts HTTP Event Collector shaped JSON payloads using a tenant-scoped inbox token — useful for forwarders that already speak HEC.',
@@ -162,6 +170,7 @@ export const STANDARD_LOG_FORMATS: StandardFormatEntry[] = [
     name: 'Suricata & Zeek',
     category: 'NDR · Push',
     templateId: 'suricata / zeek',
+    mintTemplateId: 'suricata',
     transport: 'HTTP push or Syslog',
     summary:
       'Ingest Suricata EVE JSON alerts/flows and Zeek logs over the HTTP inbox, or send Suricata alerts directly to the syslog listener.',
@@ -177,6 +186,7 @@ export const STANDARD_LOG_FORMATS: StandardFormatEntry[] = [
     name: 'Generic JSON',
     category: 'Standard format',
     templateId: 'generic-json',
+    mintTemplateId: 'generic-json',
     transport: 'HTTP push',
     summary:
       'Catch-all HTTPS/HTTP JSON endpoint for custom apps, scripts, Logstash, Vector, or Fluent Bit when no dedicated connector exists.',
@@ -190,14 +200,17 @@ export const STANDARD_LOG_FORMATS: StandardFormatEntry[] = [
 ];
 
 interface StandardFormatsSectionProps {
-  /** Show a link to /connectors#push-tokens (used on /onboarding). */
+  /** Show a link to /connectors?template=...#push-tokens (used on /onboarding). */
   showConnectorsLink?: boolean;
+  /** Callback to open InboxTokensPanel with the matching template pre-selected (used on /connectors). */
+  onMintTemplate?: (templateId: string) => void;
   /** Default expanded entry id (optional). */
   defaultExpandedId?: string | null;
 }
 
 export function StandardFormatsSection({
   showConnectorsLink = false,
+  onMintTemplate,
   defaultExpandedId = null,
 }: StandardFormatsSectionProps) {
   const [query, setQuery] = useState('');
@@ -332,11 +345,19 @@ export function StandardFormatsSection({
                     <div className="flex flex-wrap items-center gap-4 pt-1">
                       {showConnectorsLink ? (
                         <Link
-                          href="/connectors#push-tokens"
+                          href={`/connectors?template=${encodeURIComponent(entry.mintTemplateId)}#push-tokens`}
                           className="text-blue-400 hover:text-blue-300 transition-colors"
                         >
-                          Mint push token in Connectors →
+                          Mint {entry.mintTemplateId} token in Connectors →
                         </Link>
+                      ) : onMintTemplate ? (
+                        <button
+                          type="button"
+                          onClick={() => onMintTemplate(entry.mintTemplateId)}
+                          className="text-blue-400 hover:text-blue-300 transition-colors"
+                        >
+                          Mint {entry.mintTemplateId} token below ↓
+                        </button>
                       ) : (
                         <a
                           href="#push-tokens"

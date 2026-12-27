@@ -233,7 +233,7 @@ func (l *Listener) readUDP(ctx context.Context) {
 		if ctx.Err() != nil || l.stopping() {
 			return
 		}
-		n, _, err := l.udp.ReadFromUDP(buf)
+		n, addr, err := l.udp.ReadFromUDP(buf)
 		if err != nil {
 			if isClosed(err) || ctx.Err() != nil || l.stopping() {
 				return
@@ -247,11 +247,15 @@ func (l *Listener) readUDP(ctx context.Context) {
 			syslogRejected.WithLabelValues("udp", "read_error").Inc()
 			continue
 		}
+		senderIP := ""
+		if addr != nil && addr.IP != nil {
+			senderIP = addr.IP.String()
+		}
 		// One datagram is one message. A datagram carrying several
 		// newline-separated lines is non-standard but common from
 		// relays, so it is split.
 		for _, line := range strings.Split(string(buf[:n]), "\n") {
-			l.ingest(ctx, "udp", line)
+			l.ingestWithSender(ctx, "udp", line, senderIP)
 		}
 	}
 }
@@ -297,6 +301,12 @@ func (l *Listener) acceptTCP(ctx context.Context) {
 func (l *Listener) readTCPConn(ctx context.Context, conn net.Conn) {
 	defer func() { _ = conn.Close() }()
 	reader := bufio.NewReaderSize(conn, 64*1024)
+	senderIP := ""
+	if addr := conn.RemoteAddr(); addr != nil {
+		if host, _, err := net.SplitHostPort(addr.String()); err == nil {
+			senderIP = host
+		}
+	}
 
 	for {
 		if ctx.Err() != nil || l.stopping() {
@@ -319,7 +329,7 @@ func (l *Listener) readTCPConn(ctx context.Context, conn net.Conn) {
 			}
 			return
 		}
-		l.ingest(ctx, "tcp", line)
+		l.ingestWithSender(ctx, "tcp", line, senderIP)
 	}
 }
 
@@ -378,6 +388,10 @@ func (l *Listener) readFrame(reader *bufio.Reader) (string, error) {
 }
 
 func (l *Listener) ingest(ctx context.Context, transport, line string) {
+	l.ingestWithSender(ctx, transport, line, "")
+}
+
+func (l *Listener) ingestWithSender(ctx context.Context, transport, line, senderIP string) {
 	msg, err := ParseIn(line, l.cfg.Zone)
 	if err != nil {
 		if !errors.Is(err, ErrEmpty) {
@@ -388,6 +402,14 @@ func (l *Listener) ingest(ctx context.Context, transport, line string) {
 			l.mu.Unlock()
 		}
 		return
+	}
+	// Applied after ParseIn so firewall readers (e.g. pfSense Snort/Suricata)
+	// still see whether the device itself emitted a hostname.
+	if msg.Hostname == "" && senderIP != "" {
+		msg.Hostname = senderIP
+		if msg.Firewall != nil && msg.Firewall.Hostname == "" {
+			msg.Firewall.Hostname = senderIP
+		}
 	}
 	syslogMessages.WithLabelValues(transport, string(msg.Format)).Inc()
 

@@ -31,8 +31,8 @@ describe('StandardFormatsSection', () => {
       '/docs/connectors/firewalls',
     );
     expect(
-      screen.getByRole('link', { name: /Mint push token in Connectors/i }),
-    ).toHaveAttribute('href', '/connectors#push-tokens');
+      screen.getByRole('link', { name: /Mint syslog token in Connectors/i }),
+    ).toHaveAttribute('href', '/connectors?template=syslog#push-tokens');
   });
 
   it('finds CEF, LEEF, and OTLP formats', () => {
