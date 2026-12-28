@@ -11,7 +11,8 @@
     database, and the console then fails on tables that do not exist. This does
     what `make upgrade` does on Linux and macOS, which Windows has no `make` for:
 
-        1. Checks that Docker answers, the disk has room and the settings are there.
+        1. Checks that Docker answers, the disk has room, the settings are there
+           and no other program uses Prahari's ports.
         2. Gets the new release files.
         3. Downloads the new images.
         4. Backs up the database to the backups folder and reads the backup back.
@@ -25,6 +26,9 @@
 .PARAMETER MinFreeGB
     How much free space the Windows drive must have. Default: 15.
 
+.PARAMETER MovePorts
+    Move Prahari's parts off ports that other programs use. Needs Python.
+
 .PARAMETER NoFetch
     Do not get new release files. Use the ones in this folder.
 
@@ -36,6 +40,7 @@
 param(
     [ValidateRange(1, 1000)]
     [int]$MinFreeGB = 15,
+    [switch]$MovePorts,
     [switch]$NoFetch
 )
 
@@ -59,10 +64,18 @@ function Stop-Update {
 }
 
 # A port that was taken when Prahari was installed is moved by this second file.
-$compose = @('compose')
-if (Test-Path -LiteralPath 'docker-compose.ports.yml') {
-    $compose += @('-f', 'docker-compose.yml', '-f', 'docker-compose.ports.yml')
+function Get-Compose {
+    $list = @('compose')
+    if (Test-Path -LiteralPath 'docker-compose.ports.yml') {
+        $list += @('-f', 'docker-compose.yml', '-f', 'docker-compose.ports.yml')
+    }
+    # The full setup has more parts. Leaving them out would keep them on the old
+    # version, and switch off the event lake that `up-full` switches on.
+    if ($script:full) { $list += @('--profile', 'full') }
+    return $list
 }
+$full = $false
+$compose = @(Get-Compose)
 
 function Get-EnvSetting {
     param([string]$Name)
@@ -127,6 +140,69 @@ foreach ($root in @($places | ForEach-Object { [IO.Path]::GetPathRoot($_) } | So
     Write-Ok "$root has $free GB free."
 }
 
+if (@(& docker @compose --profile full ps -a --format '{{.Service}}' 2>$null) -contains 'ueba') {
+    Write-Ok 'The full setup is installed.'
+    $full = $true
+    $env:PRAHARI_LAKE_WRITER_ENABLED = 'true'
+    $env:PRAHARI_GRAPH_ENABLED = 'true'
+    $compose = @(Get-Compose)
+}
+
+# A port that another program holds stops Prahari from starting, and compose only
+# says so at the end. The separate Ollama app is the usual one.
+function Get-BusyPort {
+    $config = (& docker @compose config --format json 2>$null) -join "`n"
+    if (-not $config) { return @() }
+    try { $services = ($config | ConvertFrom-Json).services } catch { return @() }
+    $mine = @(& docker @compose ps -a --format '{{.Name}}' 2>$null)
+    # Which container publishes which port, Prahari's own and others.
+    $published = @{}
+    foreach ($line in @(& docker ps --format '{{.Names}}|{{.Ports}}' 2>$null)) {
+        $part = "$line".Split('|', 2)
+        if ($part.Count -lt 2) { continue }
+        foreach ($match in [regex]::Matches($part[1], ':(\d+)->')) { $published[[int]$match.Groups[1].Value] = $part[0] }
+    }
+    $listening = @([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners())
+    $busy = @()
+    foreach ($service in $services.PSObject.Properties) {
+        foreach ($entry in @($service.Value.ports)) {
+            if (-not $entry -or -not $entry.published) { continue }
+            $port = [int]$entry.published
+            # Somebody on another address of this computer is not in the way.
+            $address = "$($entry.host_ip)"
+            $inTheWay = @($listening | Where-Object {
+                $_.Port -eq $port -and ($address -in @('', '0.0.0.0') -or "$($_.Address)" -in @('0.0.0.0', '::', $address)) })
+            if ($inTheWay.Count -eq 0) { continue }
+            $holder = $published[$port]
+            if ($holder -and $mine -contains $holder) { continue }
+            if (-not $holder -and (Get-Command Get-NetTCPConnection -ErrorAction SilentlyContinue)) {
+                $owner = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+                if ($owner) { $holder = (Get-Process -Id $owner.OwningProcess -ErrorAction SilentlyContinue).ProcessName }
+                # Docker itself, letting go of a container that has just stopped.
+                if ($holder -in @('com.docker.backend', 'wslrelay', 'vpnkit')) { continue }
+            }
+            if (-not $holder) { $holder = 'another program' }
+            $busy += "Port $port, which Prahari needs for $($service.Name), is used by $holder."
+        }
+    }
+    return $busy
+}
+$busy = @(Get-BusyPort)
+if ($busy.Count -gt 0 -and $MovePorts) {
+    $python = @('py', 'python', 'python3') | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
+    if (-not $python) { Stop-Update 'Moving ports needs Python, which is not installed.' $busy }
+    & $python scripts/resolve_port_conflicts.py
+    if ($LASTEXITCODE -ne 0) { Stop-Update 'The ports could not be moved.' $busy }
+    $compose = @(Get-Compose)
+    $busy = @(Get-BusyPort)
+}
+if ($busy.Count -gt 0) {
+    Stop-Update 'Another program uses a port that Prahari needs.' ($busy + @(
+        'Close that program, and if it starts with Windows, turn that off: Settings, Apps, Startup.',
+        'Then run this again. To keep it and give Prahari another port:  .\update.cmd -MovePorts'))
+}
+Write-Ok 'The ports are free.'
+
 # ── 2. The release files ───────────────────────────────────────────────────
 
 if (-not $NoFetch -and (Test-Path -LiteralPath '.git')) {
@@ -143,7 +219,7 @@ if (-not $NoFetch -and (Test-Path -LiteralPath '.git')) {
     }
     if ((& git rev-parse HEAD) -ne $before) {
         # This script may be one of the files that changed.
-        & (Join-Path $PSScriptRoot 'update.ps1') -MinFreeGB $MinFreeGB -NoFetch
+        & (Join-Path $PSScriptRoot 'update.ps1') -MinFreeGB $MinFreeGB -MovePorts:$MovePorts -NoFetch
         exit $LASTEXITCODE
     }
     Write-Ok 'The files are up to date.'

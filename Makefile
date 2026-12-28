@@ -521,7 +521,7 @@ llm-reload:
 # bucket still gets the protection that matters for the operation they are
 # about to perform.
 _upgrade_backup:
-	@mkdir -p backups
+	@mkdir -p backups && chmod 700 backups
 	@$(COMPOSE) up -d postgres >/dev/null 2>&1 || true
 	@$(MAKE) --no-print-directory _wait_postgres
 	@out="backups/pre-upgrade-$$(date -u +%Y%m%dT%H%M%SZ).sql.gz"; \

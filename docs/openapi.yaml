@@ -3504,6 +3504,31 @@ paths:
                 title: Response List Catalog Api V1 Connectors Catalog Get
       security:
       - HTTPBearer: []
+  /api/v1/connectors/syslog/status:
+    get:
+      tags:
+      - connectors
+      summary: Syslog Listener Status
+      description: 'Read live syslog listener counters from the ingest service''s
+        /readyz.
+
+
+        Never fabricates zeros: when ingest is unreachable or the detail string
+
+        does not carry counters, ``received`` and ``rejected`` are ``null``.'
+      operationId: syslog_listener_status_api_v1_connectors_syslog_status_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Syslog Listener Status Api V1 Connectors Syslog Status
+                  Get
+      security:
+      - HTTPBearer: []
   /api/v1/connectors/health:
     get:
       tags:

@@ -146,7 +146,7 @@ demo. Set `PRAHARI_DEMO_MODE=false` to override it without rebuilding.
 
 `consoleVersion` is the version the **image** was built from, which is not
 necessarily the version of the repository you cloned: `latest` is a moving tag
-and can lag a release. If it disagrees with `VERSION`, upgrade with `make upgrade`,
+and can lag a release. If it disagrees with `VERSION`, upgrade with `./update.sh`,
 or `.\update.cmd` on Windows. Pulling the images alone leaves the database behind; see
 [Upgrades](../operations/upgrades.md).
 

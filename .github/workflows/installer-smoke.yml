@@ -39,6 +39,8 @@ on:
       - 'install.ps1'
       - 'uninstall.sh'
       - 'uninstall.ps1'
+      - 'update.sh'
+      - 'tests/test_unix_update.py'
       - 'update.ps1'
       - 'update.cmd'
       - 'tests/test_windows_update.py'
@@ -74,6 +76,7 @@ jobs:
           shellcheck --version
           shellcheck install.sh
           shellcheck uninstall.sh
+          shellcheck update.sh
           shellcheck scripts/install/preflight.sh
 
       - name: bash -n parse-only check
@@ -83,6 +86,7 @@ jobs:
           # would explode on macOS bash 3.2).
           bash -n install.sh
           bash -n uninstall.sh
+          bash -n update.sh
           bash -n scripts/install/preflight.sh
 
       - name: Bash 3.2 compatibility (macOS-style) parse
@@ -294,6 +298,18 @@ jobs:
             '
           )
           docker start --attach "$cid"
+
+  update-macos:
+    name: update.sh on the bash that macOS ships
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'pytest>=8,<9'
+      - run: /bin/bash --version | head -1 && PATH="/bin:$PATH" python -m pytest tests/test_unix_update.py -q
 
   update-windows:
     name: update.ps1 on Windows PowerShell 5.1 and 7

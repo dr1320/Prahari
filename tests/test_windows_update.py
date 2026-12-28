@@ -13,8 +13,10 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -41,6 +43,10 @@ elif "SELECT 1" in args: print("1")
 elif "ls migrations" in line: print("\n".join(state["image"]))
 elif "app.scripts.run_migrations" in args: state["applied"] = state["image"]; save()
 elif "prahari_schema_migrations" in line: print("\n".join(state["applied"]))
+elif " config " in line: print(json.dumps(state["config"]))
+elif line.startswith("docker ps"): print("\n".join(state["docker_ps"]))
+elif "{{.Name}}" in line: print("\n".join(state["names"]))
+elif args[-1:] == ["{{.Service}}"]: print("\n".join(state["full"]))
 elif " cp " in line: pathlib.Path(args[-1]).write_bytes(b"x" * state["dump_bytes"])
 elif " ps " in line: print("\n".join(state["services"]))
 elif "info" in args: print("noise on stderr", file=sys.stderr)
@@ -68,6 +74,10 @@ class Update:
             "image": ["001_a.sql", "002_b.sql"],
             "applied": ["001_a.sql"],
             "dump_bytes": 10,
+            "config": {"services": {"api": {}}},
+            "docker_ps": [],
+            "names": ["prahari-ollama"],
+            "full": [],
             "services": ["api|running|healthy|0", "ollama-pull|exited||0", "litellm|exited||1"],
         }
 
@@ -186,6 +196,44 @@ def test_moved_ports_stay_moved(update: Update) -> None:
     (update.home / "docker-compose.ports.yml").write_text("services: {}\n")
     assert update.run().returncode == 0
     assert all("docker-compose.ports.yml" in c for c in update.calls if c.startswith("docker compose"))
+
+
+@pytest.fixture
+def taken() -> Iterator[int]:
+    """A port that this test itself holds, as the Ollama app holds 11434."""
+    with socket.socket() as held:
+        held.bind(("127.0.0.1", 0))
+        held.listen()
+        yield held.getsockname()[1]
+
+
+def _config(port: int, address: str = "127.0.0.1") -> dict[str, object]:
+    ports = [{"target": 11434, "published": str(port), "host_ip": address}]
+    return {"services": {"api": {}, "ollama": {"ports": ports}}}
+
+
+def test_a_port_another_program_holds_is_named_before_anything_changes(update: Update, taken: int) -> None:
+    result = update.run(config=_config(taken))
+    assert result.returncode == 1, result.stdout + result.stderr
+    assert f"Port {taken}, which Prahari needs for ollama, is used by" in result.stdout and "-MovePorts" in result.stdout
+    assert not update.ran("git pull") and not update.ran("compose pull")
+
+
+def test_another_projects_container_is_named(update: Update, taken: int) -> None:
+    result = update.run(config=_config(taken), docker_ps=[f"their-ollama|127.0.0.1:{taken}->11434/tcp"])
+    assert result.returncode == 1 and "is used by their-ollama" in result.stdout
+
+
+def test_praharis_own_running_parts_are_not_in_its_way(update: Update, taken: int) -> None:
+    result = update.run(config=_config(taken), docker_ps=[f"prahari-ollama|127.0.0.1:{taken}->11434/tcp"])
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_the_full_setup_is_updated_whole(update: Update) -> None:
+    result = update.run(full=["api", "ueba"])
+    assert result.returncode == 0, result.stdout + result.stderr
+    for step in ("pull", "up -d"):
+        assert f"docker compose --profile full {step}" in update.calls
 
 
 def test_the_script_is_readable_to_windows_powershell() -> None:

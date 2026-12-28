@@ -1060,7 +1060,7 @@ def create_application() -> FastAPI:
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             content={
                 "detail": "The database has not been upgraded for this version of Prahari. An administrator has to run "
-                "update.cmd (Windows) or make upgrade (Linux and macOS) in the Prahari folder. No data is lost."
+                "update.cmd (Windows) or ./update.sh (Linux and macOS) in the Prahari folder. No data is lost."
             },
         )
 

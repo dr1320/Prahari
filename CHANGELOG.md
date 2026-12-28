@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Update on Linux and macOS with one command.** `./update.sh` gets the new release, checks
+  the disk, runs `make upgrade` and removes the images of earlier versions, which filled
+  the disk over time. It recognises the full setup and updates all of it.
+
+### Changed
+
+- **`update.cmd` checks the ports first.** Another program on a port that Prahari needs,
+  such as the Ollama app, stopped an update near its end. It is now named at the start,
+  and `-MovePorts` gives Prahari another port. The full setup is updated whole here too.
+- The `backups` folder on Linux and macOS can only be read by the user who owns it.
+
 ## [25.5.1] - 2026-12-27
 
 ### Added

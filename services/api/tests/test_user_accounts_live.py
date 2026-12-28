@@ -183,7 +183,7 @@ async def test_a_database_nobody_upgraded_says_so(world: World) -> None:
         await world.sql("DELETE FROM prahari_schema_migrations WHERE name = :n", n=newest)
         answer = await world.signin(world.admin, ADMIN_SIGNIN)
         assert answer.status_code == 503, answer.text
-        assert "update.cmd" in answer.json()["detail"] and "make upgrade" in answer.json()["detail"]
+        assert "update.cmd" in answer.json()["detail"] and "./update.sh" in answer.json()["detail"]
     finally:
         await world.sql("ALTER TABLE users RENAME COLUMN hidden TO temporary_password_expires_at")
         await world.sql("INSERT INTO prahari_schema_migrations (name) VALUES (:n) ON CONFLICT DO NOTHING", n=newest)

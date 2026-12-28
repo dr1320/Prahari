@@ -53,6 +53,26 @@ Run through this list every time:
 4. **Confirm a maintenance window** for the API service. Migrations run inside a single transaction where possible; minor releases typically take seconds, major releases can take minutes on large `audit_log` tables.
 5. **Stage first.** If you operate a non-production tenant on the same code as production, upgrade it first and let it run for a day before promoting.
 
+## Linux and macOS: one command
+
+In the Prahari folder:
+
+```bash
+./update.sh
+```
+
+It checks that Docker answers and the disk has room, gets the new release, runs
+`make upgrade`, which is described below, and removes the images of earlier versions.
+The backup is in the `backups` folder. If something is wrong first, it stops with the
+reason and leaves the running version as it was.
+
+- **Coming from v25.5.1 or older?** The script is not there yet. Run `git pull` once,
+  then `./update.sh`.
+- **"has … GB free".** An update needs about 15 GB. To accept less:
+  `MIN_FREE_GB=8 ./update.sh`.
+- **The full setup** (`make up-full`) is recognised and updated whole.
+- It needs `make`, `python3` and `git`.
+
 ## Windows: one command
 
 In the Prahari folder, double-click `update.cmd`, or in PowerShell:
@@ -71,6 +91,11 @@ safe.
   then `.\update.cmd`.
 - **"has … GB free".** An update needs about 15 GB on the drive where Docker keeps its
   data, usually C. Afterwards the script removes the images of earlier versions.
+- **"Another program uses a port that Prahari needs".** The message names the program.
+  The separate Ollama app is the usual one, on port 11434: close it, and turn it off
+  under **Settings → Apps → Startup**. To keep it, run `.\update.cmd -MovePorts`, which
+  gives Prahari another port. After that, start Prahari with `.\update.cmd -NoFetch`, or
+  add `-f docker-compose.yml -f docker-compose.ports.yml` to `docker compose` commands.
 - **Do not use `docker compose pull` and `docker compose up -d` alone.** They start the
   new program on the old database. The console then says that the database has not been
   upgraded. `.\update.cmd` repairs that, and no data is lost.
