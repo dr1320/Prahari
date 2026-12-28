@@ -44,6 +44,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import time
 import uuid
@@ -771,13 +772,14 @@ async def _call_llm_for_summary(
         # T2.3 — the contract runs before the request. The user message is a
         # JSON dump of the alert, so this is the API's most direct path for
         # raw event data to reach a third party.
+        explain_timeout = float(os.getenv("PRAHARI_EXPLAIN_TIMEOUT_SECONDS") or "60.0")
         payload = await safe_chat_completions_request(
             api_key=llm_config.api_key or "prahari-no-auth",
             model=llm_config.model,
             messages=messages,
             url=url,
-            timeout=20.0,
-            max_tokens=360,
+            timeout=explain_timeout,
+            max_tokens=512,
             daybreak_blue=llm_config.daybreak_blue,
         )
     except LLMContractViolation as exc:
@@ -793,13 +795,15 @@ async def _call_llm_for_summary(
             error=f"llm_contract_violation: {exc.reason}",
         )
     except Exception as exc:  # noqa: BLE001
+        err_msg = str(exc).strip() or exc.__class__.__name__
+        logger.warning("explain.llm_call_failed model=%s error=%s", llm_config.model, err_msg)
         return _LlmCallResult(
             text=None,
             model=llm_config.model,
             prompt_tokens=0,
             completion_tokens=0,
             latency_ms=(time.monotonic() - started) * 1000.0,
-            error=str(exc),
+            error=err_msg,
         )
 
     usage = payload.get("usage") or {}
