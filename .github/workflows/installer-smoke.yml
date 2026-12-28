@@ -99,6 +99,23 @@ jobs:
           BASH_COMPAT=3.1 bash -n install.sh
           BASH_COMPAT=3.1 bash -n scripts/install/preflight.sh
 
+  update-unix:
+    name: update.sh on this bash and on 3.2, which macOS ships
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'pytest>=8,<9'
+      - run: python -m pytest tests/test_unix_update.py -q
+      - run: |
+          docker run --rm -v "$PWD:/src:ro" -w /src bash:3.2 sh -c '
+            apk add -q python3 py3-pytest git &&
+            bash --version | head -1 &&
+            python3 -m pytest -q -p no:cacheprovider tests/test_unix_update.py'
+
   lint-powershell:
     name: Lint PowerShell (PSScriptAnalyzer + parse)
     runs-on: windows-latest
@@ -298,18 +315,6 @@ jobs:
             '
           )
           docker start --attach "$cid"
-
-  update-macos:
-    name: update.sh on the bash that macOS ships
-    runs-on: macos-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-        with:
-          python-version: '3.11'
-      - run: python -m pip install 'pytest>=8,<9'
-      - run: /bin/bash --version | head -1 && PATH="/bin:$PATH" python -m pytest tests/test_unix_update.py -q
 
   update-windows:
     name: update.ps1 on Windows PowerShell 5.1 and 7
