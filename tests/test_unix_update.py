@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -103,7 +104,7 @@ def test_the_full_setup_is_upgraded_whole(update: Update) -> None:
         ({"fail": ["git pull"]}, "could not be fetched"),
     ],
 )
-def test_it_stops_before_the_upgrade_when_something_is_wrong(update: Update, state: dict[str, object], says: str) -> None:
+def test_it_stops_before_the_upgrade_when_something_is_wrong(update: Update, state: dict[str, Any], says: str) -> None:
     result = update.run(**state)
     assert result.returncode == 1 and says in result.stderr, result.stdout + result.stderr
     assert not [c for c in update.calls if c.startswith("make")]
