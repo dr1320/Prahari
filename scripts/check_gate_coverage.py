@@ -52,6 +52,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import functools
 import json
 import re
 import sys
@@ -516,6 +517,8 @@ _COMMENT_LINE = re.compile(r"^[ \t]*#.*$", re.MULTILINE)
 _TRIPLE_QUOTED = re.compile(r'"""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\'')
 
 
+# Asked for the same few hundred files once per script, which took minutes.
+@functools.cache
 def _without_prose(text: str) -> str:
     """``text`` with comments and triple-quoted blocks removed.
 
@@ -538,6 +541,8 @@ def _references(script: str, text: str) -> bool:
     """Whether `text` invokes or imports `script` (a bare filename)."""
     text = _without_prose(text)
     stem = script[:-3] if script.endswith(".py") else script
+    if stem not in text:  # every pattern below contains it
+        return False
     return any(
         re.search(pattern, text)
         for pattern in (
