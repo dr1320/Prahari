@@ -120,10 +120,8 @@ DELIBERATE_DEFAULTS: dict[str, str] = {
         "editing a mounted file; it is surfaced here because CPU-only inference "
         "on the bundled model is the deployment that has to raise it"
     ),
-    "TAXII_FEEDS": "a real public MITRE ATT&CK TAXII endpoint",
     "CISA_KEV_ENABLED": "a boolean",
     "ABUSE_CH_ENABLED": "a boolean",
-    "CYBLE_BASE_URL": "a real vendor API base URL",
     "ANOMALI_BASE_URL": "a real vendor API base URL",
     "CROWDSTRIKE_BASE_URL": "a real vendor API base URL",
     "SPLUNK_PORT": "the Splunk management port",

@@ -93,20 +93,44 @@ class OpenSearchStore:
     Manages index creation and provides bulk upsert methods.
     """
 
-    def __init__(self, client: AsyncOpenSearch, *, number_of_replicas: int = 0) -> None:
+    def __init__(self, client: AsyncOpenSearch, *, number_of_replicas: int | None = None) -> None:
         self._os = client
-        self._number_of_replicas = max(0, number_of_replicas)
+        # A copy can only live on a second node. OpenSearch's own default of one
+        # leaves a single-node installation "yellow" for good, and a fixed zero
+        # would take the copy away from a cluster that has room for it.
+        self._replicas: dict[str, Any] = (
+            {"auto_expand_replicas": "0-1"}
+            if number_of_replicas is None
+            else {"auto_expand_replicas": "false", "number_of_replicas": number_of_replicas}
+        )
+        self._explicit = number_of_replicas is not None
 
     async def initialize(self) -> None:
-        """Create indices if they don't exist."""
-        index_settings = {
-            "number_of_shards": 1,
-            "number_of_replicas": self._number_of_replicas,
-        }
+        """Create the indices, or bring the replica setting of existing ones up to date."""
+        index_settings = {"number_of_shards": 1, **self._replicas}
         for index, mapping in [(_IOC_INDEX, _IOC_MAPPING), (_ACTOR_INDEX, _ACTOR_MAPPING)]:
             if not await self._os.indices.exists(index=index):
                 await self._os.indices.create(index=index, body={**mapping, "settings": index_settings})
-                logger.info("Created OpenSearch index", index=index, number_of_replicas=self._number_of_replicas)
+                logger.info("Created OpenSearch index", index=index, **self._replicas)
+            else:
+                await self._update_replicas(index)
+
+    async def _update_replicas(self, index: str) -> None:
+        """Indices from before the setting existed kept OpenSearch's default of one copy."""
+        try:
+            answer = await self._os.indices.get_settings(index=index)
+            for name, body in answer.items():
+                current = body["settings"]["index"]
+                wanted = {k: str(v) for k, v in self._replicas.items()}
+                if all(current.get(k, "false") == v for k, v in wanted.items()):
+                    continue
+                # Without an explicit setting, a number somebody chose is left alone.
+                if not self._explicit and current.get("number_of_replicas") != "1":
+                    continue
+                await self._os.indices.put_settings(index=name, body={"index": self._replicas})
+                logger.info("Updated the replicas of an OpenSearch index", index=name, **self._replicas)
+        except Exception as exc:  # noqa: BLE001 - the index works without it
+            logger.warning("Could not update the replicas of an OpenSearch index", index=index, error=str(exc))
 
     async def bulk_index_iocs(self, iocs: list[dict[str, Any]]) -> BulkIndexOutcome:
         """Bulk upsert IOCs into OpenSearch.

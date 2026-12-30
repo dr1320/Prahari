@@ -34,7 +34,7 @@ import pytest
 from app.services import responsibility as resp
 from app.services import service_review as sr
 from app.services.escalation_router import _severity_at_or_above
-from app.services.shift_handoff import GENERATION_GRACE, ShiftConfigError, latest_ended_occurrence, validate_timezone
+from app.services.shift_handoff import GENERATION_GRACE, ShiftConfigError, latest_ended_occurrence, validate_hours, validate_timezone
 
 TENANT = uuid.UUID("aaaaaaaa-0000-0000-0000-00000000000a")
 PARENT = uuid.UUID("bbbbbbbb-0000-0000-0000-00000000000b")
@@ -144,6 +144,16 @@ class TestPartyResolution:
         result.scalar_one_or_none.return_value = None
         db.execute = AsyncMock(return_value=result)
         assert await resp.party_for(db, caller_home_tenant=uuid.uuid4(), target_tenant=TENANT) == "provider"
+
+
+class TestShiftHours:
+    def test_a_shift_covers_some_time_on_some_day(self) -> None:
+        validate_hours(start_minute=1320, end_minute=360, weekdays=[5])
+        with pytest.raises(ShiftConfigError, match="same time"):
+            validate_hours(start_minute=480, end_minute=480, weekdays=[1])
+        for days in ([], [0], [8]):
+            with pytest.raises(ShiftConfigError, match="weekdays"):
+                validate_hours(start_minute=480, end_minute=960, weekdays=days)
 
 
 class TestShiftOccurrences:

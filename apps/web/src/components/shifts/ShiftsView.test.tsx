@@ -132,4 +132,16 @@ describe('ShiftsView', () => {
     expect(await screen.findByText('08:00–17:00 · Asia/Kolkata')).toBeInTheDocument();
     expect(screen.getByText('disabled')).toBeInTheDocument();
   });
+
+  it('refuses a shift that covers no time', async () => {
+    apiFetchMock.mockResolvedValueOnce(jsonResponse([])).mockResolvedValueOnce(jsonResponse([]));
+    render(<ShiftsView />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Add shift' }));
+    fireEvent.change(screen.getByLabelText('Shift name'), { target: { value: 'Night' } });
+    fireEvent.change(screen.getByLabelText('End time'), { target: { value: '08:00' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create shift' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('starts and ends at the same time');
+    expect(apiFetchMock).toHaveBeenCalledTimes(2);
+  });
 });

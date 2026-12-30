@@ -176,6 +176,10 @@ function ShiftForm({ initial, saving, error, onCancel, onSubmit }: ShiftFormProp
       setLocalError('Enter valid start and end times (HH:MM).');
       return;
     }
+    if (startMinute === endMinute) {
+      setLocalError('The shift starts and ends at the same time. For a whole day, use 00:00 to 23:59.');
+      return;
+    }
     if (weekdays.length === 0) {
       setLocalError('Select at least one weekday.');
       return;

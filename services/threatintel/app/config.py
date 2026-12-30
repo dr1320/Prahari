@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any
 
-from pydantic import AliasChoices, Field, field_validator
+from pydantic import AliasChoices, BeforeValidator, Field, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
@@ -34,7 +34,8 @@ class Settings(BaseSettings):
     OPENSEARCH_PORT: int = 9200
     OPENSEARCH_USER: str = ""
     OPENSEARCH_PASSWORD: str = ""
-    OPENSEARCH_NUMBER_OF_REPLICAS: int = 0
+    # Empty: none on a single node, one as soon as the cluster has a second.
+    OPENSEARCH_NUMBER_OF_REPLICAS: Annotated[Annotated[int, Field(ge=0)] | None, BeforeValidator(lambda v: None if v == "" else v)] = None
 
     # Qdrant
     QDRANT_HOST: str = "qdrant"

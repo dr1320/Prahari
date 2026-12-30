@@ -7,7 +7,7 @@ settings:
 overrides:
   postcss: ^8.5.23
   decode-uri-component: ^0.5.1
-  node-forge: '>=1.4.4'
+  node-forge: '>=1.5.0 <2'
   uuid: ^11.1.1
   image-size: '>=2.0.4 <3'
   shell-quote: '>=1.11.0'
@@ -22,12 +22,15 @@ overrides:
   semver@>=7.0.0 <7.8.6: '>=7.8.6 <8'
   semver@>=6.0.0 <6.3.2: '>=6.3.2 <7'
   vite@>=8.3.0 <8.3.7: '>=8.3.7 <8.4.0'
-  tar: '>=8.0.2 <9'
+  tar: '>=8.2.2 <9'
 
 patchedDependencies:
   '@expo/cli@54.0.27':
     hash: gjzss5cm2g6d6kk4zlaofbzbce
     path: patches/@expo__cli@54.0.27.patch
+  metro@0.83.3:
+    hash: 3vpdjm4dl7ikgaz6oayr2csoi4
+    path: patches/metro@0.83.3.patch
 
 importers:
 
@@ -1200,7 +1203,7 @@ packages:
       glob: 15.0.0
       lan-network: 0.2.1
       minimatch: 11.0.10
-      node-forge: 1.4.4
+      node-forge: 1.6.0
       npm-package-arg: 11.0.3
       ora: 3.4.0
       picomatch: 4.0.7
@@ -1221,7 +1224,7 @@ packages:
       source-map-support: 0.5.21
       stacktrace-parser: 0.1.11
       structured-headers: 0.4.1
-      tar: 8.2.1
+      tar: 8.2.3
       terminal-link: 2.1.1
       undici: 6.29.1
       wrap-ansi: 7.0.0
@@ -1238,7 +1241,7 @@ packages:
   /@expo/code-signing-certificates@0.0.6:
     resolution: {integrity: sha512-iNe0puxwBNEcuua9gmTGzq+SuMDa0iATai1FlFTMHJ/vUmKvN/V//drXoLJkVb5i5H3iE/n/qIJxyoBnXouD0w==}
     dependencies:
-      node-forge: 1.4.4
+      node-forge: 1.6.0
     dev: false
 
   /@expo/config-plugins@54.0.5:
@@ -1438,7 +1441,7 @@ packages:
   /@expo/metro@54.2.0:
     resolution: {integrity: sha512-h68TNZPGsk6swMmLm9nRSnE2UXm48rWwgcbtAHVMikXvbxdS41NDHHeqg1rcQ9AbznDRp6SQVC2MVpDnsRKU1w==}
     dependencies:
-      metro: 0.83.3
+      metro: 0.83.3(patch_hash=3vpdjm4dl7ikgaz6oayr2csoi4)
       metro-babel-transformer: 0.83.3
       metro-cache: 0.83.3
       metro-cache-key: 0.83.3
@@ -4823,7 +4826,7 @@ packages:
       connect: 3.7.0
       flow-enums-runtime: 0.0.6
       jest-validate: 29.7.0
-      metro: 0.83.3
+      metro: 0.83.3(patch_hash=3vpdjm4dl7ikgaz6oayr2csoi4)
       metro-cache: 0.83.3
       metro-core: 0.83.3
       metro-runtime: 0.83.3
@@ -5052,7 +5055,7 @@ packages:
       '@babel/parser': 7.29.9
       '@babel/types': 7.29.8
       flow-enums-runtime: 0.0.6
-      metro: 0.83.3
+      metro: 0.83.3(patch_hash=3vpdjm4dl7ikgaz6oayr2csoi4)
       metro-babel-transformer: 0.83.3
       metro-cache: 0.83.3
       metro-cache-key: 0.83.3
@@ -5089,7 +5092,7 @@ packages:
       - utf-8-validate
     dev: false
 
-  /metro@0.83.3:
+  /metro@0.83.3(patch_hash=3vpdjm4dl7ikgaz6oayr2csoi4):
     resolution: {integrity: sha512-+rP+/GieOzkt97hSJ0MrPOuAH/jpaS21ZDvL9DJ35QYRDlQcwzcvUlGUf79AnQxq/2NPiS/AULhhM4TKutIt8Q==}
     engines: {node: '>=20.19.4'}
     hasBin: true
@@ -5139,6 +5142,7 @@ packages:
       - supports-color
       - utf-8-validate
     dev: false
+    patched: true
 
   /metro@0.83.8:
     resolution: {integrity: sha512-ZbJDJCDlvv0O3QHVbhZkyP2/DtebfEoDZ3wVyYHgu6Uoy6DmmE/bis6lIDBYh+kWPuaueJDegyutPjkIBLtZDQ==}
@@ -5305,8 +5309,8 @@ packages:
     resolution: {integrity: sha512-SrQrok4CATudVzBS7coSz26QRSmlK9TzzoFbeKfcPBUFPjcQM9Rqvr/DlJkOrwI/0KcgvMub1n1g5Jt9EgRn4A==}
     dev: false
 
-  /node-forge@1.4.4:
-    resolution: {integrity: sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==}
+  /node-forge@1.6.0:
+    resolution: {integrity: sha512-MB+160A8MGJsG0/G+C7SGrCWEsgVwEjEREP5IVhzAQjXZjOkxAffAI3PkS7ZzWgwR3goxvSmh+AC7udl/1T0dA==}
     engines: {node: '>= 6.13.0'}
     dev: false
 
@@ -6292,8 +6296,8 @@ packages:
     engines: {node: '>= 0.4'}
     dev: false
 
-  /tar@8.2.1:
-    resolution: {integrity: sha512-UEFA/1FvBZJDftJjqng+aNGmjCOno9kKg2dpKeXDFwn08CwPCfkPOsVj1ChABiMDs/BMPvRMo11KAsKAxh+C5A==}
+  /tar@8.2.3:
+    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
     engines: {node: '>=22'}
     dev: false
 

@@ -73,6 +73,9 @@ logger = logging.getLogger(__name__)
 # stale rules that haven't been triggered in a year. Capped at 5k
 # alerts so a chatty rule can't blow up the explain endpoint.
 _FP_RATE_LOOKBACK_DAYS = 90
+
+# Seconds. A local model on a computer without a graphics card needs most of it.
+EXPLAIN_TIMEOUT_DEFAULT = 60.0
 _FP_RATE_SAMPLE_CAP = 5_000
 
 # Max number of contributing events we surface from the alert. The
@@ -680,6 +683,15 @@ class _LlmCallResult:
     error: str | None
 
 
+def explain_timeout_seconds() -> float:
+    """How long to wait for the model. Anything but a positive number is the default."""
+    try:
+        seconds = float(os.getenv("PRAHARI_EXPLAIN_TIMEOUT_SECONDS") or EXPLAIN_TIMEOUT_DEFAULT)
+    except ValueError:
+        return EXPLAIN_TIMEOUT_DEFAULT
+    return seconds if 0 < seconds < float("inf") else EXPLAIN_TIMEOUT_DEFAULT
+
+
 async def _call_llm_for_summary(
     *,
     alert: Alert,
@@ -772,13 +784,12 @@ async def _call_llm_for_summary(
         # T2.3 — the contract runs before the request. The user message is a
         # JSON dump of the alert, so this is the API's most direct path for
         # raw event data to reach a third party.
-        explain_timeout = float(os.getenv("PRAHARI_EXPLAIN_TIMEOUT_SECONDS") or "60.0")
         payload = await safe_chat_completions_request(
             api_key=llm_config.api_key or "prahari-no-auth",
             model=llm_config.model,
             messages=messages,
             url=url,
-            timeout=explain_timeout,
+            timeout=explain_timeout_seconds(),
             max_tokens=512,
             daybreak_blue=llm_config.daybreak_blue,
         )

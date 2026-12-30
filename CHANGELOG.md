@@ -20,6 +20,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and `-MovePorts` gives Prahari another port. The full setup is updated whole here too.
 - The `backups` folder on Linux and macOS can only be read by the user who owns it.
 
+### Fixed
+
+- **The phone app can be built again.** A package update in v24.5.0 stopped the bundler, and
+  only a debug build was checked. Both the Android and the iOS bundle are now part of the check.
+- **A shift that covers no time is refused**, when it is made and when it is changed. Changing a
+  shift could also leave it with no days.
+- **`PRAHARI_EXPLAIN_TIMEOUT_SECONDS` reaches the API**, and a value that is not a number no
+  longer stops the explanation.
+- **The indicator index is "green" on a single node**, also when it was made by an earlier
+  version. A cluster with more nodes keeps its copy. `OPENSEARCH_NUMBER_OF_REPLICAS` sets a number.
+- `.env.example` named a TAXII setting that nothing read. It now has the ones that are.
+
+### Security
+
+- The phone app uses node-forge 1.6.0 and tar 8.2.3, which clears its eight open advisories.
+
 ## [25.5.1] - 2026-12-27
 
 ### Added

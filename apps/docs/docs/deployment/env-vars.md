@@ -325,6 +325,7 @@ Source: [`services/agents/app/`](https://github.com/dr1320/Prahari/tree/main/ser
 | `LLM_GATEWAY_URL` | `http://litellm:4000/v1` (set by compose) | In-network URL of the bundled LiteLLM gateway. Both resolvers read it for any `prahari-<role>` alias — an alias resolves nowhere else. A concrete `PRAHARI_MODEL_PIN_<ROLE>` is left pointing at its provider. |
 | `LITELLM_MASTER_KEY` | `sk-prahari-local` in compose | Bearer Prahari sends when it routes to the gateway itself. Resolved *with* the URL, so a provider key is never sent to the gateway (it rejects one). |
 | `PRAHARI_LITELLM_REQUEST_TIMEOUT` | `300` (seconds, set by compose) | How long the gateway waits on one generation before giving up. It was 60 before Gemma 4 became the default, and an `.env` made then still says so: raise it. Raise it further when the bundled local model is doing CPU-only inference and long generations are timing out; the Settings → Deployment & AI panel reports **Degraded** when recent calls are failing, which is the signal to turn this up. Compose must always pass a value — an unset variable resolves to `None` inside the gateway, which then serves `/health/liveliness` 200 while failing every completion. |
+| `PRAHARI_EXPLAIN_TIMEOUT_SECONDS` | `60` | How long the console's alert explanation waits for the model. After that it shows the explanation without the model's text. Raise it, up to 110, if a slow computer needs longer. |
 | `PRAHARI_LLM_LOCAL_MODEL` | `gemma4:e4b-it-q4_K_M` | The bundled local model: what Ollama downloads and what the gateway routes to. `qwen3:4b-instruct-2507-q4_K_M` needs about half the memory. See [Which model](../operations/where-the-model-runs.md#which-model). |
 | `OLLAMA_KEEP_ALIVE` | `-1` | How long the bundled Ollama keeps the model in memory after a request. `-1` is always. `5m` gives the memory back when idle, and the next alert then waits for the model to load. |
 | `PRAHARI_LLM_THINKING` | _(unset)_ | Whether a model reasons before it answers. Unset, an Ollama model answers directly and any other keeps its provider's default. `on` allows reasoning, which wants a GPU: on four CPU cores Gemma 4 took 142 seconds an alert with it and 24 without. `off` asks every model to skip it. gpt-oss always reasons. |
@@ -604,6 +605,16 @@ All variables use the `PURPLE_TEAM_` prefix.
 | `OPENCTI_TOKEN` | empty | The API token of an OpenCTI user with read access. |
 | `OPENCTI_VERIFY_SSL` | `true` | `false` accepts a self-signed certificate. |
 | `OPENCTI_POLL_INTERVAL` | `1800` | Seconds between reads. |
+| `MISP_POLL_INTERVAL` | `1800` | Seconds between reads. |
+| `TAXII_URL` | empty | Address of a TAXII 2.1 server. Read only when `TAXII_COLLECTION_IDS` is set too. |
+| `TAXII_API_ROOT` | empty | The API root on that server. |
+| `TAXII_COLLECTION_IDS` | empty | The collections to read, with commas between them. |
+| `TAXII_USERNAME`, `TAXII_PASSWORD` | empty | If the server asks for them. |
+| `TAXII_POLL_INTERVAL` | `900` | Seconds between reads. |
+| `OTX_API_KEY` | empty | An AlienVault OTX key. Empty means OTX is not read. |
+| `OTX_POLL_INTERVAL` | `1800` | Seconds between reads. |
+| `CISA_KEV_POLL_INTERVAL` | `86400` | Seconds between reads of the CISA Known Exploited Vulnerabilities list. |
+| `OPENSEARCH_NUMBER_OF_REPLICAS` | empty | Copies of the indicator index. Empty keeps none on a single node, and one when the cluster has more. A number is used as it is, also for an existing index. |
 
 ## Web app (`apps/web`)
 

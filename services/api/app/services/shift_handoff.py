@@ -62,6 +62,14 @@ class Occurrence:
     end: datetime
 
 
+def validate_hours(*, start_minute: int, end_minute: int, weekdays: list[int]) -> None:
+    """A shift has to cover some time on at least one day."""
+    if not weekdays or any(d not in range(1, 8) for d in weekdays):
+        raise ShiftConfigError("weekdays must be ISO numbers 1..7, at least one")
+    if start_minute == end_minute:
+        raise ShiftConfigError("The shift starts and ends at the same time, so it covers no time. For a whole day, use 00:00 to 23:59.")
+
+
 def latest_ended_occurrence(
     *,
     tz_name: str,

@@ -609,6 +609,8 @@ services:
       # reader takes for a clean verdict.
       PRAHARI_AIRGAPPED: "${PRAHARI_AIRGAPPED:-false}"
       PRAHARI_AIRGAP_ALLOWLIST: ${PRAHARI_AIRGAP_ALLOWLIST:-}
+      # Seconds to wait for the model when it explains an alert.
+      PRAHARI_EXPLAIN_TIMEOUT_SECONDS: "${PRAHARI_EXPLAIN_TIMEOUT_SECONDS:-60}"
       # Outbound STIX -> MISP mirroring (services/api/app/services/misp_push.py).
       MISP_URL: ${MISP_URL:-}
       MISP_API_KEY: ${MISP_API_KEY:-}
@@ -1703,7 +1705,8 @@ services:
       # compose service name. Set what is actually read.
       OPENSEARCH_HOST: opensearch
       OPENSEARCH_PORT: 9200
-      OPENSEARCH_NUMBER_OF_REPLICAS: ${OPENSEARCH_NUMBER_OF_REPLICAS:-0}
+      # Empty: no copy on one node, one copy on more than one.
+      OPENSEARCH_NUMBER_OF_REPLICAS: ${OPENSEARCH_NUMBER_OF_REPLICAS:-}
       QDRANT_URL: http://qdrant:6333
       NEO4J_URI: bolt://neo4j:7687
       NEO4J_USER: neo4j

@@ -56,6 +56,13 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
+      # The debug APK below leaves the JavaScript out, so a bundler that cannot
+      # finish went unnoticed. This is the step a release build depends on.
+      - name: Bundle for Android and iOS
+        run: |
+          npx expo export --platform android --output-dir "$RUNNER_TEMP/android"
+          npx expo export --platform ios --output-dir "$RUNNER_TEMP/ios"
+
       # Depth 9.6. The guard this replaces required the README to say no
       # device build had been performed. A device build is now performed, in
       # the two jobs below, so the guard inverts: the README must not claim

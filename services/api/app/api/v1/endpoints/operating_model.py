@@ -92,11 +92,9 @@ async def create_shift(
 ) -> SocShift:
     try:
         shift_svc.validate_timezone(body.timezone)
+        shift_svc.validate_hours(start_minute=body.start_minute, end_minute=body.end_minute, weekdays=body.weekdays)
     except shift_svc.ShiftConfigError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    bad_days = [d for d in body.weekdays if d not in range(1, 8)]
-    if bad_days or not body.weekdays:
-        raise HTTPException(status_code=422, detail="weekdays must be ISO numbers 1..7, at least one")
     shift = SocShift(tenant_id=current_user.tenant_id, **body.model_dump())
     db.add(shift)
     await db.commit()
@@ -116,6 +114,7 @@ async def update_shift(
         raise HTTPException(status_code=404, detail="shift not found")
     try:
         shift_svc.validate_timezone(body.timezone)
+        shift_svc.validate_hours(start_minute=body.start_minute, end_minute=body.end_minute, weekdays=body.weekdays)
     except shift_svc.ShiftConfigError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     for key, value in body.model_dump().items():

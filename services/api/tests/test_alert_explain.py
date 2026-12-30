@@ -41,7 +41,9 @@ keeps these tests fast and deterministic.
 from __future__ import annotations
 
 import json
+import socket
 import threading
+import time
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from types import SimpleNamespace
@@ -68,6 +70,7 @@ from app.services.alert_explain import (
     _extract_mitre_ids,
     _historical_fp_rate,
     _resolve_rule_lineage,
+    explain_timeout_seconds,
     generate_alert_explanation,
 )
 from app.services.explain_rate_limit import (
@@ -897,6 +900,37 @@ class TestGenerateAlertExplanation:
         assert headers["authorization"] == "Bearer prahari-no-auth"
         assert "environment-provider-test" not in str(request)
         assert "environment-gateway-test" not in str(request)
+
+    @pytest.mark.asyncio
+    async def test_the_wait_for_the_model_can_be_set(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """A model that never answers: the analyst gets the rest, and the reason."""
+        from app.core import airgap as airgap_mod
+
+        monkeypatch.setenv("PRAHARI_EXPLAIN_TIMEOUT_SECONDS", "0.3")
+        monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+        monkeypatch.setattr(airgap_mod.settings, "PRAHARI_AIRGAPPED", False)
+        db = _fake_session()
+        db.execute = AsyncMock(side_effect=[_scalars_all_result([]), _row_one_result(total=0, fps=0), MagicMock()])
+        with socket.create_server(("127.0.0.1", 0)) as silent:
+            cfg = LlmConfig(
+                allowed=True,
+                base_url=f"http://127.0.0.1:{silent.getsockname()[1]}/v1",
+                model="slow-model",
+                api_key=None,
+                source="tenant",
+                reason="",
+            )
+            started = time.monotonic()
+            with patch("app.services.alert_explain.resolve_llm_config", new=AsyncMock(return_value=cfg)):
+                explanation = await generate_alert_explanation(db, alert=Alert(**vars(_alert())))
+        assert time.monotonic() - started < 10
+        assert explanation.llm_used is False and explanation.summary
+        assert "Timeout" in explanation.llm_reason
+
+    @pytest.mark.parametrize("value", ["", "soon", "0", "-5", "nan", "inf"])
+    def test_a_wait_that_makes_no_sense_is_the_default(self, monkeypatch: pytest.MonkeyPatch, value: str) -> None:
+        monkeypatch.setenv("PRAHARI_EXPLAIN_TIMEOUT_SECONDS", value)
+        assert explain_timeout_seconds() == 60.0
 
     @pytest.mark.asyncio
     async def test_falls_back_to_deterministic_on_empty_llm(self) -> None:
