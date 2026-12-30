@@ -57,6 +57,14 @@ rather than through this repository's npm publish.
 
 ## Running it
 
+Build the SDK once first, in the repository's main folder. The app copies its built files:
+
+```bash
+pnpm install --filter @prahari/sdk && pnpm --filter @prahari/sdk build
+```
+
+Then:
+
 ```bash
 cd apps/mobile
 pnpm install

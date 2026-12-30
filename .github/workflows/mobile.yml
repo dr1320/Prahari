@@ -41,6 +41,13 @@ jobs:
         with:
           node-version: '22'
 
+      # The app installs a copy of the SDK, and only its built files are loaded.
+      - name: Build the SDK
+        working-directory: ${{ github.workspace }}
+        run: |
+          pnpm install --frozen-lockfile --filter @prahari/sdk
+          pnpm --filter @prahari/sdk build
+
       # No --frozen-lockfile: this project keeps its own lockfile and is not
       # part of the root one, so a root lockfile refresh must not red this job.
       - name: Install
