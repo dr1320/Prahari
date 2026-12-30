@@ -42,6 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - The phone app uses node-forge 1.6.0 and tar 8.2.3, which clears its eight open advisories.
+- minimatch and ua-parser-js move to versions without open advisories.
 
 ## [25.5.1] - 2026-12-27
 
