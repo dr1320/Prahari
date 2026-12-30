@@ -72,8 +72,9 @@ func main() {
 		CrowdstrikeIntelSecret: cfg.CrowdstrikeIntelSecret,
 		DarkEyeHIBRAPIKey:      cfg.DarkEyeHIBRAPIKey,
 		DarkEyeBreachHouseKey:  cfg.DarkEyeBreachHouseKey,
-		ThreatIntelURL:         cfg.ThreatIntelURL,
-		ServiceToken:           cfg.ServiceToken,
+		ThreatIntelURL:          cfg.ThreatIntelURL,
+		ServiceToken:            cfg.ServiceToken,
+		ThreatIntelServiceToken: cfg.ThreatIntelServiceToken,
 	})
 
 	log.Info().
@@ -95,7 +96,7 @@ func main() {
 		Bool("crowdstrike_intel", cfg.CrowdstrikeIntelID != "" && cfg.CrowdstrikeIntelSecret != "").
 		Bool("darkeye_hibr", cfg.DarkEyeHIBRAPIKey != "").
 		Bool("darkeye_breach_house", cfg.DarkEyeBreachHouseKey != "").
-		Bool("threatintel_feed_lookup", cfg.ThreatIntelURL != "" && cfg.ServiceToken != "").
+		Bool("threatintel_feed_lookup", cfg.ThreatIntelURL != "" && cfg.ThreatIntelServiceToken != "").
 		Msg("Threat intelligence providers configured")
 
 	// A provider removed because its vendor API stopped answering must say so

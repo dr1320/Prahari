@@ -70,7 +70,10 @@ _SOURCE_TO_TI_KEY: dict[str, str] = {
     "alienvault otx": "otx",
     "alienvault": "otx",
     "misp": "misp",
+    "opencti": "opencti",
     "taxii": "taxii",
+    # StixParser emits source="stix" for TAXII 2.1 bundles.
+    "stix": "taxii",
     # Keyless public feed polled by services/threatintel. The Go threat-intel
     # provider surfaces a feed hit under the stored IOC's own lower-cased
     # `source`, which that client writes as `netapi`.

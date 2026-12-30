@@ -187,7 +187,7 @@ def _ti_contribution(enrichments: dict | None) -> tuple[float, str]:
     # never reaches a verdict is the exists-but-unwired defect, and the
     # payload sets `hit` only when a document actually supported a field --
     # a CVE the crawler has merely heard of is not a threat-intel hit.
-    for source in ("misp", "otx", "taxii", "kev", "netapi", "vulnintel", "virustotal"):
+    for source in ("misp", "opencti", "otx", "taxii", "kev", "netapi", "vulnintel", "virustotal"):
         match = enrichments.get(source)
         if isinstance(match, dict) and (match.get("hit") or match.get("matches")):
             hits += 1

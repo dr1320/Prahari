@@ -157,7 +157,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
     # ── Storage layer ─────────────────────────────────────────────────────────
     bloom = RedisBloomFilter(redis)
-    os_store = OpenSearchStore(os_client)
+    os_store = OpenSearchStore(os_client, number_of_replicas=settings.OPENSEARCH_NUMBER_OF_REPLICAS)
     qdrant_store = QdrantStore(qdrant_client)
     neo4j_store = Neo4jStore(neo4j_driver)
 

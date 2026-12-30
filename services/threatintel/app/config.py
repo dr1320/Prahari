@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     OPENSEARCH_PORT: int = 9200
     OPENSEARCH_USER: str = ""
     OPENSEARCH_PASSWORD: str = ""
+    OPENSEARCH_NUMBER_OF_REPLICAS: int = 0
 
     # Qdrant
     QDRANT_HOST: str = "qdrant"

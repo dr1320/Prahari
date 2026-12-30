@@ -63,3 +63,19 @@ func TestLoadDoesNotCarryRetiredCredentials(t *testing.T) {
 		t.Error("a retired credential leaked into another provider's slot")
 	}
 }
+
+func TestLoadPrefersThreatIntelServiceToken(t *testing.T) {
+	t.Setenv("PRAHARI_SERVICE_TOKEN", "platform-shared-token")
+	t.Setenv("PRAHARI_THREATINTEL_SERVICE_TOKEN", "ti-specific-token")
+
+	cfg := Load()
+	if cfg.ThreatIntelServiceToken != "ti-specific-token" {
+		t.Fatalf("expected PRAHARI_THREATINTEL_SERVICE_TOKEN to take precedence, got %q", cfg.ThreatIntelServiceToken)
+	}
+
+	t.Setenv("PRAHARI_THREATINTEL_SERVICE_TOKEN", "")
+	cfgFallback := Load()
+	if cfgFallback.ThreatIntelServiceToken != "platform-shared-token" {
+		t.Fatalf("expected fallback to PRAHARI_SERVICE_TOKEN, got %q", cfgFallback.ThreatIntelServiceToken)
+	}
+}

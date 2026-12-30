@@ -2,6 +2,7 @@ package enricher
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"sync"
 	"time"
@@ -9,6 +10,9 @@ import (
 	"github.com/dr1320/Prahari/enrichment/internal/cache"
 	"github.com/rs/zerolog/log"
 )
+
+// ErrUnsupportedIOCType indicates the caller asked to enrich an IOC type this service does not support.
+var ErrUnsupportedIOCType = errors.New("unsupported IOC type")
 
 // Enricher orchestrates multi-source IOC enrichment with Redis caching.
 //
@@ -85,13 +89,18 @@ type Config struct {
 
 	// Platform threat-intel feed lookup (services/threatintel): the per-IOC
 	// bridge to the OTX / MISP / TAXII / KEV feeds. Needs the in-cluster URL
-	// and a service token to authenticate.
-	ThreatIntelURL string
-	ServiceToken   string
+	// and the threatintel service token to authenticate.
+	ThreatIntelURL          string
+	ServiceToken            string
+	ThreatIntelServiceToken string
 }
 
 // New creates a new Enricher with all configured data sources.
 func New(cfg Config) *Enricher {
+	tiToken := cfg.ThreatIntelServiceToken
+	if tiToken == "" {
+		tiToken = cfg.ServiceToken
+	}
 	return &Enricher{
 		cache:         cfg.Cache,
 		vtClient:      NewVirusTotalClient(cfg.VirusTotalAPIKey),
@@ -116,7 +125,7 @@ func New(cfg Config) *Enricher {
 		domainToolsClient: NewDomainToolsClient(cfg.DomainToolsUsername, cfg.DomainToolsAPIKey),
 		csIntelClient:     NewCrowdstrikeIntelClient(cfg.CrowdstrikeIntelID, cfg.CrowdstrikeIntelSecret),
 		darkeyeClient:     NewDarkEyeClient(cfg.DarkEyeHIBRAPIKey, cfg.DarkEyeBreachHouseKey),
-		tiClient:          NewThreatIntelClient(cfg.ThreatIntelURL, cfg.ServiceToken),
+		tiClient:          NewThreatIntelClient(cfg.ThreatIntelURL, tiToken),
 	}
 }
 
@@ -155,7 +164,7 @@ func (e *Enricher) Enrich(ctx context.Context, req EnrichRequest) (*EnrichmentRe
 	case IOCTypeURL:
 		result, err = e.enrichURL(ctx, req.Value)
 	default:
-		return nil, fmt.Errorf("unsupported IOC type: %s", req.IOCType)
+		return nil, fmt.Errorf("%w: %s", ErrUnsupportedIOCType, req.IOCType)
 	}
 
 	if err != nil {

@@ -2,6 +2,7 @@ package handler
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"strings"
 	"time"
@@ -110,6 +111,10 @@ func (h *Handler) EnrichIOC(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	result, err := h.enricher.Enrich(ctx, req)
 	if err != nil {
+		if errors.Is(err, enricher.ErrUnsupportedIOCType) {
+			writeError(w, http.StatusBadRequest, err.Error())
+			return
+		}
 		log.Error().Err(err).Str("ioc", req.Value).Msg("Enrichment failed")
 		writeError(w, http.StatusInternalServerError, "enrichment failed")
 		return

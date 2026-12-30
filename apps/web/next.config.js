@@ -61,6 +61,10 @@ const PURPLE_TEAM_HOST = process.env.PURPLE_TEAM_URL || 'http://localhost:8006';
 
 const nextConfig = {
   reactStrictMode: true,
+  // TAXII 2.1 routes (/api/v1/taxii2/, .../objects/, .../manifest/) require
+  // trailing slashes; stripping them before rewrites() triggers a 308 <-> 307
+  // redirect loop with FastAPI.
+  skipTrailingSlashRedirect: true,
   // The rewrites below proxy the console to agents, fusion and the rest, and
   // Next's proxy gives up after 30 s by default. Copilot's own model budget
   // is also 30 s (safe_chat_completions_request), after which it answers
@@ -343,6 +347,17 @@ const nextConfig = {
             },
           ]
         : []),
+      // TAXII 2.1 routes require trailing slashes; Next's `:path*` catch-all
+      // strips the trailing slash on the proxied URL, causing uvicorn to emit
+      // a 307 redirect to the internal `api:8000` origin.
+      {
+        source: '/api/v1/taxii2/',
+        destination: `${API_HOST}/api/v1/taxii2/`,
+      },
+      {
+        source: '/api/v1/taxii2/:path*/',
+        destination: `${API_HOST}/api/v1/taxii2/:path*/`,
+      },
       // Catch-all for the core API.
       {
         source: '/api/v1/:path*',
