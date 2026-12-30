@@ -93,15 +93,20 @@ class OpenSearchStore:
     Manages index creation and provides bulk upsert methods.
     """
 
-    def __init__(self, client: AsyncOpenSearch) -> None:
+    def __init__(self, client: AsyncOpenSearch, *, number_of_replicas: int = 0) -> None:
         self._os = client
+        self._number_of_replicas = max(0, number_of_replicas)
 
     async def initialize(self) -> None:
         """Create indices if they don't exist."""
+        index_settings = {
+            "number_of_shards": 1,
+            "number_of_replicas": self._number_of_replicas,
+        }
         for index, mapping in [(_IOC_INDEX, _IOC_MAPPING), (_ACTOR_INDEX, _ACTOR_MAPPING)]:
             if not await self._os.indices.exists(index=index):
-                await self._os.indices.create(index=index, body=mapping)
-                logger.info("Created OpenSearch index", index=index)
+                await self._os.indices.create(index=index, body={**mapping, "settings": index_settings})
+                logger.info("Created OpenSearch index", index=index, number_of_replicas=self._number_of_replicas)
 
     async def bulk_index_iocs(self, iocs: list[dict[str, Any]]) -> BulkIndexOutcome:
         """Bulk upsert IOCs into OpenSearch.
