@@ -2,7 +2,9 @@
 
 This file mirrors what used to live in the "What's new" section of [`README.md`](README.md). The complete, machine-readable inventory (with file paths, env-var diffs, and per-release test counts) lives in [`CHANGELOG.md`](CHANGELOG.md).
 
-> **TL;DR for first-time visitors:** Prahari is on `v25.5.1`, released 2026-12-27. **Update on Windows with one command.** `update.cmd` backs up, upgrades the database and waits until everything runs. Updating by hand left the database behind, and the console failed without saying why. From v25.5.0 or older, run `git pull` once and then `.\update.cmd`. See [`CHANGELOG.md`](CHANGELOG.md).
+> **TL;DR for first-time visitors:** Prahari is on `v25.6.0`, released 2026-12-30. **One command to update Linux too, and shifts in the console.** `./update.sh` does on Linux and macOS what `update.cmd` does on Windows, and `update.cmd` now names a program that is in the way before it changes anything. Shifts are made and edited on their own page, and matches from OpenCTI and TAXII feeds raise an alert's confidence. See [`CHANGELOG.md`](CHANGELOG.md).
+>
+> **Previously:** Prahari was on `v25.5.1`, released 2026-12-27. **Update on Windows with one command.** `update.cmd` backs up, upgrades the database and waits until everything runs. Updating by hand left the database behind, and the console failed without saying why. From v25.5.0 or older, run `git pull` once and then `.\update.cmd`. See [`CHANGELOG.md`](CHANGELOG.md).
 >
 > **Previously:** Prahari was on `v25.5.0`, released 2026-12-27. **Add people, and get email.** An administrator adds people in the console without single sign-on, so a small team has the two people a response action needs. Alerts, waiting approvals and scheduled reports go out through your own mail server, whichever it is. See [`CHANGELOG.md`](CHANGELOG.md).
 >
@@ -102,9 +104,13 @@ This file mirrors what used to live in the "What's new" section of [`README.md`]
 
 ## What's new
 
-`VERSION` is `25.5.1`. The **v25.5.1** release (2026-12-27) adds a one-step update for
-Windows, and says so when the database has not been upgraded. Its notes are at the top
-of this page and, in full, in [`CHANGELOG.md`](CHANGELOG.md).
+`VERSION` is `25.6.0`. The **v25.6.0** release (2026-12-30) adds a one-step update for
+Linux and macOS, and shifts in the console. Its notes are at the top of this page and,
+in full, in [`CHANGELOG.md`](CHANGELOG.md).
+
+`VERSION` was `25.5.1`. The **v25.5.1** release (2026-12-27) added a one-step update for
+Windows, and says so when the database has not been upgraded. Its notes are in
+[`CHANGELOG.md`](CHANGELOG.md).
 
 `VERSION` was `25.5.0`. The **v25.5.0** release (2026-12-27) added people and passwords
 in the console, and email through any mail server. Its notes are in

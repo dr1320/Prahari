@@ -7,11 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [25.6.0] - 2026-12-30
+
 ### Added
 
 - **Update on Linux and macOS with one command.** `./update.sh` gets the new release, checks
   the disk, runs `make upgrade` and removes the images of earlier versions, which filled
   the disk over time. It recognises the full setup and updates all of it.
+- **Shifts are made and edited in the console**, on the Shifts page: name, time zone, hours and days.
 
 ### Changed
 
@@ -19,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   such as the Ollama app, stopped an update near its end. It is now named at the start,
   and `-MovePorts` gives Prahari another port. The full setup is updated whole here too.
 - The `backups` folder on Linux and macOS can only be read by the user who owns it.
+- An alert explanation waits 60 seconds for the model instead of 20, and says why it failed.
 
 ### Fixed
 
@@ -30,6 +34,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   longer stops the explanation.
 - **The indicator index is "green" on a single node**, also when it was made by an earlier
   version. A cluster with more nodes keeps its copy. `OPENSEARCH_NUMBER_OF_REPLICAS` sets a number.
+- **Matches from OpenCTI and TAXII feeds raise an alert's confidence.** They were stored and never counted.
+- **MISP and TAXII settings in `.env` reach the services that read them**, and other tools can read
+  Prahari's own TAXII server through the console's address.
 - `.env.example` named a TAXII setting that nothing read. It now has the ones that are.
 
 ### Security

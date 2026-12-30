@@ -49,4 +49,4 @@ __all__ = [
     "PlaybookRun",
 ]
 
-__version__ = "25.5.1"
+__version__ = "25.6.0"
